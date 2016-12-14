@@ -5,6 +5,8 @@
 
 The latest and verified guide how-to build **mlpack 2.0.3** on Windows can be found on the blog of our contributor **keonkim**:
 http://keon.io/2016/06/04/mlpack-on-windows.html
+Another guide is written by **kirizaki**:
+https://overdosedblog.wordpress.com/2016/08/15/once_again/
 
 **Warning**: Some dependencies have been updated; i.e., Boost: the latest version is now 1.61 instead of 1.60.  So you may need to update the instructions accordingly.
 
