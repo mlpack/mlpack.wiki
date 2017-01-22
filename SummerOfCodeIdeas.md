@@ -31,6 +31,40 @@ For an application template, see the [Application Guide](https://github.com/mlpa
  * [Dataset and experimentation tools](#dataset-and-experimentation-tools)
  * [Decision trees](#decision-trees)
 
+
+Reinforcement learning
+------------------------------------------------
+
+Back in 2015 DeepMind published their landmark Nature [article](https://arxiv.org/abs/1312.5602) on training deep neural networks to learn to play Atari games using raw pixels and a score function as inputs. Since then there has been a surge of interest in the capabilities of reinforcement learning using deep neural network policy networks; and honestly who didn't always wanted to play around with RL on their own domain specific automation tasks. This project revitalizes this desire and combines it with recent developments in reinforcement learning to train neural networks to play some of the unforgettable games. In more detail, this project involves implementing different reinforcement methods over the course of the summer. A good project will select one or two algorithms and implement them (with tests and documentation. Note while in principle, the implementation of an agent that can play one of the Atari games is quite simple, this project concentrates more on the recent ideas, e.g:
+
+- **Double DQN:** The Double DQN algorithm was released by [Google’s DeepMind group](https://arxiv.org/abs/1509.06461) back in 2015, and adds stability to the learning by using a Q evaluation which is known, to overestimate action values under certain conditions, to use in the td-error formula that is less prone to "jiggering".
+
+- **Asynchronous Advantage Actor-Critic:** The A3C algorithm was also released by [Google’s DeepMind group](https://arxiv.org/abs/1602.01783) earlier in 2015, and it made a splash by essentially obsoleting DQN. It was faster, simpler, more robust, and able to achieve much better scores on the standard battery of Deep RL tasks. On top of all that it could work in continuous as well as discrete action spaces.
+
+- **Persistent Advantage Learning DQN:** In [Google’s DeepMind group](https://arxiv.org/abs/1512.04860) presented a novel RL exploration bonus based on an adaptation of count-based exploration for high-dimensional spaces. One of the main benefits is that the agent is able to recognize and adjust its behaviors efficiently to salient events which clearly plays a major role in solving games like Montezuma’s Revenge.
+
+The algorithms must be implemented according to the mlpack's neural network interface so that they work with various layer and network structures. In addition, this project could possibly contain a research component -- benchmarking runtimes of different algorithms with other existing implementations.
+
+<p align="center">
+<img src="https://kurg.org/media/breakout_sample.gif" alt="breakout sample image sequence"> <img src="https://kurg.org/media/space_invaders_sample.gif" alt="breakout sample image sequence"> <img src="https://kurg.org/media/enduro_sample.gif" alt="breakout sample image sequence">
+</p>
+
+*Note: We already have written code to communicate with the OpenAI Gym toolkit. You can find the code here: [https://github.com/zoq/gym_tcp_api](https://github.com/zoq/gym_tcp_api)*
+
+**difficulty:** 7/10
+
+**deliverable:** Implemented algorithms and proof (via tests) that the algortihms work with the mlpack's code base.
+
+**necessary knowledge:** a working knowledge of neural networks and reinforcement learning, willingness to dive into some literature on the topic, basic C++
+
+**recommendations for preparing an application:** To be able to work on this you should be familiar with the source code of mlpack. We suggest that everyone who wishes to apply for this idea, try to compile the source code and explore the source code, especially the neural network code and the code to communicate with the environment. Students should at least go through the source code of the existing neural network code to get a good idea of how much work each algorithm would involve. If you have more time, try to review the documents linked below, and in your application provide comments/questions/ideas/tradeoffs/considerations based on your brainstorming.
+
+**relevant tickets:** none are open at this time
+
+**references:** [Deep learning reading list](http://deeplearning.net/reading-list/), [Deep learning bibliography](http://memkite.com/deep-learning-bibliography/), [Playing Atari with deep reinforcement learning](https://arxiv.org/abs/1312.5602)
+
+potential mentor(s): Marcus Edel
+
 Implement tree types
 --------------------
 
