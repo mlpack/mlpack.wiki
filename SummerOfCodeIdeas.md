@@ -13,8 +13,8 @@ For more information on any of these projects, visit #mlpack in freenode (IRC) o
 
 For an application template, see the [Application Guide](https://github.com/mlpack/mlpack/wiki/Google-Summer-of-Code-Application-Guide).
 
+ * [Reinforcement learning](#reinforcement-learning)
  * [Implement tree types](#implement-tree-types)
- * [Neuroevolution algorithms](#neuroevolution-algorithms)
  * [More diverse build slaves (OS X and Windows)](#more-diverse-build-slaves-os-x-and-windows)
  * [Profiling for further optimization](#profiling-for-further-optimization)
  * [Automatic bindings](#automatic-bindings)
@@ -24,7 +24,6 @@ For an application template, see the [Application Guide](https://github.com/mlpa
  * [Fixes to MVU and low-rank semidefinite programs](#fixes-to-mvu-and-low-rank-semidefinite-programs)
  * [Parallel stochastic optimization methods](#parallel-stochastic-optimization-methods)
  * [Essential Deep Learning Modules](#essential-deep-learning-modules)
- * [We need to go deeper - GoogLeNet](#we-need-to-go-deeper---googlenet)
  * [Alternatives to neighborhood-based collaborative filtering](#alternatives-to-neighborhood-based-collaborative-filtering)
  * [Low rank/sparse optimization using Frank-Wolfe](#low-ranksparse-optimization-using-frank-wolfe)
  * [Approximate nearest neighbor search](#approximate-nearest-neighbor-search)
@@ -80,37 +79,7 @@ Implement tree types
 
 **potential mentor(s):** Ryan Curtin
 
-Neuroevolution algorithms
-------------------------------------------------
-**description:** The Nintendo Entertainment System (NES) wasn't the first unforgettable gaming console most of us ever played, but with the unforgettable library of games it certainly made an iconic part of many of our childhoods. Countless hours spent in heated Mario Bros. matches, or battles against Dr. Wily's destructive robots in the Mega Man series. And who could forget their first foray into the magic world of The Legend of Zelda? This project revitalizes this passion and combines it with recent developments in evolutionary algorithms to train artificial neural networks to play some of the unforgettable games. In more detail, this project involves implementing different neuro-evolution algorithms applied to NES games for mlpack. A good project will select one or two algorithms and implement them (with tests and documentation) over the course of the summer, e.g.:
 
-- **CNE**: simple weight evolution over a topologically static neural network.
-- **CMA-ES**: Covariance Matrix Adaptation Evolutionary Strategy.
-- **NEAT**: evolution of weights and topology from simple initial structures.
-- **HyperNEAT**: indirect encoding of network weights, using Compositional Pattern Producing Networks.
-
-The neuro-evolution algorithms must be implemented according to the mlpack's neural network interface so that they work with various layer and network structures. In addition, this project could possibly contain a research component -- benchmarking runtimes of different algorithms with other existing implementations.
- 
-<p align="center">
-<img src="https://kurg.org/media/mariobros.gif" alt="Image of emulated Mario Bros">
-</p>
-
-*Note: We have set up an NES emulator (FCEUX) system. We already also have written some code to remotely communicate with the NES emulator, that allows a user to initiate a connection from their machine to our machine, and open up a port back to itself over this connection to e.g. get the current frame as a matrix, get the position, set input, etc. We can also obtain a system that can be used to train the neural networks. You can find the code used to communicate with the NES emulator here: https://github.com/zoq/nes*
-
-**difficulty:** 7/10
-
-**deliverable:** Implemented neuro-evolution algorithms and proof (via tests) that the algortihms work with mlpack's neural network structure.
-
-**necessary knowledge:** a working knowledge of what neural networks are, willingness to dive into some literature on the topic, basic C++
-
-**recommendations for preparing an application:**
-To be able to work on this you should be familiar with the source code of mlpack. We suggest that everyone who wishes to apply for this idea, try to compile the source code and explore the source code, especially the neural network code and the code to communicate with the emulator. Students should at least go through the source code of the existing neural network code to get a good idea of how much work each algorithm would involve. If you have more time, try to review the documents linked below, and in your application provide comments/questions/ideas/tradeoffs/considerations based on your brainstorming.
-
-**relevant tickets:** [#412](../issues/412), [#413](../issues/413), [#414](../issues/414), [#555](../issues/555)
-
-**references:** [Deep learning reading list](http://deeplearning.net/reading-list/), [Deep learning bibliography](http://memkite.com/deep-learning-bibliography/), [HyperNEAT-GGP](http://nn.cs.utexas.edu/downloads/papers/hausknecht.gecco12.pdf), [Evolving Neural Networks through Augmenting Topologies](http://nn.cs.utexas.edu/?stanley:ec02)
-
-**potential mentor(s):** Marcus Edel
 
 
 More diverse build slaves (OS X and Windows)
@@ -247,37 +216,6 @@ Being familiar with the mlpack codebase, especially with existing neural network
 
 **potential mentor(s):** Marcus Edel
 
-We need to go deeper - GoogLeNet
-----------------------------------------
-
-**description:** Convolutional neural networks are the state-of-the-art algorithms for image classification. So it's not surprisingly, that almost everyone used some form of convolutional net for the annually held ImageNet competition. In 2012, it was won by DNNResearch using the convolutional neural network approach described in the paper by [Krizhevsky et al.](http://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks.pdf) Last year the team named GoogLeNet placed first in the classification and detection challenges. The GoogLeNet team used a deep learning architecture that is more convolutional than previous network architectures which can increase the depth and width of the network without increasing significant the parameters, using a new module called inception. This project would involve implementing the components of the GoogLeNet architecture and afterwards evaluating the network on a smaller subset of the ImageNet data. While in principle, the basic implementation of the main module for the GoogLeNet the inception layer is quite simple, there are many fun spinoffs which has to be covered such as:
-
-- Addressing the problem of generating possible object locations for use in object recognition step. The GoogLeNet Team used the Selective Search algorithm, which combines the strength of both an exhaustive search and segmentation in combination with the multi-box approach.
-- Addressing the initialization of the network parameters. Since GoogLeNet contains over 100 individual models, the model initialization is tricky. Bad Initializations would produce no gradient for the learning process.
-- Addressing the special structure which isn't linear at all, there are auxiliary classifiers connected to the intermediate layers that get also back propagated, to and provide additional regularization.
-
-This project involves some really neat methods, and it would be great if mlpack provided a solid implementation of this architecture including a method to generate possible object locations.
-
-
-**deliverable:** Implemented GoogLeNet architecture including a method to generate possible object locations such as selective search and proof (via tests) that the algorithms work with mlpack's neural network structure.
-
-**difficulty:** 8/10
-
-**necessary knowledge:** Some background in deep learning would be very useful. While the actual algorithms are simple, to really understand what is going on requires some level of familiarity with the math. But detailed knowledge of the methods is not necessary - only a willingness to read some documentation and papers.
-
-**recommendations for preparing an application:**
-Being familiar with the mlpack codebase is important if you like to take up this idea. We suggest that you build the library and explore the functionality that needs to be touched during the summer. 
-Another step would be to review the documents below, and to provide comments/questions/ideas/tradeoffs/considerations in your application and outline the primary steps you would follow.
-
-**relevant tickets:** [#412](../issues/412), [#413](../issues/413), [#414](../issues/414), [#555](../issues/555)
-
-**references:** 
-- [Going Deeper with Convolutions](http://arxiv.org/abs/1409.4842) Description of the deep convolutional neural network architecture named "Inception".
-- [Selective Search for Object Recognition](http://koen.me/research/pub/uijlings-ijcv2013-draft.pdf) Description of the selective search algorithm that addresses the problem of generating possible object locations.
-- [Deep learning reading list](http://deeplearning.net/reading-list/), [Deep learning bibliography](http://memkite.com/deep-learning-bibliography/)
-
-**potential mentor(s):** Marcus Edel
-
 Alternatives to neighborhood-based collaborative filtering
 ----------------------------------------------------------
 
@@ -373,6 +311,72 @@ Decision trees
 **potential mentor(s):** Parikshit Ram, Nick Vasiloglou, Ryan Curtin
 
 **recommendations for preparing an application:** A good candidate should be familiar with all of the decision tree and density estimation tree functionality in mlpack, in order to make a good decision about how it could be refactored or integrated into one class (or if that is even possible).  API design is one of the most important things here, so the proposal should definitely have a section focusing on the API of the finished project.
+
+Old ideas for GSoC 2015
+=======================
+
+Neuroevolution algorithms
+------------------------------------------------
+**description:** The Nintendo Entertainment System (NES) wasn't the first unforgettable gaming console most of us ever played, but with the unforgettable library of games it certainly made an iconic part of many of our childhoods. Countless hours spent in heated Mario Bros. matches, or battles against Dr. Wily's destructive robots in the Mega Man series. And who could forget their first foray into the magic world of The Legend of Zelda? This project revitalizes this passion and combines it with recent developments in evolutionary algorithms to train artificial neural networks to play some of the unforgettable games. In more detail, this project involves implementing different neuro-evolution algorithms applied to NES games for mlpack. A good project will select one or two algorithms and implement them (with tests and documentation) over the course of the summer, e.g.:
+
+- **CNE**: simple weight evolution over a topologically static neural network.
+- **CMA-ES**: Covariance Matrix Adaptation Evolutionary Strategy.
+- **NEAT**: evolution of weights and topology from simple initial structures.
+- **HyperNEAT**: indirect encoding of network weights, using Compositional Pattern Producing Networks.
+
+The neuro-evolution algorithms must be implemented according to the mlpack's neural network interface so that they work with various layer and network structures. In addition, this project could possibly contain a research component -- benchmarking runtimes of different algorithms with other existing implementations.
+ 
+<p align="center">
+<img src="https://kurg.org/media/mariobros.gif" alt="Image of emulated Mario Bros">
+</p>
+
+*Note: We have set up an NES emulator (FCEUX) system. We already also have written some code to remotely communicate with the NES emulator, that allows a user to initiate a connection from their machine to our machine, and open up a port back to itself over this connection to e.g. get the current frame as a matrix, get the position, set input, etc. We can also obtain a system that can be used to train the neural networks. You can find the code used to communicate with the NES emulator here: https://github.com/zoq/nes*
+
+**difficulty:** 7/10
+
+**deliverable:** Implemented neuro-evolution algorithms and proof (via tests) that the algortihms work with mlpack's neural network structure.
+
+**necessary knowledge:** a working knowledge of what neural networks are, willingness to dive into some literature on the topic, basic C++
+
+**recommendations for preparing an application:**
+To be able to work on this you should be familiar with the source code of mlpack. We suggest that everyone who wishes to apply for this idea, try to compile the source code and explore the source code, especially the neural network code and the code to communicate with the emulator. Students should at least go through the source code of the existing neural network code to get a good idea of how much work each algorithm would involve. If you have more time, try to review the documents linked below, and in your application provide comments/questions/ideas/tradeoffs/considerations based on your brainstorming.
+
+**relevant tickets:** [#412](../issues/412), [#413](../issues/413), [#414](../issues/414), [#555](../issues/555)
+
+**references:** [Deep learning reading list](http://deeplearning.net/reading-list/), [Deep learning bibliography](http://memkite.com/deep-learning-bibliography/), [HyperNEAT-GGP](http://nn.cs.utexas.edu/downloads/papers/hausknecht.gecco12.pdf), [Evolving Neural Networks through Augmenting Topologies](http://nn.cs.utexas.edu/?stanley:ec02)
+
+**potential mentor(s):** Marcus Edel
+
+We need to go deeper - GoogLeNet
+----------------------------------------
+
+**description:** Convolutional neural networks are the state-of-the-art algorithms for image classification. So it's not surprisingly, that almost everyone used some form of convolutional net for the annually held ImageNet competition. In 2012, it was won by DNNResearch using the convolutional neural network approach described in the paper by [Krizhevsky et al.](http://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks.pdf) Last year the team named GoogLeNet placed first in the classification and detection challenges. The GoogLeNet team used a deep learning architecture that is more convolutional than previous network architectures which can increase the depth and width of the network without increasing significant the parameters, using a new module called inception. This project would involve implementing the components of the GoogLeNet architecture and afterwards evaluating the network on a smaller subset of the ImageNet data. While in principle, the basic implementation of the main module for the GoogLeNet the inception layer is quite simple, there are many fun spinoffs which has to be covered such as:
+
+- Addressing the problem of generating possible object locations for use in object recognition step. The GoogLeNet Team used the Selective Search algorithm, which combines the strength of both an exhaustive search and segmentation in combination with the multi-box approach.
+- Addressing the initialization of the network parameters. Since GoogLeNet contains over 100 individual models, the model initialization is tricky. Bad Initializations would produce no gradient for the learning process.
+- Addressing the special structure which isn't linear at all, there are auxiliary classifiers connected to the intermediate layers that get also back propagated, to and provide additional regularization.
+
+This project involves some really neat methods, and it would be great if mlpack provided a solid implementation of this architecture including a method to generate possible object locations.
+
+
+**deliverable:** Implemented GoogLeNet architecture including a method to generate possible object locations such as selective search and proof (via tests) that the algorithms work with mlpack's neural network structure.
+
+**difficulty:** 8/10
+
+**necessary knowledge:** Some background in deep learning would be very useful. While the actual algorithms are simple, to really understand what is going on requires some level of familiarity with the math. But detailed knowledge of the methods is not necessary - only a willingness to read some documentation and papers.
+
+**recommendations for preparing an application:**
+Being familiar with the mlpack codebase is important if you like to take up this idea. We suggest that you build the library and explore the functionality that needs to be touched during the summer. 
+Another step would be to review the documents below, and to provide comments/questions/ideas/tradeoffs/considerations in your application and outline the primary steps you would follow.
+
+**relevant tickets:** [#412](../issues/412), [#413](../issues/413), [#414](../issues/414), [#555](../issues/555)
+
+**references:** 
+- [Going Deeper with Convolutions](http://arxiv.org/abs/1409.4842) Description of the deep convolutional neural network architecture named "Inception".
+- [Selective Search for Object Recognition](http://koen.me/research/pub/uijlings-ijcv2013-draft.pdf) Description of the selective search algorithm that addresses the problem of generating possible object locations.
+- [Deep learning reading list](http://deeplearning.net/reading-list/), [Deep learning bibliography](http://memkite.com/deep-learning-bibliography/)
+
+**potential mentor(s):** Marcus Edel
 
 Old ideas for GSoC 2013
 =======================
