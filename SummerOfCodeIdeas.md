@@ -14,6 +14,7 @@ For more information on any of these projects, visit #mlpack in freenode (IRC) o
 For an application template, see the [Application Guide](https://github.com/mlpack/mlpack/wiki/Google-Summer-of-Code-Application-Guide).
 
  * [Reinforcement learning](#reinforcement-learning)
+ * [Augmented Recurrent Neural Networks](#augmented-recurrent-neural-networks)
  * [Implement tree types](#implement-tree-types)
  * [More diverse build slaves (OS X and Windows)](#more-diverse-build-slaves-os-x-and-windows)
  * [Profiling for further optimization](#profiling-for-further-optimization)
@@ -32,7 +33,7 @@ For an application template, see the [Application Guide](https://github.com/mlpa
 
 
 Reinforcement learning
-------------------------------------------------
+--------------------
 
 Back in 2015 DeepMind published their landmark Nature [article](https://arxiv.org/abs/1312.5602) on training deep neural networks to learn to play Atari games using raw pixels and a score function as inputs. Since then there has been a surge of interest in the capabilities of reinforcement learning using deep neural network policy networks; and honestly who didn't always wanted to play around with RL on their own domain specific automation tasks. This project revitalizes this desire and combines it with recent developments in reinforcement learning to train neural networks to play some of the unforgettable games. In more detail, this project involves implementing different reinforcement methods over the course of the summer. A good project will select one or two algorithms and implement them (with tests and documentation. Note while in principle, the implementation of an agent that can play one of the Atari games is quite simple, this project concentrates more on the recent ideas, e.g:
 
@@ -45,7 +46,7 @@ Back in 2015 DeepMind published their landmark Nature [article](https://arxiv.or
 The algorithms must be implemented according to the mlpack's neural network interface so that they work with various layer and network structures. In addition, this project could possibly contain a research component -- benchmarking runtimes of different algorithms with other existing implementations.
 
 <p align="center">
-<img src="https://kurg.org/media/breakout_sample.gif" alt="breakout sample image sequence"> <img src="https://kurg.org/media/space_invaders_sample.gif" alt="breakout sample image sequence"> <img src="https://kurg.org/media/enduro_sample.gif" alt="breakout sample image sequence">
+<img src="http://kurg.org/media/breakout_sample.gif" alt="breakout sample image sequence"> <img src="http://kurg.org/media/space_invaders_sample.gif" alt="breakout sample image sequence"> <img src="http://kurg.org/media/enduro_sample.gif" alt="breakout sample image sequence">
 </p>
 
 *Note: We already have written code to communicate with the OpenAI Gym toolkit. You can find the code here: [https://github.com/zoq/gym_tcp_api](https://github.com/zoq/gym_tcp_api)*
@@ -61,6 +62,44 @@ The algorithms must be implemented according to the mlpack's neural network inte
 **relevant tickets:** none are open at this time
 
 **references:** [Deep learning reading list](http://deeplearning.net/reading-list/), [Deep learning bibliography](http://memkite.com/deep-learning-bibliography/), [Playing Atari with deep reinforcement learning](https://arxiv.org/abs/1312.5602)
+
+potential mentor(s): Marcus Edel
+
+Augmented Recurrent Neural Networks
+--------------------
+
+Recurrent neural networks, such as the Long Short-Term Memory [LSTM](http://dl.acm.org/citation.cfm?id=1246450), have proven to be powerful sequence learning models. However, one limitation of the LSTM architecture is that the number of parameters grows proportionally to the square of the size of the memory, making them unsuitable for problems requiring large amounts of long-term memory. Recent approaches augmented with external memory have the ability to eluded the capabilities of traditional LSTMs and to learn algorithmic solutions to complex tasks.
+
+<p align="center">
+<img src="http://kurg.org/media/turing_machine.gif" alt="turing machine sample">
+</p>
+<p align="center">
+<sup>The animation was created by using the <a href="https://turingmachinesimulator.com/">Turing Machine Simulator</a> check it out it's awesome.</sup>
+</p>
+Recently we’ve seen some exciting attemps attempts to augment RNNs with external memory such as:
+
+* Neural Turing Machine: The [NTM](https://arxiv.org/abs/1410.5401) combines a RNN with an external memory bank and two different attention mechanisms allowing the model to perform many simple algorithms, previously beyond neural networks.
+
+* Neural Programmer: The [Neural programmer](https://arxiv.org/abs/1511.04834) is another approach that uses external memory to learn to create programs in order to solve a task without needing examples of correct programs.
+
+* Neural GPU: The [Neural GPU](https://arxiv.org/abs/1511.08228) is the combination of a convolution on variable size inputs with a recurrent neural network and overcomes the NTM's inability to add and multiply numbers.
+
+* Hierarchical Attentive Memory: [HAM](https://arxiv.org/abs/1602.03218) is some kind different as it uses a binary tree with leaves corresponding to memory cells. With the result to perform memory access in Θ(log n).
+
+The underlying mlpack codebase could be extended to provide an efficient implementation for this kind of problems. A good project will select one or two algorithms and implement them (with tests and documentation) over the course of the summer. Note this project is more research/algorithm oriented, but definitely requires some implementation to evaluate the ideas. In addition, this project could possibly contain another research component -- benchmarking runtimes of different algorithms with other existing implementations.
+
+
+**difficulty:** 8/10
+
+**deliverable:** Implemented algorithms and proof (via tests) that the algortihms work with the mlpack's code base.
+
+**necessary knowledge:** a working knowledge of neural networks, willingness to dive into some literature on the topic, basic C++
+
+**recommendations for preparing an application:** To be able to work on this you should be familiar with the source code of mlpack. We suggest that everyone who wishes to apply for this idea, try to compile the source code and explore the source code, especially the neural network. Students should at least go through the source code of the existing neural network code to get a good idea of how much work each algorithm would involve. If you have more time, try to review the documents linked below, and in your application provide comments/questions/ideas/tradeoffs/considerations based on your brainstorming.
+
+**relevant tickets:** none are open at this time
+
+**references:** [Deep learning reading list](http://deeplearning.net/reading-list/), [Deep learning bibliography](http://memkite.com/deep-learning-bibliography/), [Neural Turing Machine](https://arxiv.org/abs/1410.5401), [Neural programmer](https://arxiv.org/abs/1511.04834), [Neural GPU](https://arxiv.org/abs/1511.08228), [Hierarchical Attentive Memory](https://arxiv.org/abs/1602.03218)
 
 potential mentor(s): Marcus Edel
 
