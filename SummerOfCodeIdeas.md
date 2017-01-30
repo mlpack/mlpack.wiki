@@ -39,9 +39,9 @@ Back in 2015 DeepMind published their landmark Nature [article](https://arxiv.or
 
 - **Double DQN:** The Double DQN algorithm was released by [Google’s DeepMind group](https://arxiv.org/abs/1509.06461) back in 2015, and adds stability to the learning by using a Q evaluation which is known, to overestimate action values under certain conditions, to use in the td-error formula that is less prone to "jiggering".
 
-- **Asynchronous Advantage Actor-Critic:** The A3C algorithm was also released by [Google’s DeepMind group](https://arxiv.org/abs/1602.01783) earlier in 2015, and it made a splash by essentially obsoleting DQN. It was faster, simpler, more robust, and able to achieve much better scores on the standard battery of Deep RL tasks. On top of all that it could work in continuous as well as discrete action spaces.
+- **Asynchronous Advantage Actor-Critic:** The A3C algorithm was also released by [Google’s DeepMind group](https://arxiv.org/abs/1602.01783) earlier in 2015, and it made a splash by essentially obsoleting DQN. It was faster, simpler, more robust, and able to achieve much better scores on the standard battery of Deep RL tasks.
 
-- **Persistent Advantage Learning DQN:** In [Google’s DeepMind group](https://arxiv.org/abs/1512.04860) presented a novel RL exploration bonus based on an adaptation of count-based exploration for high-dimensional spaces. One of the main benefits is that the agent is able to recognize and adjust its behaviors efficiently to salient events which clearly plays a major role in solving games like Montezuma’s Revenge.
+- **Persistent Advantage Learning DQN:** In [Google’s DeepMind group](https://arxiv.org/abs/1512.04860) presented a novel RL exploration bonus based on an adaptation of count-based exploration for high-dimensional spaces. One of the main benefits is that the agent is able to recognize and adjust its behaviors efficiently to salient events.
 
 The algorithms must be implemented according to the mlpack's neural network interface so that they work with various layer and network structures. In addition, this project could possibly contain a research component -- benchmarking runtimes of different algorithms with other existing implementations.
 
@@ -57,7 +57,7 @@ The algorithms must be implemented according to the mlpack's neural network inte
 
 **necessary knowledge:** a working knowledge of neural networks and reinforcement learning, willingness to dive into some literature on the topic, basic C++
 
-**recommendations for preparing an application:** To be able to work on this you should be familiar with the source code of mlpack. We suggest that everyone who wishes to apply for this idea, try to compile the source code and explore the source code, especially the neural network code and the code to communicate with the environment. Students should at least go through the source code of the existing neural network code to get a good idea of how much work each algorithm would involve. If you have more time, try to review the documents linked below, and in your application provide comments/questions/ideas/tradeoffs/considerations based on your brainstorming.
+**recommendations for preparing an application:** To be able to work on this you should be familiar with the source code of mlpack. We suggest that everyone who likes to apply for this idea, compile and explore the source code, especially the neural network code and the code to communicate with the environment. If you have more time, try to review the documents linked below, and in your application provide comments/questions/ideas/tradeoffs/considerations based on your brainstorming.
 
 **relevant tickets:** none are open at this time
 
@@ -78,16 +78,13 @@ Recurrent neural networks, such as the Long Short-Term Memory [LSTM](http://dl.a
 </p>
 Recently we’ve seen some exciting attemps attempts to augment RNNs with external memory such as:
 
-* Neural Turing Machine: The [NTM](https://arxiv.org/abs/1410.5401) combines a RNN with an external memory bank and two different attention mechanisms allowing the model to perform many simple algorithms, previously beyond neural networks.
+- **Neural Turing Machine:** The [NTM](https://arxiv.org/abs/1410.5401) combines a RNN with an external memory bank and two different attention mechanisms allowing the model to perform many simple algorithms.
 
-* Neural Programmer: The [Neural programmer](https://arxiv.org/abs/1511.04834) is another approach that uses external memory to learn to create programs in order to solve a task without needing examples of correct programs.
+- **Neural Programmer:** The [Neural programmer](https://arxiv.org/abs/1511.04834) is another approach that uses external memory to learn to create programs in order to solve a task without needing examples of correct programs.
 
-* Neural GPU: The [Neural GPU](https://arxiv.org/abs/1511.08228) is the combination of a convolution on variable size inputs with a recurrent neural network and overcomes the NTM's inability to add and multiply numbers.
-
-* Hierarchical Attentive Memory: [HAM](https://arxiv.org/abs/1602.03218) is some kind different as it uses a binary tree with leaves corresponding to memory cells. With the result to perform memory access in Θ(log n).
+- **Hierarchical Attentive Memory:** [HAM](https://arxiv.org/abs/1602.03218) is some kind different as it uses a binary tree with leaves corresponding to memory cells. With the result to perform memory access in Θ(log n).
 
 The underlying mlpack codebase could be extended to provide an efficient implementation for this kind of problems. A good project will select one or two algorithms and implement them (with tests and documentation) over the course of the summer. Note this project is more research/algorithm oriented, but definitely requires some implementation to evaluate the ideas. In addition, this project could possibly contain another research component -- benchmarking runtimes of different algorithms with other existing implementations.
-
 
 **difficulty:** 8/10
 
@@ -95,7 +92,7 @@ The underlying mlpack codebase could be extended to provide an efficient impleme
 
 **necessary knowledge:** a working knowledge of neural networks, willingness to dive into some literature on the topic, basic C++
 
-**recommendations for preparing an application:** To be able to work on this you should be familiar with the source code of mlpack. We suggest that everyone who wishes to apply for this idea, try to compile the source code and explore the source code, especially the neural network. Students should at least go through the source code of the existing neural network code to get a good idea of how much work each algorithm would involve. If you have more time, try to review the documents linked below, and in your application provide comments/questions/ideas/tradeoffs/considerations based on your brainstorming.
+**recommendations for preparing an application:** To be able to work on this you should be familiar with the source code of mlpack. We suggest that everyone who likes to apply for this idea, try to compile and explore the source code, especially the neural network. If you have more time, try to review the documents linked below, and in your application provide comments/questions/ideas/tradeoffs/considerations based on your brainstorming.
 
 **relevant tickets:** none are open at this time
 
