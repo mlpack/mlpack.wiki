@@ -15,10 +15,9 @@ For an application template, see the [Application Guide](https://github.com/mlpa
 
  * [Reinforcement learning](#reinforcement-learning)
  * [Augmented Recurrent Neural Networks](#augmented-recurrent-neural-networks)
- * [Implement tree types](#implement-tree-types)
+ * [Cross-validation and hyper-parameter tuning infrastructure](#cross-validation-and-hyper-parameter-tuning)
  * [More diverse build slaves (OS X and Windows)](#more-diverse-build-slaves-os-x-and-windows)
  * [Profiling for further optimization](#profiling-for-further-optimization)
- * [Automatic bindings](#automatic-bindings)
  * [Fast k-centers Algorithm & Implementation](#fast-k-centers-algorithm--implementation)
  * [Improvement of tree traversers](#improvement-of-tree-traversers)
  * [LMNN with LRSDP implementation](#lmnn-with-lrsdp-implementation)
@@ -27,9 +26,7 @@ For an application template, see the [Application Guide](https://github.com/mlpa
  * [Essential Deep Learning Modules](#essential-deep-learning-modules)
  * [Alternatives to neighborhood-based collaborative filtering](#alternatives-to-neighborhood-based-collaborative-filtering)
  * [Low rank/sparse optimization using Frank-Wolfe](#low-ranksparse-optimization-using-frank-wolfe)
- * [Approximate nearest neighbor search](#approximate-nearest-neighbor-search)
  * [Dataset and experimentation tools](#dataset-and-experimentation-tools)
- * [Decision trees](#decision-trees)
 
 
 Reinforcement learning
@@ -100,23 +97,22 @@ The underlying mlpack codebase could be extended to provide an efficient impleme
 
 potential mentor(s): Marcus Edel
 
-Implement tree types
---------------------
+Cross-validation and hyper-parameter tuning infrastructure
+----------------------------------------------------------
 
-**description:** mlpack focuses heavily on dual-tree algorithms, which each rely on a type of space tree (data structure).  These tree types include kd-trees, ball trees, cover trees, vantage point trees, R trees, R* trees, metric trees, principal axis trees, k-means trees, random projection trees, Bregman ball trees, UB trees, R+ trees, Hilbert trees, X trees, segment trees, interval trees, range trees, and others.  However, mlpack only implements kd-trees, cover trees, ball trees, R trees, and R* trees.  This project involves implementing other tree types for mlpack.  A good project will select a handful of tree types and implement them (with tests and documentation) over the course of the summer.  The trees must be implemented according to [this example interface](https://github.com/mlpack/mlpack/blob/master/src/mlpack/core/tree/example_tree.hpp) so that they work with any type of dual-tree algorithm.  In addition, this project could possibly contain a research component -- benchmarking runtimes of dual-tree algorithms when different types of trees are used.
+**description:** most data science tasks are not as simple as plugging in some data to a learner and taking the result.  Typically, learners will have hyperparameters to tune, and users will also want to perform some sort of cross-validation to make sure the technique works well.  In the very distant past (~2008-2010), mlpack did have a cross-validation module, but it had to be removed.  Now, it would be a good time to re-add this support.  For this project, it would be up to you to observe the current mlpack API, devise a design for cross-validation or hyper-parameter tuning modules, and then propose this as a project.
 
-**difficulty:** 5/10
+This description isn't done being written yet... but I will return to it and finish it soon!
 
-**deliverable:** Implemented tree types and proof (via tests) that the tree types work with mlpack's dual-tree algorithms
+**difficulty:** 6/10
 
-**necessary knowledge:** Data structures, C++, knowledge of memory management
+**deliverable:** working cross-validation and/or hyper-parameter tuning module
 
-**relevant tickets:** [#184](../issues/184), [#275](../issues/275), [#272](../issues/272), [#227](../issues/227), [#228](../issues/228), [#289](../issues/289)
+**necessary knowledge**: basic data science concepts, good familiarity with C++ and template metaprogramming (since that will probably be necessary), familiarity with mlpack methods API (see src/mlpack/methods/*/)
 
-**potential mentor(s):** Ryan Curtin
+**relevant ticket(s):** none are open at this time
 
-
-
+**potential mentor(s):** Ryan Curtin 
 
 More diverse build slaves (OS X and Windows)
 --------------------------------------------
@@ -148,19 +144,6 @@ Profiling for further optimization
 
 **potential mentor(s):** Ryan Curtin
 
-Automatic bindings
-------------------
-
-**description:** A better alternative to writing bindings by hand would be to have some script which processed machine learning method information and automatically generated bindings for MATLAB, Python, R, and perhaps other languages.  SWIG, unfortunately, is not really an option for this.  This project is somewhat exploratory and may not end up producing results if nothing is available, so this project will be research-intensive.  In all likelihood the project will involve building a binding generator which can take in mlpack executable code (such as src/mlpack/methods/neighbor_search/allknn_main.cpp) and can produce a binding to another language that gives the same options as the command-line interface.
-
-**deliverable:** automatic binding generators for mlpack methods which are easy to maintain
-
-**difficulty:** 6/10
-
-**necessary knowledge:** a working knowledge of what bindings are and a good ability to do research on software
-
-**relevant tickets:** [#202](../issues/202)
-
 Fast k-centers Algorithm & Implementation
 -----------------------------------------
 
@@ -168,13 +151,13 @@ Fast k-centers Algorithm & Implementation
 
 **deliverable:** working, tested k-centers implementation; paper comparing it to basic Gonzales algorithm and other implementations  
 
-**difficulty:** 7/10, but biased by being really related to my (Bill's) thesis work
+**difficulty:** 7/10, but biased by being really related to Bill's thesis work
 
 **necessary knowledge:** some understanding of geometry and spatial data structures, willingness to dive into some literature on the topic, basic C++ 
 
 **relevant tickets:** none open at this time
 
-**potential mentor(s):** Bill March
+**potential mentor(s):** Ryan Curtin, (possibly) Bill March
 
 Improvement of tree traversers
 ------------------------------
@@ -284,27 +267,6 @@ Low rank/sparse optimization using Frank-Wolfe
 
 **potential mentor(s):** Ryan Curtin
 
-Approximate Nearest Neighbor Search
------------------------------------
-
-**description:** mlpack provides an extensible, flexible exact nearest neighbor search implementation in the `src/mlpack/methods/neighbor_search/` directory.  This is a state-of-the-art implementation, with the ability to do dual-tree nearest neighbor search instead of single-tree nearest neighbor search, like other packages (i.e. FLANN, ANN, scikit-learn) do.  However, there is currently no support for approximate nearest neighbor search, despite the popularity of approximate nearest neighbor search.  This is a relatively simple extension to the existing `NeighborSearch` code.  This project would have two components: the first component would be the implementation of approximate nearest neighbor search and either modification of the existing `mlpack_allknn` program or implementation of a new approximate nearest neighbor search command-line program.  The second component would be working with the benchmarking system (https://github.com/zoq/benchmarks/) in order to produce rigorous comparisons between mlpack's approximate nearest neighbor search implementation and other libraries, such as FLANN, ANN, or LSHKIT (and even mlpack's LSH implementation).  Depending on the robustness of the comparisons, this could result in a nice publication exploring the empirical performance of approximate nearest neighbor search schemes as implemented by existing machine learning libraries.
-
-The figure below is some output from the existing benchmarking system on exact nearest neighbor search (from http://mlpack.org/benchmarks.html ); ideally, this project should result in some similar nice figures.
-
-<p align="center">
-<img src="http://ratml.org/misc_img/knn-benchmarks.png" alt="mlpack kNN benchmarks">
-</p>
-
-**deliverable:** working approximate kNN code with tests, benchmarking scripts, benchmark comparison numbers and figures
-
-**difficulty:** 6/10
-
-**necessary knowledge:** C++, Python, background on nearest neighbor search techniques
-
-**relevant tickets:** (have not filled this out yet)
-
-**potential mentor(s):** Ryan Curtin, Bill March
-
 Dataset and experimentation tools
 ---------------------------------
 
@@ -333,6 +295,64 @@ There should be a C++ API for these tools, but also a command-line program that 
 
 **recommendations for preparing an application:** This is an open-ended project and a student should identify in their proposal which problems they intend to solve and clearly illustrate how they intend to solve them.  Should this project be completed, it will likely see a high amount of use, so clear and comprehensive documentation is necessary.  That means that the project proposal should be equally clear on how each of these goals should be accomplished.  There is room for flexibility here, so, if the vision outlined above does not mesh with a vision that you have for this project, that's okay; let's discuss ideas!
 
+Old ideas for GSoC 2015/2016
+============================
+
+Implement tree types
+--------------------
+
+**description:** mlpack focuses heavily on dual-tree algorithms, which each rely on a type of space tree (data structure).  These tree types include kd-trees, ball trees, cover trees, vantage point trees, R trees, R* trees, metric trees, principal axis trees, k-means trees, random projection trees, Bregman ball trees, UB trees, R+ trees, Hilbert trees, X trees, segment trees, interval trees, range trees, and others.  However, mlpack only implements kd-trees, cover trees, ball trees, R trees, and R* trees.  This project involves implementing other tree types for mlpack.  A good project will select a handful of tree types and implement them (with tests and documentation) over the course of the summer.  The trees must be implemented according to [this example interface](https://github.com/mlpack/mlpack/blob/master/src/mlpack/core/tree/example_tree.hpp) so that they work with any type of dual-tree algorithm.  In addition, this project could possibly contain a research component -- benchmarking runtimes of dual-tree algorithms when different types of trees are used.
+
+**difficulty:** 5/10
+
+**deliverable:** Implemented tree types and proof (via tests) that the tree types work with mlpack's dual-tree algorithms
+
+**necessary knowledge:** Data structures, C++, knowledge of memory management
+
+**relevant tickets:** [#184](../issues/184), [#275](../issues/275), [#272](../issues/272), [#227](../issues/227), [#228](../issues/228), [#289](../issues/289)
+
+**potential mentor(s):** Ryan Curtin
+
+**why not this year?**  The past several years have seen the implementation of many types of trees---there are few left.  If you are still interested, you are welcome to create an application for this project, but you will have to find some new types of trees that mlpack does not implement.  The list above is now inaccurate.
+
+Automatic bindings
+------------------
+
+**description:** A better alternative to writing bindings by hand would be to have some script which processed machine learning method information and automatically generated bindings for MATLAB, Python, R, and perhaps other languages.  SWIG, unfortunately, is not really an option for this.  This project is somewhat exploratory and may not end up producing results if nothing is available, so this project will be research-intensive.  In all likelihood the project will involve building a binding generator which can take in mlpack executable code (such as src/mlpack/methods/neighbor_search/allknn_main.cpp) and can produce a binding to another language that gives the same options as the command-line interface.
+
+**deliverable:** automatic binding generators for mlpack methods which are easy to maintain
+
+**difficulty:** 6/10
+
+**necessary knowledge:** a working knowledge of what bindings are and a good ability to do research on software
+
+**relevant tickets:** [#202](../issues/202)
+
+**why not this year?** Automatic bindings are (mostly) implemented now.  There is another project for adding more languages to the automatic bindings---check that one out instead.
+
+Approximate Nearest Neighbor Search
+-----------------------------------
+
+**description:** mlpack provides an extensible, flexible exact nearest neighbor search implementation in the `src/mlpack/methods/neighbor_search/` directory.  This is a state-of-the-art implementation, with the ability to do dual-tree nearest neighbor search instead of single-tree nearest neighbor search, like other packages (i.e. FLANN, ANN, scikit-learn) do.  However, there is currently no support for approximate nearest neighbor search, despite the popularity of approximate nearest neighbor search.  This is a relatively simple extension to the existing `NeighborSearch` code.  This project would have two components: the first component would be the implementation of approximate nearest neighbor search and either modification of the existing `mlpack_allknn` program or implementation of a new approximate nearest neighbor search command-line program.  The second component would be working with the benchmarking system (https://github.com/zoq/benchmarks/) in order to produce rigorous comparisons between mlpack's approximate nearest neighbor search implementation and other libraries, such as FLANN, ANN, or LSHKIT (and even mlpack's LSH implementation).  Depending on the robustness of the comparisons, this could result in a nice publication exploring the empirical performance of approximate nearest neighbor search schemes as implemented by existing machine learning libraries.
+
+The figure below is some output from the existing benchmarking system on exact nearest neighbor search (from http://mlpack.org/benchmarks.html ); ideally, this project should result in some similar nice figures.
+
+<p align="center">
+<img src="http://ratml.org/misc_img/knn-benchmarks.png" alt="mlpack kNN benchmarks">
+</p>
+
+**deliverable:** working approximate kNN code with tests, benchmarking scripts, benchmark comparison numbers and figures
+
+**difficulty:** 6/10
+
+**necessary knowledge:** C++, Python, background on nearest neighbor search techniques
+
+**relevant tickets:** (have not filled this out yet)
+
+**potential mentor(s):** Ryan Curtin, Bill March
+
+**why not this year?** This was already done by Marcos Pividori as part of GSoC 2016.
+
 Decision trees
 --------------
 
@@ -348,8 +368,7 @@ Decision trees
 
 **recommendations for preparing an application:** A good candidate should be familiar with all of the decision tree and density estimation tree functionality in mlpack, in order to make a good decision about how it could be refactored or integrated into one class (or if that is even possible).  API design is one of the most important things here, so the proposal should definitely have a section focusing on the API of the finished project.
 
-Old ideas for GSoC 2015
-=======================
+**why not this year?** Decision trees are now implemented in mlpack.
 
 Neuroevolution algorithms
 ------------------------------------------------
