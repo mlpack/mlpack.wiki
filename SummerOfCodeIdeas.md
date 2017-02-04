@@ -15,7 +15,7 @@ For an application template, see the [Application Guide](https://github.com/mlpa
 
  * [Reinforcement learning](#reinforcement-learning)
  * [Augmented Recurrent Neural Networks](#augmented-recurrent-neural-networks)
- * [Cross-validation and hyper-parameter tuning infrastructure](#cross-validation-and-hyper-parameter-tuning)
+ * [Cross-validation and hyper-parameter tuning infrastructure](#cross-validation-and-hyper-parameter-tuning-infrastructure)
  * [More diverse build slaves (OS X and Windows)](#more-diverse-build-slaves-os-x-and-windows)
  * [Profiling for further optimization](#profiling-for-further-optimization)
  * [Fast k-centers Algorithm & Implementation](#fast-k-centers-algorithm--implementation)
