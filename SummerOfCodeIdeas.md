@@ -407,6 +407,8 @@ To be able to work on this you should be familiar with the source code of mlpack
 
 **potential mentor(s):** Marcus Edel
 
+**why not this year?** This was already done by Bang Liu as part of GSoC 2016. However if you are still interested, you are welcome to create an application for this project since there are still some really interesting ideas that aren't implemented.
+
 We need to go deeper - GoogLeNet
 ----------------------------------------
 
@@ -417,7 +419,6 @@ We need to go deeper - GoogLeNet
 - Addressing the special structure which isn't linear at all, there are auxiliary classifiers connected to the intermediate layers that get also back propagated, to and provide additional regularization.
 
 This project involves some really neat methods, and it would be great if mlpack provided a solid implementation of this architecture including a method to generate possible object locations.
-
 
 **deliverable:** Implemented GoogLeNet architecture including a method to generate possible object locations such as selective search and proof (via tests) that the algorithms work with mlpack's neural network structure.
 
@@ -437,6 +438,8 @@ Another step would be to review the documents below, and to provide comments/que
 - [Deep learning reading list](http://deeplearning.net/reading-list/), [Deep learning bibliography](http://memkite.com/deep-learning-bibliography/)
 
 **potential mentor(s):** Marcus Edel
+
+**why not this year?** This was already done by Nilay Jain as part of GSoC 2016.
 
 Old ideas for GSoC 2013
 =======================
