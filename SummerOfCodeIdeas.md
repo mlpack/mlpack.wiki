@@ -218,7 +218,12 @@ Parallel stochastic optimization methods
 Essential Deep Learning Modules
 ----------------------------------------
 
-**description:** In the past years Deep Learning has markedly attracted a lot of attention in the Machine Learning community for its ability to learn features that allow high performance in a variety of tasks. For example, DeepMind has shown that neural networks can learn to play Atari games just by observing large amounts of images, without being trained explicitly on how to play games. This project involves implementing essential building blocks of deep learning algorithms based on the existing neural network codebase. A good project will select a handful of architectures and implement them (with tests and documentation) over the course of the summer. This could include Restricted Boltzmann Machines (RBM) and training algorithms, Deep Belief Networks (DBN), Radial Basis Function Networks (RBFN) and Bidrectional Recurrent networks (BRN). The architecture should be created to build a foundation for integrating many more models including support for state-of-the-art deep learning techniques.
+**description:** In the past years Deep Learning has markedly attracted a lot of attention in the Machine Learning community for its ability to learn features that allow high performance in a variety of tasks. For example, DeepMind has shown that neural networks can learn to play Atari games just by observing large amounts of images, without being trained explicitly on how to play games. This project involves implementing essential building blocks of deep learning algorithms based on the existing neural network codebase. A good project will select a some of the architectures and implement them (with tests and documentation) over the course of the summer. This could include Restricted Boltzmann Machines (RBM) and training algorithms, Deep Belief Networks (DBN), Radial Basis Function Networks (RBFN) and Bidirectional Recurrent networks (BRN). Generative Adversarial Networks (GAN). The architecture should be designed to build a foundation to integrating many more models including support for other state-of-the-art deep learning techniques. Note this project aims to revisit some of the traditional models from a more modern perspective e.g.:
+
+- **RBM:** [Spike and slab restricted boltzmann machine](http://www.jmlr.org/proceedings/papers/v15/courville11a.html)
+- **RBFN:** [Back to the Future: Radial Basis Function Networks Revisited](http://jmlr.org/proceedings/papers/v51/que16.html), [Learning methods for radial basis function networks](http://www.sciencedirect.com/science/article/pii/S0167739X04000378)
+- **BRN:** [Bidirectional Recurrent Neural Networks](http://dl.acm.org/citation.cfm?id=2205129)
+- **GAN:** [Improved Techniques for Training GANs](https://arxiv.org/abs/1606.03498), [Stacked Generative Adversarial Networks](https://arxiv.org/abs/1612.04357)
 
 **deliverable:** Implemented deep learning modules and proof (via tests) that the code works.
 
@@ -229,7 +234,7 @@ Essential Deep Learning Modules
 **recommendations for preparing an application:**
 Being familiar with the mlpack codebase, especially with existing neural network code is the first step if you wish to take up this task. We suggest that you build mlpack on your system and explore the functionalities. Take a look at the different layers and basic network structures. When you prepare your application, provide some comments/ideas/tradeoffs/considerations about your decision process, when choosing the models you want to implement over the summer.
 
-**relevant tickets:** [#412](../issues/412), [#413](../issues/413), [#414](../issues/414), [#555](../issues/555)
+**relevant tickets:** none open at this time
 
 **references:** [Deep learning reading list](http://deeplearning.net/reading-list/), [Deep learning bibliography](http://memkite.com/deep-learning-bibliography/)
 
