@@ -100,9 +100,48 @@ potential mentor(s): Marcus Edel
 Cross-validation and hyper-parameter tuning infrastructure
 ----------------------------------------------------------
 
-**description:** most data science tasks are not as simple as plugging in some data to a learner and taking the result.  Typically, learners will have hyperparameters to tune, and users will also want to perform some sort of cross-validation to make sure the technique works well.  In the very distant past (~2008-2010), mlpack did have a cross-validation module, but it had to be removed.  Now, it would be a good time to re-add this support.  For this project, it would be up to you to observe the current mlpack API, devise a design for cross-validation or hyper-parameter tuning modules, and then propose this as a project.
+**description:** most data science tasks are not as simple as plugging in some data to a learner and taking the result.  Typically, learners will have hyperparameters to tune, and users will also want to perform some sort of cross-validation to make sure the technique works well.  In the very distant past (~2008-2010), mlpack did have a cross-validation module, but it had to be removed.  Now, it would be a good time to re-add this support.  For this project, it would be up to you to observe the current mlpack API, devise a design for cross-validation and/or hyper-parameter tuning modules, and then implement them.
 
-This description isn't done being written yet... but I will return to it and finish it soon!
+Note that most mlpack learners have a very similar API, with the following training function:
+
+```
+template<typename MatType>
+void Train(MatType& data,
+           arma::Row<size_t>& labels,
+           const X param1 = default, const X param2 = default, const X param3 = default, ...);
+```
+
+This makes it easy for us to create a `CrossValidation` module that can split a training set into some number of folds and evaluate some average measure (accuracy, error, AUC, and others) over all folds.  The API for this could look similar to the idea below:
+
+```
+// Run 10-fold cross-validation on the DecisionTree.
+CrossValidation<DecisionTree<>, Accuracy> cv(trainingSet, trainingLabels);
+const double averageAccuracy = cv.Evaluate(10);
+```
+
+Still, there is extra complexity here---this example glosses over how the user will need to pass non-default training parameters for cross-validation.  That is a detail that will need to be worked out in the proposal.  For the hyper-parameter tuner, we wish to try a number of different values for the training parameters.  I can imagine an API something like this:
+
+```
+/**
+ * Assume DecisionTree::Train() takes data, labels, then a size_t and double parameters:
+ *   Train(MatType, arma::Row<size_t>, size_t, double).
+ */
+
+// The template parameters specify the type of model, and its parameters.
+HyperParameterTuner<DecisionTree<>, size_t, double> tuner(trainingData, trainingLabels, testData, testLabels);
+
+// Now we call Optimize() with the ranges to use for each parameter.
+tuner.Optimize<GridSearchOptimizer<50 /* 50 bins for each dimension */>>(
+    Range<size_t>(1, 50), // range for size_t parameter
+    Range<double>(0.1, 0.5)); // range for double parameter
+
+// Get the best decision tree.
+DecisionTree<>& best = tuner.BestModel();
+// Get the best parameters.
+std::tuple<size_t, double> bestParams = tuner.BestParams();
+```
+
+Note that this is just an idea---there are many details left to be figured out, such as the measure to optimize for, how to handle regression models vs. classification models vs. other types of models, and so forth.  Depending on the complexity of the proposal, it's possible that a single project might handle only the cross-validation module or the hyper-parameter tuner, instead of both.
 
 **difficulty:** 6/10
 
