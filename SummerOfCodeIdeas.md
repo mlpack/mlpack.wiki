@@ -16,7 +16,7 @@ For an application template, see the [Application Guide](https://github.com/mlpa
  * [Reinforcement learning](#reinforcement-learning)
  * [Augmented Recurrent Neural Networks](#augmented-recurrent-neural-networks)
  * [Cross-validation and hyper-parameter tuning infrastructure](#cross-validation-and-hyper-parameter-tuning-infrastructure)
- * [More diverse build slaves (OS X and Windows)](#more-diverse-build-slaves-os-x-and-windows)
+ * [Build testing with Docker and VMs](#build-testing-with-docker-and-vms)
  * [Profiling for further optimization](#profiling-for-further-optimization)
  * [Fast k-centers Algorithm & Implementation](#fast-k-centers-algorithm--implementation)
  * [Improvement of tree traversers](#improvement-of-tree-traversers)
@@ -153,16 +153,24 @@ Note that this is just an idea---there are many details left to be figured out, 
 
 **potential mentor(s):** Ryan Curtin 
 
-More diverse build slaves (OS X and Windows)
---------------------------------------------
+Build testing with Docker and VMs
+---------------------------------
 
-**description:** mlpack has an automatic build server (Jenkins) running at http://knife.lugatgt.org:8088/ and also has two Windows 7 build slaves (x32 and x64).  However, Jenkins is not configured properly to build mlpack on Windows.  Therefore, the correct Jenkins build rules for Windows systems need to be determined and put in place, so that each revision of mlpack can be built and tested on Windows.  In addition, a build server for OS X needs to be set up.  The hardware can be obtained but the installation of necessary packages and setup will need to be done.  Alternatively, it might be possible to use something like AppVeyor to test the Windows build without needing to maintain hardware on Jenkins.  A good project proposal will address the proposed setup and its advantages and disadvantages.
+**description:** mlpack has an automatic build server (Jenkins) running at http://masterblaster.mlpack.org/.  This build server is very powerful---it has 72 cores and 256GB RAM.  However, it is in need of further configuration!  Right now, there is the (git commit build)[http://masterblaster.mlpack.org/job/mlpack%20-%20git%20commit%20test/] and the (nightly matrix build)[http://masterblaster.mlpack.org/job/mlpack%20-%20nightly%20matrix%20build/], but there are some issues that should be addressed:
 
-**difficulty:** 5/10
+ * the build matrix is incomplete---it doesn't test different compilers, different architectures, different Boost versions
+ * there is no testing on OS X
+ * there is no testing on Windows
 
-**deliverable:** Windows and OS X build slaves integrated into Jenkins builds
+The idea behind this project would be to fix these issues.  For the OS X and Windows build, a virtual machine could be used---or I can even supply physical systems with network connections that could be used.  But the real focus of the project should be the matrix build, which is helpful in diagnosing hard-to-find issues that arise under different configurations.  For the matrix build, we can build a number of Docker containers, each with a different set of libraries and compilers, that can be used to build mlpack and run the tests.
 
-**necessary knowledge:** Windows familiarity, Visual Studio, some C++ (for debugging compilation errors)
+The completed project would include a running OS X and Windows build, plus a series of Docker containers used by the matrix build.  Ideally, the Dockerfiles should be automatically generated, so that if, e.g., a new Armadillo version comes out, we can easily generate a new Docker container that can be used.
+
+**difficulty:** 4/10
+
+**deliverable:** Windows/OS X VMs, plus Docker containers for the matrix build, all integrated into Jenkins builds
+
+**necessary knowledge:** some Windows/OS X familiarity, some C++ (for debugging compilation errors), Docker and Jenkins familiarity
 
 **relevant tickets:** none are open at this time
 
