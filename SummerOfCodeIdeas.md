@@ -157,7 +157,7 @@ Note that this is just an idea---there are many details left to be figured out, 
 Build testing with Docker and VMs
 ---------------------------------
 
-**description:** mlpack has an automatic build server (Jenkins) running at http://masterblaster.mlpack.org/.  This build server is very powerful---it has 72 cores and 256GB RAM.  However, it is in need of further configuration!  Right now, there is the (git commit build)[http://masterblaster.mlpack.org/job/mlpack%20-%20git%20commit%20test/] and the (nightly matrix build)[http://masterblaster.mlpack.org/job/mlpack%20-%20nightly%20matrix%20build/], but there are some issues that should be addressed:
+**description:** mlpack has an automatic build server (Jenkins) running at http://masterblaster.mlpack.org/.  This build server is very powerful---it has 72 cores and 256GB RAM.  However, it is in need of further configuration!  Right now, there is the [git commit build](http://masterblaster.mlpack.org/job/mlpack%20-%20git%20commit%20test/) and the [nightly matrix build](http://masterblaster.mlpack.org/job/mlpack%20-%20nightly%20matrix%20build/), but there are some issues that should be addressed:
 
  * the build matrix is incomplete---it doesn't test different compilers, different architectures, different Boost versions
  * there is no testing on OS X
