@@ -1,4 +1,4 @@
-Ideas for Google Summer of Code 2016
+Ideas for Google Summer of Code 2017
 ====================================
 
 These are a list of ideas compiled by mlpack developers; they range from simpler code maintenance tasks to difficult machine learning algorithm implementation, which means that there are suitable ideas for a wide range of student abilities and interests.  The "necessary knowledge" sections can often be replaced with "willing to learn" for the easier projects, and for some of the more difficult problems, a full understanding of the description statement and some coding knowledge is sufficient.
@@ -26,8 +26,7 @@ For an application template, see the [Application Guide](https://github.com/mlpa
  * [Essential Deep Learning Modules](#essential-deep-learning-modules)
  * [Alternatives to neighborhood-based collaborative filtering](#alternatives-to-neighborhood-based-collaborative-filtering)
  * [Low rank/sparse optimization using Frank-Wolfe](#low-ranksparse-optimization-using-frank-wolfe)
- * [Dataset and experimentation tools](#dataset-and-experimentation-tools)
-
+ * [Better benchmarking](#better-benchmarking)
 
 Reinforcement learning
 --------------------
@@ -152,6 +151,8 @@ Note that this is just an idea---there are many details left to be figured out, 
 **relevant ticket(s):** none are open at this time
 
 **potential mentor(s):** Ryan Curtin 
+
+**recommendations for preparing an application:** This project can't really be designed on-the-fly, so a good proposal will have already gone through the existing codebase and identified what parts of the API will need to change (if any), what the API for the hyper-parameter tuner and cross-validation 
 
 Build testing with Docker and VMs
 ---------------------------------
@@ -319,33 +320,34 @@ Low rank/sparse optimization using Frank-Wolfe
 
 **potential mentor(s):** Ryan Curtin
 
-Dataset and experimentation tools
----------------------------------
+Better benchmarking
+-------------------
 
-**description:** I would say that 90% of any machine learning problem is getting the data into a workable format.  Real-world data is noisy, has missing values, is encoded improperly, is in weird formats, and has all kinds of other problems.  Diagnosing and fixing these issues, and then preparing the data for input into a machine learning system, is often the most time-consuming part of the process.  Usually, this is done with a conglomeration of Python tools (like pandas for instance), but it would be useful if mlpack users did not need to preprocess their data in other software tools before putting it into mlpack.  Thus, there are some useful pieces of functionality that could be added to mlpack:
+**description:** Back in 2013, Marcus Edel built a very useful benchmarking system, found at https://github.com/zoq/benchmarks.  This has been useful for comparing mlpack's performance to other libraries, and gives us nice graphs like this one:
 
- * checking a dataset for loading problems and printing errors
- * imputation strategies for missing variables
- * splitting a dataset into a training and test set
- * converting categorical features into binary features (or numeric features)
+![knn benchmarks](http://www.ratml.org/misc_img/benchmark.png)
 
-There should be a C++ API for these tools, but also a command-line program that could be used.  Below is an example gif of what the interface might be able to do; this can be used as inspiration for a project proposal.
+Although we as mlpack developers can use the benchmarking system and it's been very useful for us, it's less useful to the general public unless we compare thoroughly against other current implementations.  There are many mlpack methods that have been added since the system has been built but are not benchmarked---some examples include the decision tree implementation, the Hoeffding tree implementation, parts of the ANN code, the DBSCAN implementation, and more.
 
-<p align="center">
-<img src="http://ratml.org/misc_img/check-data-rec.gif" alt="mlpack kNN benchmarks">
-</p>
+There are a couple of different ideas to this project:
 
-**deliverable:** command-line program for dataset tools and C++ API, plus extensive documentation and tutorials on how to use it
+ * Select some mlpack algorithms that aren't currently well benchmarked, and add benchmarking scripts for mlpack's implementations and other implementations.  At the end of the summer, we could have several images like the one above that show the speed of mlpack's implementations.
 
-**difficulty:** 3/10
+ * Select a single mlpack algorithm and focus on rigorously benchmarking that algorithm, and improving its runtime so that it is the fastest of all the implementations that are being compared.
 
-**necessary knowledge:** C++, preferably familiarity with data science workflows and tools
+Even a combination of those two ideas could be useful.
+
+For more information on the benchmarking project, see https://github.com/zoq/benchmarks/wiki/Google-Summer-of-Code-2014-:-Improvement-of-Automatic-Benchmarking-System.
+
+**deliverable:** benchmarks for mlpack algorithms and other implementations, with finished comparisons of runtimes or other performance measures
+
+**difficulty:** 5/10
+
+**necessary knowledge:** must be familiar with the machine learning algorithms that are being benchmarked, in order to be able to produce meaningful and relevant comparisons
 
 **relevant tickets:** none at this time
 
 **potential mentor(s):** Ryan Curtin
-
-**recommendations for preparing an application:** This is an open-ended project and a student should identify in their proposal which problems they intend to solve and clearly illustrate how they intend to solve them.  Should this project be completed, it will likely see a high amount of use, so clear and comprehensive documentation is necessary.  That means that the project proposal should be equally clear on how each of these goals should be accomplished.  There is room for flexibility here, so, if the vision outlined above does not mesh with a vision that you have for this project, that's okay; let's discuss ideas!
 
 Old ideas for GSoC 2015/2016
 ============================
@@ -455,6 +457,36 @@ To be able to work on this you should be familiar with the source code of mlpack
 **potential mentor(s):** Marcus Edel
 
 **why not this year?** This was already done by Bang Liu as part of GSoC 2016. However if you are still interested, you are welcome to create an application for this project since there are still some really interesting ideas that aren't implemented.
+
+Dataset and experimentation tools
+---------------------------------
+
+**description:** I would say that 90% of any machine learning problem is getting the data into a workable format.  Real-world data is noisy, has missing values, is encoded improperly, is in weird formats, and has all kinds of other problems.  Diagnosing and fixing these issues, and then preparing the data for input into a machine learning system, is often the most time-consuming part of the process.  Usually, this is done with a conglomeration of Python tools (like pandas for instance), but it would be useful if mlpack users did not need to preprocess their data in other software tools before putting it into mlpack.  Thus, there are some useful pieces of functionality that could be added to mlpack:
+
+ * checking a dataset for loading problems and printing errors
+ * imputation strategies for missing variables
+ * splitting a dataset into a training and test set
+ * converting categorical features into binary features (or numeric features)
+
+There should be a C++ API for these tools, but also a command-line program that could be used.  Below is an example gif of what the interface might be able to do; this can be used as inspiration for a project proposal.
+
+<p align="center">
+<img src="http://ratml.org/misc_img/check-data-rec.gif" alt="mlpack kNN benchmarks">
+</p>
+
+**deliverable:** command-line program for dataset tools and C++ API, plus extensive documentation and tutorials on how to use it
+
+**difficulty:** 3/10
+
+**necessary knowledge:** C++, preferably familiarity with data science workflows and tools
+
+**relevant tickets:** none at this time
+
+**potential mentor(s):** Ryan Curtin
+
+**recommendations for preparing an application:** This is an open-ended project and a student should identify in their proposal which problems they intend to solve and clearly illustrate how they intend to solve them.  Should this project be completed, it will likely see a high amount of use, so clear and comprehensive documentation is necessary.  That means that the project proposal should be equally clear on how each of these goals should be accomplished.  There is room for flexibility here, so, if the vision outlined above does not mesh with a vision that you have for this project, that's okay; let's discuss ideas!
+
+**why not this year?** Keon Kim did this project last year.  However, the `mlpack_check_data` tool was not implemented, so if you have a good idea for how to do that, feel free to bring it up for discussion!
 
 We need to go deeper - GoogLeNet
 ----------------------------------------
