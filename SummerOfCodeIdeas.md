@@ -27,6 +27,7 @@ For an application template, see the [Application Guide](https://github.com/mlpa
  * [Alternatives to neighborhood-based collaborative filtering](#alternatives-to-neighborhood-based-collaborative-filtering)
  * [Low rank/sparse optimization using Frank-Wolfe](#low-ranksparse-optimization-using-frank-wolfe)
  * [Better benchmarking](#better-benchmarking)
+ * [Profiling for parallelization](#profiling-for-parallelization)
 
 Reinforcement learning
 --------------------
@@ -348,6 +349,36 @@ For more information on the benchmarking project, see https://github.com/zoq/ben
 **relevant tickets:** none at this time
 
 **potential mentor(s):** Ryan Curtin
+
+Profiling for Parallelization
+---------------------------------
+
+Efficiency and scalability is very important for the users of mlpack.
+
+Some of our algorithms, such as the DTree (`methods/det`) and LSH (`methods/lsh`) already employ parallelism through OpenMP, to speed things up without complicating the codebase too much. Unfortunatelly, there's still a lot of algorithms implemented in mlpack that currently only utilize a single core.
+
+For this project, you will explore the mlpack codebase, and identify algorithms that you can parallelize with OpenMP so we can take advantage of the multiple cores most machines have.
+
+There are multiple ways mlpack could employ parallelism. Some of these are:
+
+ * Replacing the embarassingly parallel sections, for example code that performs the same computation for multiple data, with parallel code.
+ * Substituting the algorithm itself with a parallel version, that works for 1 or more threads (since some users might still want to use the singlethreaded code).
+ * Identifying and parallelizing bottlenecks in the core libraries of mlpack - this might offer significant performance boost for many algorithms, however it may be difficult to test, and might end up being underwhelming in most situations, since mlpack relies on OpenBLAS (under Armadillo) for all our matrix computations. (OpenBLAS is already multi-threaded)
+
+Furthermore, another contribution could be identifying thread-unsafe sections of code in the core libraries, and modifying it to make it thread-safe. This will have significant impact for future developers, since it will be easier for them to write parallel code. (once the sequential version has been thoroughly debugged)
+
+**difficulty:** 5/10 - 9/10, depending on the chosen approach(es).
+
+**deliverable:** Implemented parallel versions of the selected algorithms in OpenMP. Correctness tests. Benchmarking of the parallel algorithm versions for comparison with other libraries and past performance. You can take a look at the [Better benchmarking](#better-benchmarking) project description and https://github.com/zoq/benchmarks for more information on the benchmarking tool mlpack uses.
+
+**necessary knowledge:** Methods for profiling source code. C++ working knowledge. Parallelization techniques (preferably OpenMP).
+
+**relevant tickets:** 173
+
+**potential mentor(s):** Yannis Mentekidis
+
+**recommendations for preparing an application:** The project description is vague. A good proposal will solidify some of the ideas, and propose both what parts of the code base need changing and what needs to be added to the API - as mentioned, users might not want to employ this feature.
+
 
 Old ideas for GSoC 2015/2016
 ============================
