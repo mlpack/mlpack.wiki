@@ -171,14 +171,24 @@ MSYS2 + QT
 
 If you are getting strange errors linking your QT application with mlpack library as, for example, "undefined reference to `mlpack::Log::Assert(bool, std::string const&)'", try changing your compiler... 
 
-At least in one case it has been reported that using compilers provided with Qt4.8.7 (g++ 4.8.2) & Qt5.5.0 (g++ 4.9.2) fails... while using g++ 5.3.0 was succesfull...
+At least in one case it has been reported that using compilers provided with Qt4.8.7 (g++ 4.8.2) & Qt5.5.0 (g++ 4.9.2) fails... while using g++ 5.3.0 was successful...
 
+Notes for linking mlpack in applications
+----------------------------------------
+
+If you are having linking errors, you might consider the following steps:
+
+1.  In case of BLAS linking errors, add __libopenblas.dll.a__ file from __mlpack-x.y.z\packages\OpenBLAS.0.2.14.1\lib\native\lib\x64__ *or* __mlpack-x.y.z\packages\OpenBLAS.0.2.14.1\lib\native\lib\x32__ (depending upon the configuration of the system) to "Additional Dependencies" of the project.
+
+2. In case of the error "The program can't start because mlpack.dll is missing from your computer. Try reinstalling the program to fix this problem.": copy the __mlpack.dll__ file from __mlpack-x.y.z\build__ into the current project folder according to [this IRC discussion](http://www.mlpack.org/irc/mlpack.20161214.html).
 
 Other Documentation
 -------------------
 
 More information might be found in the following Windows-related tickets:
 
+* #881
+* #865
 * #613
 * #200
 * #211
