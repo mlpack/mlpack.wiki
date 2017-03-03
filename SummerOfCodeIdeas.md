@@ -346,7 +346,7 @@ For more information on the benchmarking project, see https://github.com/zoq/ben
 
 **necessary knowledge:** must be familiar with the machine learning algorithms that are being benchmarked, in order to be able to produce meaningful and relevant comparisons
 
-**relevant tickets:** none at this time
+**relevant tickets:** #886
 
 **potential mentor(s):** Ryan Curtin
 
