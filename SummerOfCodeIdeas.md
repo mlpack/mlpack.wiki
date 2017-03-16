@@ -311,7 +311,7 @@ Low rank/sparse optimization using Frank-Wolfe
 
 **description:** The past decade has seen an explosion of work focusing on underdetermined linear inverse problems, where the solution is assume to have some sparse structure. Compressed sensing, matrix recovery, lasso, etc all fall under this framework. Many specialized algorithms have been developed for particular problem instances. Recently, researchers have realized that many of these algorithms are actually instances of the same Frank-Wolfe algorithm. The [Frank-Wolfe](http://en.wikipedia.org/wiki/Frank%E2%80%93Wolfe_algorithm) algorithm is an old algorithm to optimize a general convex function over a compact set. Martin Jaggi in this [awesome paper](http://m8j.net/math/revisited-FW.pdf) showed how algorithms such as [orthogonal matching pursuit](http://en.wikipedia.org/wiki/Matching_pursuit) and various low rank matrix recovery algorithms are simply instances of Frank-Wolfe, and proved general O(1/k) convergence rates. This is really neat stuff, and it would be great if mlpack provided a solid implementation of this framework.
 
-**deliverable:** An implementation of Frank-Wolfe for the various atomic norms listed in Jaggi's paper, complete with test cases. The implementation should be general enough that we can recovery OMP by simply setting a few template parameters.
+**deliverable:** An implementation of Frank-Wolfe for the various atomic norms listed in Jaggi's paper, complete with test cases. The implementation should be general enough that we can recover OMP (orthogonal matching pursuit) by simply setting a few template parameters.
 
 **difficulty:** 7/10
 
