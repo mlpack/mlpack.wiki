@@ -3,6 +3,7 @@
 
 There are some things to be done before a release which are easy to forget but shouldn't be forgotten.  A simple guide is here:
 
+1.  Pull in new features to release branch as needed (see notes).
 1.  Ensure all supported configurations compile and the tests work on the build server.
 1.  Check the Windows build.
 1.  Ensure authors/copyright files are correct in tags/mlpack-x.y.z/.
@@ -62,3 +63,25 @@ You can check which files have a license like this:
 ```
 for i in `find src/ -iname '*.[hc]pp'`; do echo -n $i": "; cat $i | grep 'mlpack is free software;' | wc -l; done | grep -v ': 1' | grep -v 'arma_extend' | grep -v 'boost_backport' | grep -v 'arma_config.hpp' | grep -v 'gitversion.hpp'
 ```
+
+You can get a list of all commits to master (doesn't print merge histories) like this:
+
+```
+# The first commit is the first commit since the last release.
+git log --first-parent master --oneline ac73c69^..master
+```
+
+Then you can get the name of a branch to find its history:
+
+```
+# Get the name of the branch:
+git show-branch | grep -A 2 'term to search for'
+```
+
+Or you can get the list of commits on Github.  In either case, then you can get a list of what to cherry-pick with (assuming branch commit `master~136^2` or similar):
+
+```
+git log --reverse --first-parent master~136^2 --oneline master~136^2~10..master~136^2
+```
+
+(where only 10 commits are shown here; you need to get the exact number from the PR or by inspecting the history) and then it is easy to take this and pipe the commits to `git cherry-pick`.
