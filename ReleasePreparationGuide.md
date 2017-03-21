@@ -13,7 +13,7 @@ There are some things to be done before a release which are easy to forget but s
 1.  Change PROJECT_NUMBER to x.y.z in Doxyfile.
 1.  Update versions in `src/mlpack/core/util/version.hpp`.
 1.  Update `src/mlpack/CMakeLists.txt` so that VERSION and SOVERSION are right.
-1.  Add license to all files.
+1.  Add license to all files. (see other notes)
 1.  `git archive --prefix=mlpack-A.B.x/ mlpack-A.B.x | gzip > mlpack-x.y.z.tar.gz`
 1.  Copy the .tar.gz to mlpack.org/files/.
 1.  Increment the version on the website index page and download.html.
@@ -53,3 +53,12 @@ We need to rebuild the benchmark reports so that the figure colors are right for
 8. Copy index.html to www.mlpack.org:/var/www/www.mlpack.org/benchmark.html and all the support files too.
 9. Use vimdiff to copy changes from benchmark-old.html to benchmark.html.  This should include loading another css stylesheet, adding the header and navigation menu to the top of the page, and removing the top graph (because it might be confusing to users who aren't sure what it means).
 10. Change the version in the phrase "This page contains benchmarks for the various algorithms implemented in mlpack x.y.z."
+
+Other notes
+-----------
+
+You can check which files have a license like this:
+
+```
+for i in `find src/ -iname '*.[hc]pp'`; do echo -n $i": "; cat $i | grep 'mlpack is free software;' | wc -l; done | grep -v ': 1' | grep -v 'arma_extend' | grep -v 'boost_backport' | grep -v 'arma_config.hpp' | grep -v 'gitversion.hpp'
+```
