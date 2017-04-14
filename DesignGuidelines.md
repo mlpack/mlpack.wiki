@@ -480,5 +480,5 @@ Citations
 
 Following a lengthy discussion in [#195](https://github.com/mlpack/mlpack/issues/195), consensus was that there should be
 
-* no citations in the `-h` output of any mlpack program (that is, no citations in `PROGRAM_INFO()` macros)
-* citations in comments should be in BiBTeX format (keep it simple -- author, year, pages, title, journal/conference; no need for the DOI or URL or abstract or anything)
+* no citations in the `-h` output of any mlpack program (that is, no citations in `PROGRAM_INFO()` macros).
+* citations in comments should be in BiBTeX format (keep it simple -- author, year, pages, title, journal/conference; no need for the DOI or URL or abstract or anything).  One exception for URLs is arXiv papers; for instance, ICLR does not have proceedings; all the papers are on arXiv.  So we can assume that arXiv URLs won't go out of date and therefore they should be ok to put in the code.
