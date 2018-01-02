@@ -46,7 +46,7 @@ The idea behind this project would be, to use mlpack for various robotic manipul
 
 **difficulty:** 8/10
 
-**deliverable:** working simulator and pipline
+**deliverable:** working simulator and pipeline
 
 
 **necessary knowledge:** basic data science concepts, good familiarity with C++, Python and template metaprogramming (since that will probably be necessary), familiarity with mlpack methods API (see [src/mlpack/methods/*/](https://github.com/mlpack/mlpack/tree/master/src/mlpack/methods))
