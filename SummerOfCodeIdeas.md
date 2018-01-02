@@ -29,6 +29,34 @@ For an application template, see the [Application Guide](https://github.com/mlpa
  * [Better benchmarking](#better-benchmarking)
  * [Profiling for parallelization](#profiling-for-parallelization)
 
+
+Robotic arm - mlpack in the wild
+--------------------
+
+You are likely pretty good at picking things up. That’s really great. Part of the reason that you’re pretty good at picking things up is that when you were young, you spent a lot of time trying to pick things up and learning from your experiences. For the industrial task, say, sorting objects we don't want to wait through the equivalent of an entire robotic childhood, we want robots to operate in unstructured environments while learning many tasks on the fly, either by themselves or with the assistance of a human teacher.
+
+<p align="center">
+<img src="http://kurg.org/media/robotic_arm.gif" alt="robotic arm">
+</p>
+
+This project takes up on the idea and explores different approaches towards teaching manipulation tasks to robots by applying  (already implemented) learning methods. To show the learning process, we can provide access to a standard robot arm that can be used to demonstrate your work.
+
+The idea behind this project would be, to use mlpack for various robotic manipulation tasks. The completed project would include an implementation of a simulator based on the existing robot arm, plus and that's the real focus of the project; implementing a pipeline (with tests and documentation) that uses different mlpack methods to solve the chosen task over the course of the summer. For this project, it would be up to you to observe the current mlpack API and methods, devise a design for the pipeline, and then implement everything. One idea would be to implement the simulator using processing, use OpenCV for the image processing and at the end mlpack's reinforcement framework for the model optimization. Note that this is just an idea---there are many details left to be figured out.
+
+
+**difficulty:** 8/10
+
+**deliverable:** working simulator and pipline
+
+
+**necessary knowledge:** basic data science concepts, good familiarity with C++, Python and template metaprogramming (since that will probably be necessary), familiarity with mlpack methods API (see [src/mlpack/methods/*/](https://github.com/mlpack/mlpack/tree/master/src/mlpack/methods))
+
+**relevant tickets:** none are open at this time
+
+**potential mentor(s):** Marcus Edel
+
+**recommendations for preparing an application:** To be able to work on this you should be familiar with the source code of mlpack. We suggest that everyone who likes to apply for this idea, try to compile and explore the source code, especially the neural network and reinforcement code.
+
 Reinforcement learning
 --------------------
 
