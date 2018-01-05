@@ -14,9 +14,7 @@ For more information on any of these projects, visit #mlpack in freenode (IRC) o
 For an application template, see the [Application Guide](https://github.com/mlpack/mlpack/wiki/Google-Summer-of-Code-Application-Guide).
 
  * [Reinforcement learning](#reinforcement-learning)
- * [Augmented Recurrent Neural Networks](#augmented-recurrent-neural-networks)
  * [Cross-validation and hyper-parameter tuning infrastructure](#cross-validation-and-hyper-parameter-tuning-infrastructure)
- * [Build testing with Docker and VMs](#build-testing-with-docker-and-vms)
  * [Profiling for further optimization](#profiling-for-further-optimization)
  * [Fast k-centers Algorithm & Implementation](#fast-k-centers-algorithm--implementation)
  * [Improvement of tree traversers](#improvement-of-tree-traversers)
@@ -90,41 +88,6 @@ The algorithms must be implemented according to the mlpack's neural network inte
 
 potential mentor(s): Marcus Edel
 
-Augmented Recurrent Neural Networks
---------------------
-
-Recurrent neural networks, such as the Long Short-Term Memory [LSTM](http://dl.acm.org/citation.cfm?id=1246450), have proven to be powerful sequence learning models. However, one limitation of the LSTM architecture is that the number of parameters grows proportionally to the square of the size of the memory, making them unsuitable for problems requiring large amounts of long-term memory. Recent approaches augmented with external memory have the ability to eluded the capabilities of traditional LSTMs and to learn algorithmic solutions to complex tasks.
-
-<p align="center">
-<img src="http://kurg.org/media/turing_machine.gif" alt="turing machine sample">
-</p>
-<p align="center">
-<sup>The animation was created by using the <a href="https://turingmachinesimulator.com/">Turing Machine Simulator</a> check it out it's awesome.</sup>
-</p>
-Recently we’ve seen some exciting attemps attempts to augment RNNs with external memory such as:
-
-- **Neural Turing Machine:** The [NTM](https://arxiv.org/abs/1410.5401) combines a RNN with an external memory bank and two different attention mechanisms allowing the model to perform many simple algorithms.
-
-- **Neural Programmer:** The [Neural programmer](https://arxiv.org/abs/1511.04834) is another approach that uses external memory to learn to create programs in order to solve a task without needing examples of correct programs.
-
-- **Hierarchical Attentive Memory:** [HAM](https://arxiv.org/abs/1602.03218) is some kind different as it uses a binary tree with leaves corresponding to memory cells. With the result to perform memory access in Θ(log n).
-
-The underlying mlpack codebase could be extended to provide an efficient implementation for this kind of problems. A good project will select one or two algorithms and implement them (with tests and documentation) over the course of the summer. Note this project is more research/algorithm oriented, but definitely requires some implementation to evaluate the ideas. In addition, this project could possibly contain another research component -- benchmarking runtimes of different algorithms with other existing implementations.
-
-**difficulty:** 8/10
-
-**deliverable:** Implemented algorithms and proof (via tests) that the algortihms work with the mlpack's code base.
-
-**necessary knowledge:** a working knowledge of neural networks, willingness to dive into some literature on the topic, basic C++
-
-**recommendations for preparing an application:** To be able to work on this you should be familiar with the source code of mlpack. We suggest that everyone who likes to apply for this idea, try to compile and explore the source code, especially the neural network. If you have more time, try to review the documents linked below, and in your application provide comments/questions/ideas/tradeoffs/considerations based on your brainstorming.
-
-**relevant tickets:** none are open at this time
-
-**references:** [Deep learning reading list](http://deeplearning.net/reading-list/), [Deep learning bibliography](http://memkite.com/deep-learning-bibliography/), [Neural Turing Machine](https://arxiv.org/abs/1410.5401), [Neural programmer](https://arxiv.org/abs/1511.04834), [Neural GPU](https://arxiv.org/abs/1511.08228), [Hierarchical Attentive Memory](https://arxiv.org/abs/1602.03218)
-
-potential mentor(s): Marcus Edel
-
 Cross-validation and hyper-parameter tuning infrastructure
 ----------------------------------------------------------
 
@@ -183,28 +146,7 @@ Note that this is just an idea---there are many details left to be figured out, 
 
 **recommendations for preparing an application:** This project can't really be designed on-the-fly, so a good proposal will have already gone through the existing codebase and identified what parts of the API will need to change (if any), what the API for the hyper-parameter tuner and cross-validation 
 
-Build testing with Docker and VMs
----------------------------------
 
-**description:** mlpack has an automatic build server (Jenkins) running at http://masterblaster.mlpack.org/.  This build server is very powerful---it has 72 cores and 256GB RAM.  However, it is in need of further configuration!  Right now, there is the [git commit build](http://masterblaster.mlpack.org/job/mlpack%20-%20git%20commit%20test/) and the [nightly matrix build](http://masterblaster.mlpack.org/job/mlpack%20-%20nightly%20matrix%20build/), but there are some issues that should be addressed:
-
- * the build matrix is incomplete---it doesn't test different compilers, different architectures, different Boost versions
- * there is no testing on OS X
- * there is no testing on Windows
-
-The idea behind this project would be to fix these issues.  For the OS X and Windows build, a virtual machine could be used---or I can even supply physical systems with network connections that could be used.  But the real focus of the project should be the matrix build, which is helpful in diagnosing hard-to-find issues that arise under different configurations.  For the matrix build, we can build a number of Docker containers, each with a different set of libraries and compilers, that can be used to build mlpack and run the tests.
-
-The completed project would include a running OS X and Windows build, plus a series of Docker containers used by the matrix build.  Ideally, the Dockerfiles should be automatically generated, so that if, e.g., a new Armadillo version comes out, we can easily generate a new Docker container that can be used.
-
-**difficulty:** 4/10
-
-**deliverable:** Windows/OS X VMs, plus Docker containers for the matrix build, all integrated into Jenkins builds
-
-**necessary knowledge:** some Windows/OS X familiarity, some C++ (for debugging compilation errors), Docker and Jenkins familiarity
-
-**relevant tickets:** none are open at this time
-
-**potential mentor(s):** Ryan Curtin
 
 Profiling for further optimization
 ----------------------------------
@@ -376,7 +318,7 @@ For more information on the benchmarking project, see https://github.com/zoq/ben
 
 **relevant tickets:** #886
 
-**potential mentor(s):** Ryan Curtin
+**potential mentor(s):** Ryan Curtin, Marcus Edel
 
 Profiling for Parallelization
 ---------------------------------
@@ -408,8 +350,66 @@ Furthermore, another contribution could be identifying thread-unsafe sections of
 **recommendations for preparing an application:** The project description is vague. A good proposal will solidify some of the ideas, and propose both what parts of the code base need changing and what needs to be added to the API - as mentioned, users might not want to employ this feature.
 
 
-Old ideas for GSoC 2015/2016
+Old ideas for GSoC 2015/2016/2017
 ============================
+
+Augmented Recurrent Neural Networks
+--------------------
+
+Recurrent neural networks, such as the Long Short-Term Memory [LSTM](http://dl.acm.org/citation.cfm?id=1246450), have proven to be powerful sequence learning models. However, one limitation of the LSTM architecture is that the number of parameters grows proportionally to the square of the size of the memory, making them unsuitable for problems requiring large amounts of long-term memory. Recent approaches augmented with external memory have the ability to eluded the capabilities of traditional LSTMs and to learn algorithmic solutions to complex tasks.
+
+<p align="center">
+<img src="http://kurg.org/media/turing_machine.gif" alt="turing machine sample">
+</p>
+<p align="center">
+<sup>The animation was created by using the <a href="https://turingmachinesimulator.com/">Turing Machine Simulator</a> check it out it's awesome.</sup>
+</p>
+Recently we’ve seen some exciting attemps attempts to augment RNNs with external memory such as:
+
+- **Neural Turing Machine:** The [NTM](https://arxiv.org/abs/1410.5401) combines a RNN with an external memory bank and two different attention mechanisms allowing the model to perform many simple algorithms.
+
+- **Neural Programmer:** The [Neural programmer](https://arxiv.org/abs/1511.04834) is another approach that uses external memory to learn to create programs in order to solve a task without needing examples of correct programs.
+
+- **Hierarchical Attentive Memory:** [HAM](https://arxiv.org/abs/1602.03218) is some kind different as it uses a binary tree with leaves corresponding to memory cells. With the result to perform memory access in Θ(log n).
+
+The underlying mlpack codebase could be extended to provide an efficient implementation for this kind of problems. A good project will select one or two algorithms and implement them (with tests and documentation) over the course of the summer. Note this project is more research/algorithm oriented, but definitely requires some implementation to evaluate the ideas. In addition, this project could possibly contain another research component -- benchmarking runtimes of different algorithms with other existing implementations.
+
+**difficulty:** 8/10
+
+**deliverable:** Implemented algorithms and proof (via tests) that the algortihms work with the mlpack's code base.
+
+**necessary knowledge:** a working knowledge of neural networks, willingness to dive into some literature on the topic, basic C++
+
+**recommendations for preparing an application:** To be able to work on this you should be familiar with the source code of mlpack. We suggest that everyone who likes to apply for this idea, try to compile and explore the source code, especially the neural network. If you have more time, try to review the documents linked below, and in your application provide comments/questions/ideas/tradeoffs/considerations based on your brainstorming.
+
+**relevant tickets:** none are open at this time
+
+**references:** [Deep learning reading list](http://deeplearning.net/reading-list/), [Deep learning bibliography](http://memkite.com/deep-learning-bibliography/), [Neural Turing Machine](https://arxiv.org/abs/1410.5401), [Neural programmer](https://arxiv.org/abs/1511.04834), [Neural GPU](https://arxiv.org/abs/1511.08228), [Hierarchical Attentive Memory](https://arxiv.org/abs/1602.03218)
+
+potential mentor(s): Marcus Edel
+
+Build testing with Docker and VMs
+---------------------------------
+
+**description:** mlpack has an automatic build server (Jenkins) running at http://masterblaster.mlpack.org/.  This build server is very powerful---it has 72 cores and 256GB RAM.  However, it is in need of further configuration!  Right now, there is the [git commit build](http://masterblaster.mlpack.org/job/mlpack%20-%20git%20commit%20test/) and the [nightly matrix build](http://masterblaster.mlpack.org/job/mlpack%20-%20nightly%20matrix%20build/), but there are some issues that should be addressed:
+
+ * the build matrix is incomplete---it doesn't test different compilers, different architectures, different Boost versions
+ * there is no testing on OS X
+ * there is no testing on Windows
+
+The idea behind this project would be to fix these issues.  For the OS X and Windows build, a virtual machine could be used---or I can even supply physical systems with network connections that could be used.  But the real focus of the project should be the matrix build, which is helpful in diagnosing hard-to-find issues that arise under different configurations.  For the matrix build, we can build a number of Docker containers, each with a different set of libraries and compilers, that can be used to build mlpack and run the tests.
+
+The completed project would include a running OS X and Windows build, plus a series of Docker containers used by the matrix build.  Ideally, the Dockerfiles should be automatically generated, so that if, e.g., a new Armadillo version comes out, we can easily generate a new Docker container that can be used.
+
+**difficulty:** 4/10
+
+**deliverable:** Windows/OS X VMs, plus Docker containers for the matrix build, all integrated into Jenkins builds
+
+**necessary knowledge:** some Windows/OS X familiarity, some C++ (for debugging compilation errors), Docker and Jenkins familiarity
+
+**relevant tickets:** none are open at this time
+
+**potential mentor(s):** Ryan Curtin
 
 Implement tree types
 --------------------
