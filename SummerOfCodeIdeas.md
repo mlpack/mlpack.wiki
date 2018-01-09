@@ -62,11 +62,11 @@ Back in 2015 DeepMind published their landmark Nature [article](https://arxiv.or
 
 - **Double DQN:** The Double DQN algorithm was released by [Google’s DeepMind group](https://arxiv.org/abs/1509.06461) back in 2015, and adds stability to the learning by using a Q evaluation which is known, to overestimate action values under certain conditions, to use in the td-error formula that is less prone to "jiggering".
 
-- **Asynchronous Advantage Actor-Critic:** The A3C algorithm was also released by [Google’s DeepMind group](https://arxiv.org/abs/1602.01783) earlier in 2015, and it made a splash by essentially obsoleting DQN. It was faster, simpler, more robust, and able to achieve much better scores on the standard battery of Deep RL tasks.
+- **Proximal Policy Optimization Algorithms:** The PPO method was released by [OpenAI](https://arxiv.org/pdf/1707.06347.pdf) in 2017, and it made a splash by it's state of the art performance, while being much easier to implement.
 
 - **Persistent Advantage Learning DQN:** In [Google’s DeepMind group](https://arxiv.org/abs/1512.04860) presented a novel RL exploration bonus based on an adaptation of count-based exploration for high-dimensional spaces. One of the main benefits is that the agent is able to recognize and adjust its behaviors efficiently to salient events.
 
-The algorithms must be implemented according to the mlpack's neural network interface so that they work with various layer and network structures. In addition, this project could possibly contain a research component -- benchmarking runtimes of different algorithms with other existing implementations.
+The algorithms must be implemented according to mlpack's neural network interface and the existing reinforcement learning structure so that they work interchangeable. In addition, this project could possibly contain a research component -- benchmarking runtimes of different algorithms with other existing implementations.
 
 <p align="center">
 <img src="http://kurg.org/media/breakout_sample.gif" alt="breakout sample image sequence"> <img src="http://kurg.org/media/space_invaders_sample.gif" alt="breakout sample image sequence"> <img src="http://kurg.org/media/enduro_sample.gif" alt="breakout sample image sequence">
@@ -80,7 +80,7 @@ The algorithms must be implemented according to the mlpack's neural network inte
 
 **necessary knowledge:** a working knowledge of neural networks and reinforcement learning, willingness to dive into some literature on the topic, basic C++
 
-**recommendations for preparing an application:** To be able to work on this you should be familiar with the source code of mlpack. We suggest that everyone who likes to apply for this idea, compile and explore the source code, especially the neural network code and the code to communicate with the environment. If you have more time, try to review the documents linked below, and in your application provide comments/questions/ideas/tradeoffs/considerations based on your brainstorming.
+**recommendations for preparing an application:** To be able to work on this you should be familiar with the source code of mlpack, especially: [src/mlpack/methods/reinforcement_learning/](https://github.com/mlpack/mlpack/tree/master/src/mlpack/methods/reinforcement_learning). We suggest that everyone who likes to apply for this idea, compile and explore the source code including the tests: [src/mlpack/tests/](https://github.com/mlpack/mlpack/tree/master/src/mlpack/tests/). If you have more time, try to review the documents linked below, and in your application provide comments/questions/ideas/tradeoffs/considerations based on your brainstorming.
 
 **relevant tickets:** none are open at this time
 
