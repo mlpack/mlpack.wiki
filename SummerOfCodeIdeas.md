@@ -13,6 +13,7 @@ For more information on any of these projects, visit #mlpack in freenode (IRC) o
 
 For an application template, see the [Application Guide](https://github.com/mlpack/mlpack/wiki/Google-Summer-of-Code-Application-Guide).
 
+ * [Robotic Arm](#robotic-arm)
  * [Reinforcement learning](#reinforcement-learning)
  * [Cross-validation and hyper-parameter tuning infrastructure](#cross-validation-and-hyper-parameter-tuning-infrastructure)
  * [Profiling for further optimization](#profiling-for-further-optimization)
@@ -28,7 +29,7 @@ For an application template, see the [Application Guide](https://github.com/mlpa
  * [Profiling for parallelization](#profiling-for-parallelization)
 
 
-Robotic arm - mlpack in the wild
+Robotic Arm
 --------------------
 
 You are likely pretty good at picking things up. That’s really great. Part of the reason that you’re pretty good at picking things up is that when you were young, you spent a lot of time trying to pick things up and learning from your experiences. For the industrial task, say, sorting objects we don't want to wait through the equivalent of an entire robotic childhood, we want robots to operate in unstructured environments while learning many tasks on the fly, either by themselves or with the assistance of a human teacher.
