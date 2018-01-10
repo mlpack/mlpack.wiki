@@ -2,7 +2,7 @@ This page collects old, no longer used Summer of Code ideas.  These may have alr
 
 See also the up-to-date SummerOfCodeIdeas page.
 
- * [Low rank/sparse optimization using Frank-Wolfe](#low-rank-sparse-optimization-using-frank-wolfe)
+ * [Low rank/sparse optimization using Frank-Wolfe](#low-ranksparse-optimization-using-frank-wolfe)
  * [Better benchmarking](#better-benchmarking)
  * [Cross-validation and hyper-parameter tuning infrastructure](#cross-validation-and-hyper-parameter-tuning-infrastructure)
  * [Fast k-centers Algorithm & Implementation](#fast-k-centers-algorithm--implementation)
