@@ -2,6 +2,7 @@ This page collects old, no longer used Summer of Code ideas.  These may have alr
 
 See also the up-to-date SummerOfCodeIdeas page.
 
+ * [Low rank/sparse optimization using Frank-Wolfe](#low-rank-sparse-optimization-using-frank-wolfe)
  * [Better benchmarking](#better-benchmarking)
  * [Cross-validation and hyper-parameter tuning infrastructure](#cross-validation-and-hyper-parameter-tuning-infrastructure)
  * [Fast k-centers Algorithm & Implementation](#fast-k-centers-algorithm--implementation)
@@ -19,6 +20,23 @@ See also the up-to-date SummerOfCodeIdeas page.
  * [Python bindings and R bindings for mlpack](#python-bindings-and-r-bindings-for-mlpack)
  * [Automatic benchmarking of mlpack methods](#automatic-benchmarking-of-mlpack-methods)
  * [Packaging in Debian (and Ubuntu)](#packaging-in-debian-and-ubuntu)
+
+Low rank/sparse optimization using Frank-Wolfe
+----------------------------------------------
+
+**description:** The past decade has seen an explosion of work focusing on underdetermined linear inverse problems, where the solution is assume to have some sparse structure. Compressed sensing, matrix recovery, lasso, etc all fall under this framework. Many specialized algorithms have been developed for particular problem instances. Recently, researchers have realized that many of these algorithms are actually instances of the same Frank-Wolfe algorithm. The [Frank-Wolfe](http://en.wikipedia.org/wiki/Frank%E2%80%93Wolfe_algorithm) algorithm is an old algorithm to optimize a general convex function over a compact set. Martin Jaggi in this [awesome paper](http://m8j.net/math/revisited-FW.pdf) showed how algorithms such as [orthogonal matching pursuit](http://en.wikipedia.org/wiki/Matching_pursuit) and various low rank matrix recovery algorithms are simply instances of Frank-Wolfe, and proved general O(1/k) convergence rates. This is really neat stuff, and it would be great if mlpack provided a solid implementation of this framework.
+
+**deliverable:** An implementation of Frank-Wolfe for the various atomic norms listed in Jaggi's paper, complete with test cases. The implementation should be general enough that we can recover OMP (orthogonal matching pursuit) by simply setting a few template parameters.
+
+**difficulty:** 7/10
+
+**necessary knowledge:** Some background in convex optimization would be very useful. While the actual algorithms are very simple, to really understand what is going on (which helps in debugging, for instance) requires some level of familiarity with the math.  
+
+**relevant tickets:** None at this time
+
+**potential mentor(s):** Stephen Tu
+
+**why not this year?** Chenzhe Diao completed this as his GSoC 2017 project.
 
 Better benchmarking
 -------------------
