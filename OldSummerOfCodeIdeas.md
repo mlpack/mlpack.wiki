@@ -4,6 +4,7 @@ See also the up-to-date SummerOfCodeIdeas page.
 
  * [Cross-validation and hyper-parameter tuning infrastructure](#cross-validation-and-hyper-parameter-tuning-infrastructure)
  * [Fast k-centers Algorithm & Implementation](#fast-k-centers-algorithm--implementation)
+ * [Parallel stochastic optimization methods](#parallel-stochastic-optimization-methods)
  * [Augmented Recurrent Neural Networks](#augmented-recurrent-neural-networks)
  * [Build testing with Docker and VMs](#build-testing-with-docker-and-vms)
  * [Implement tree types](#implement-tree-types)
@@ -94,6 +95,21 @@ Fast k-centers Algorithm & Implementation
 **potential mentor(s):** Ryan Curtin, (possibly) Bill March
 
 **why not this year?** Lack of mentor interest.
+
+Parallel stochastic optimization methods
+----------------------------------------
+
+**description:** Recently, with the prevalence of multicore machines, there has been a large interest in parallelizing stochastic gradient methods such as SGD and SCD. While in principle these parallel implementations are quite simple, in practice there are lots of subtle details that need to be handled. Examples include, how do I anneal my step size, how much coordination/synchronization should I use, how should I partition my data in memory for good cache locality, do I solve the primal/dual, etc. This project would implement parallel SGD/SCD, and explore some of these design decisions. 
+
+**deliverable:** parallel implementations of stochastic gradient descent and stochastic coordinate descent, including both test cases and possibly an empirical analysis of the convergence behavior on various datasets for the issues discussed above. 
+
+**difficulty:** 5/10
+
+**necessary knowledge:** C++, experience with writing multithreaded programs, some background in convex optimization would also be helpful
+
+**potential mentor(s):** Ryan Curtin
+
+**why not this year?** Shikhar Bhardwaj completed this project as part of his GSoC 2017 work.
 
 Augmented Recurrent Neural Networks
 --------------------
