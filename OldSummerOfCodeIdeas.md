@@ -2,6 +2,7 @@ This page collects old, no longer used Summer of Code ideas.  These may have alr
 
 See also the up-to-date SummerOfCodeIdeas page.
 
+ * [Better benchmarking](#better-benchmarking)
  * [Cross-validation and hyper-parameter tuning infrastructure](#cross-validation-and-hyper-parameter-tuning-infrastructure)
  * [Fast k-centers Algorithm & Implementation](#fast-k-centers-algorithm--implementation)
  * [Parallel stochastic optimization methods](#parallel-stochastic-optimization-methods)
@@ -18,6 +19,37 @@ See also the up-to-date SummerOfCodeIdeas page.
  * [Python bindings and R bindings for mlpack](#python-bindings-and-r-bindings-for-mlpack)
  * [Automatic benchmarking of mlpack methods](#automatic-benchmarking-of-mlpack-methods)
  * [Packaging in Debian (and Ubuntu)](#packaging-in-debian-and-ubuntu)
+
+Better benchmarking
+-------------------
+
+**description:** Back in 2013, Marcus Edel built a very useful benchmarking system, found at https://github.com/zoq/benchmarks.  This has been useful for comparing mlpack's performance to other libraries, and gives us nice graphs like this one:
+
+![knn benchmarks](http://www.ratml.org/misc_img/benchmark.png)
+
+Although we as mlpack developers can use the benchmarking system and it's been very useful for us, it's less useful to the general public unless we compare thoroughly against other current implementations.  There are many mlpack methods that have been added since the system has been built but are not benchmarked---some examples include the decision tree implementation, the Hoeffding tree implementation, parts of the ANN code, the DBSCAN implementation, and more.
+
+There are a couple of different ideas to this project:
+
+ * Select some mlpack algorithms that aren't currently well benchmarked, and add benchmarking scripts for mlpack's implementations and other implementations.  At the end of the summer, we could have several images like the one above that show the speed of mlpack's implementations.
+
+ * Select a single mlpack algorithm and focus on rigorously benchmarking that algorithm, and improving its runtime so that it is the fastest of all the implementations that are being compared.
+
+Even a combination of those two ideas could be useful.
+
+For more information on the benchmarking project, see https://github.com/zoq/benchmarks/wiki/Google-Summer-of-Code-2014-:-Improvement-of-Automatic-Benchmarking-System.
+
+**deliverable:** benchmarks for mlpack algorithms and other implementations, with finished comparisons of runtimes or other performance measures
+
+**difficulty:** 5/10
+
+**necessary knowledge:** must be familiar with the machine learning algorithms that are being benchmarked, in order to be able to produce meaningful and relevant comparisons
+
+**relevant tickets:** #886
+
+**potential mentor(s):** Ryan Curtin, Marcus Edel
+
+**why not this year?** Dewang Sultania completed the work on this project in GSoC 2017.
 
 Cross-validation and hyper-parameter tuning infrastructure
 ----------------------------------------------------------
