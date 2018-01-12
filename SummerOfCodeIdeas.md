@@ -5,7 +5,7 @@ These are a list of ideas compiled by mlpack developers; they range from simpler
 
 In addition, these are not all of the possible projects which could be undertaken; new, interesting ideas are also suitable.
 
-At the bottom are a list of projects from 2013, 2014, 2015, 2016 and 2017 that aren't really applicable to this year, or were done.
+A list of projects from 2013, 2014, 2015, 2016 and 2017 that aren't really applicable to this year, can be found [here](https://github.com/mlpack/mlpack/wiki/OldSummerOfCodeIdeas).
 
 For more information on any of these projects, visit #mlpack in freenode (IRC) or email  mlpack@lists.mlpack.org (see also http://knife.lugatgt.org/cgi-bin/mailman/listinfo/mlpack).  It is probably worth consulting the mailing list archives first; many of these projects have been discussed extensively in previous years.  Also, it is probably not a great idea to contact mentors directly (this is why their emails are not given here); a public discussion on the mailing list is preferred, if you need help or more information.
 
