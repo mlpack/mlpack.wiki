@@ -13,6 +13,7 @@ For more information on any of these projects, visit #mlpack in freenode (IRC) o
 
 For an application template, see the [Application Guide](https://github.com/mlpack/mlpack/wiki/Google-Summer-of-Code-Application-Guide).
 
+ * [Particle swarm optimization](#particle-swarm-optimization)
  * [Robotic Arm](#robotic-arm)
  * [Reinforcement learning](#reinforcement-learning)
  * [String processing utilities](#string-processing-utilities)
@@ -25,6 +26,68 @@ For an application template, see the [Application Guide](https://github.com/mlpa
  * [Alternatives to neighborhood-based collaborative filtering](#alternatives-to-neighborhood-based-collaborative-filtering)
  * [Profiling for parallelization](#profiling-for-parallelization)
 
+Particle swarm optimization
+--------------------
+
+Particle swarm optimization (PSO) is a population-based stochastic optimization technique developed by Eberhart and Kennedy in 1995, inspired by social behavior of bird flocking or fish schooling;
+
+<p align="center">
+<img src="http://kurg.org/media/pso_illustration.jpg" width="400" alt="PSO Illustration">
+</p>
+<p align="center">
+<sup>Walter Baxter - A murmuration of starlings at Gretna.</sup>
+</p>
+
+In PSO, the potential solutions, called particles, fly through the problem space by following the current optimum particles to find a solution. Several variants of PSO have been proposed up to date e.g.
+
+- **global best (gbest) PSO**: uses a star neighborhood topology, where each particle has the entire swarm as its neighborhood (all particles are attracted to one global best position).
+
+- **local best (lbest) PSO**: uses a ring topology, where each particle’s neighborhood consists of itself and its immediate two neighbors (each particle is attracted to a different neighborhood position).
+
+In recent years, Particle Swarm Optimization (PSO) methods have gained popularity in solving single objective but solving constrained optimization problems using PSO has been attempted in past but arguably stays as one of the challenging issues. For unconstrained problems we have something like this:
+
+```c++
+class ObjectiveFunction
+{
+  // Evaluates the actual optimization problem.
+  double Evaluate(...)
+}
+
+ObjectiveFunction f;
+Optimizer optimizer(....);
+optimizer.Optimize(f, f.GetInitialPoint());
+```
+
+This idea takes a closer look at [constrained optimization problems](https://en.wikipedia.org/wiki/Test_functions_for_optimization#Test_functions_for_constrained_optimization) that are encountered in numerous applications (using PSO).
+
+So this project is divided into two parts: First implement one or two unconstrained methods and afterwards takes a look at one contained method. Note mlpack has already an optimization infrastructure for handling [unconstrained](https://github.com/mlpack/mlpack/tree/master/src/mlpack/core/optimizers) [problems](https://github.com/mlpack/mlpack/tree/master/src/mlpack/core/optimizers/problems), However, there is no infrastructure to deal with constrained problems. That is a detail that will need to be worked out in the proposal. For constrained PSO, we wish to pass a number of constraints, I can imagine an API something like this:
+
+```c++
+class ConstrainedFunction
+{
+  // Evaluates the actual optimization problem.
+  double Evaluate(...) {}
+
+  // Returns all equality constraints of the given problem.
+  // Maybe it makes sense to express the constraineds in a matrix form or
+  // perhaps we can use C++11 lambda functions, maybe a combination of both.
+  void EqualityConstraint(...) {}
+}
+```
+
+Note that this is just an idea---there are many details left to be figured out.
+
+**difficulty:** 7/10
+
+**deliverable:** working PSO optimizer for unconstrained and contrained problems.
+
+**necessary knowledge:** basic data science concepts, good familiarity with C++ and template metaprogramming (since that will probably be necessary), familiarity with mlpack optimizer API (see [src/mlpack/core/optimizers*/](https://github.com/mlpack/mlpack/tree/master/src/mlpack/core/optimizers))
+
+**relevant tickets:** none are open at this time
+
+**potential mentor(s):** Marcus Edel
+
+**recommendations for preparing an application:** This project can't really be designed on-the-fly, so a good proposal will have already gone through the existing codebase and identified what parts of the API will need to change (if any).
 
 Robotic Arm
 --------------------
