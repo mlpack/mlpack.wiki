@@ -60,7 +60,7 @@ optimizer.Optimize(f, f.GetInitialPoint());
 
 This idea takes a closer look at [constrained optimization problems](https://en.wikipedia.org/wiki/Test_functions_for_optimization#Test_functions_for_constrained_optimization) that are encountered in numerous applications (using PSO).
 
-So this project is divided into two parts: First implement one or two unconstrained methods and afterwards takes a look at one contained method. Note mlpack has already an optimization infrastructure for handling [unconstrained](https://github.com/mlpack/mlpack/tree/master/src/mlpack/core/optimizers) [problems](https://github.com/mlpack/mlpack/tree/master/src/mlpack/core/optimizers/problems), However, there is no infrastructure to deal with constrained problems. That is a detail that will need to be worked out in the proposal. For constrained PSO, we wish to pass a number of constraints, I can imagine an API something like this:
+So this project is divided into two parts: First implement one or two unconstrained methods and afterwards takes a look at one or two constrained methods. Note mlpack has already an optimization infrastructure for handling [unconstrained](https://github.com/mlpack/mlpack/tree/master/src/mlpack/core/optimizers) [problems](https://github.com/mlpack/mlpack/tree/master/src/mlpack/core/optimizers/problems), However, there is no infrastructure to deal with constrained problems. That is a detail that will need to be worked out in the proposal. For constrained PSO, we wish to pass a number of constraints, I can imagine an API something like this:
 
 ```c++
 class ConstrainedFunction
