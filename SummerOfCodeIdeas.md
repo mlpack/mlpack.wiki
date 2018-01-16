@@ -199,7 +199,7 @@ labels to a numeric dataset that can then be used with mlpack algorithms (or
 other algorithms).  Below is a demo of what we might expect a user to do when 
 they interact with mlpack's tools.
 
-----
+```
 $ echo "Let's do nearest neighbor search on a dataset of sentences."
 $ head -4 sentences.csv
 A tetrad is a set of four notes in music theory.
@@ -213,10 +213,11 @@ $ mlpack_preprocess_encode -i sentences.csv -o sentences-numeric.csv -a "tf-idf"
 [INFO ] Saving output to 'sentences-numeric.csv'...
 [INFO ] Saving output model to 'encoding.bin'...
 $ mlpack_knn -r sentences-numeric.csv -k 1 -n neighbors.csv
-----
+```
 
 Or they might want to use Python:
 
+```
 >>> print("Let's do nearest neighbor search on a dataset of sentences.")
 Let's do nearest neighbor search on a dataset of sentences.
 >>> print(sentences[0:4])
