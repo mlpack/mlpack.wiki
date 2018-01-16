@@ -152,11 +152,92 @@ potential mentor(s): Marcus Edel
 String Processing Utilities
 ---------------------------
 
-**description:** *(to be filled in further)* mlpack and many other machine learning libraries are built upon a core of LAPACK- and BLAS-like algorithms that expect numeric data (specifically, single or double precision numeric data).  But much of today's interesting data is in other formats, such as dates or strings.  Some machine learning libraries handle this by writing generic algorithms that can also support types like strings; but this can cause huge runtime penalties.  Instead it is better to provide some utilities that can convert string datatypes (or other datatypes) to the numeric datatypes required by the algorithms implemented in mlpack.
+**description:** mlpack and many other machine learning libraries are built upon a core of LAPACK- and BLAS-like algorithms that expect numeric data (specifically, single or double precision numeric data).  But much of today's interesting data is in other formats, such as dates or strings.  Some machine learning libraries handle this by writing generic algorithms that can also support types like strings; but this can cause huge runtime penalties.  Instead it is better to provide some utilities that can convert string datatypes (or other datatypes) to the numeric datatypes required by the algorithms implemented in mlpack.
 
-(More details and a visualization to come...)
+For the sake of simplicity, let's assume that we have some string "hello world hello everyone".  Typically a user may want to encode this in many different ways.  Below are two simple possibilities.
 
-**recommendations for preparing an application:** The key to a successful project here is first defining the API that will be provided to the user.  So in your application, it should be completely clear how the user will input their strings, how they will be converted to numeric values, and then how the resulting numeric values can be converted back to strings.
+ - '''dictionary encoding''': here we simply assign a word (or a character) to a numeric index and treat the dataset as categorical.  So our example string "hello world hello everyone" would map to [0 1 0 2] where 0 = "hello", 1 =
+"world", and 2 = "everyone" if we were encoding words.
+
+ - '''one-hot dictionary encoding''': here, we encode each word as a k-dimensional vector where only one dimension has a nonzero value, and k is the number of words in the dictionary.  So our example string "hello world hello everyone" would map to
+
+```
+    [[1 0 1 0]
+     [0 1 0 0]
+     [0 0 0 1]]
+```
+
+   where the first row is 1 if the word is "hello" and 0 otherwise, the second row is 1 if the word is "world" and 0 otherwise, and the third row is 1 if the world is "everyone" and 0 otherwise.
+
+Other useful encodings might be TF-IDF or related techniques.
+
+We want users to be able to convert seamlessly between these representations, in different languages.  Therefore, we might imagine some functionality like the following:
+
+```
+class DictionaryEncoding
+{
+ public:
+  // ...
+              
+  /**
+   * Use dictionary encoding to fill the 'output' matrix with numeric data.
+   *
+   * ...
+   */
+  void Encode(const std::vector<std::string>& strings,
+              std::map<size_t, std::string>& mappings,
+              arma::Mat<eT>& output);
+};
+```
+This has some similarity to the `NormalizeLabels()` function found in 
+`src/mlpack/core/data/normalize_labels.hpp`, but takes the idea somewhat further
+in that it makes the encoding and decoding process classes of their own.
+
+On top of this, this could be integrated with the preprocessing utilities to 
+provide a command-line program and Python binding that can convert a dataset of
+labels to a numeric dataset that can then be used with mlpack algorithms (or 
+other algorithms).  Below is a demo of what we might expect a user to do when 
+they interact with mlpack's tools.
+
+----
+$ echo "Let's do nearest neighbor search on a dataset of sentences."
+$ head -4 sentences.csv
+A tetrad is a set of four notes in music theory.
+Notable people with the surname include:
+Gunspinning is a western art such as trick roping.
+The play is a tragicomedy about a small rural town in Ireland.
+$ mlpack_preprocess_encode -i sentences.csv -o sentences-numeric.csv -a "tf-idf" -e encoding.bin --strip-nonalnum --lowercase -v
+[INFO ] Loading 'sentences.csv' as string data... X columns.
+[INFO ] 1533 different words in the dataset.
+[INFO ] Output one-hot encoded matrix is of size 1533 x X.
+[INFO ] Saving output to 'sentences-numeric.csv'...
+[INFO ] Saving output model to 'encoding.bin'...
+$ mlpack_knn -r sentences-numeric.csv -k 1 -n neighbors.csv
+----
+
+Or they might want to use Python:
+
+>>> print("Let's do nearest neighbor search on a dataset of sentences.")
+Let's do nearest neighbor search on a dataset of sentences.
+>>> print(sentences[0:4])
+['A tetrad is a set of four notes in music theory.', 'Notable people with the surname include:', 'Gunspinning is a western art such as trick roping.', 'The play is a tragicomedy about a small rural town in Ireland']
+>>> from mlpack import preprocess_encode, knn
+>>> encoding = preprocess_encode(input=sentences, algorithm="tf-idf", strip-nonalnum=True, lowercase=True, verbose=True)
+[INFO ] Input string data 'sentences' as string data contains 1000 columns.
+[INFO ] 1533 different words in the dataset.
+[INFO ] Output one-hot encoded matrix is of size 1533 x X.
+[INFO ] Saving output to 'sentences-numeric.csv'...
+[INFO ] Saving output model to 'encoding.bin'...
+>>> knn_results = knn(reference=encoding['output'], k=1)
+```
+
+**recommendations for preparing an application:** The key to a successful project here is first defining the API that will be provided to the user.  So in your application, it should be completely clear how the user will input their strings, how they will be converted to numeric values, and then how the resulting numeric values can be converted back to strings.  It would be a good idea to make sure that your design is flexible enough to allow other conversion strategies, as well as handling data with other formats (graph data, for instance).
+
+**difficulty:** 5/10
+
+**deliverable:** Implemented design and algorithms, fully tested and ready for end users.
+
+**necessary knowledge:** a working knowledge of data science and typical data processing steps, some knowledge of the mlpack automatic bindings system, C++ knowledge, and familiarity with Armadillo and string processing in C++.
 
 **potential mentor(s)**: Ryan Curtin
 
