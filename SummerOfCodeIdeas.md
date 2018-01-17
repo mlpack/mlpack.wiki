@@ -16,6 +16,7 @@ For an application template, see the [Application Guide](https://github.com/mlpa
  * [Particle swarm optimization](#particle-swarm-optimization)
  * [Robotic Arm](#robotic-arm)
  * [Reinforcement learning](#reinforcement-learning)
+ * [Algorithm optimization](#algorithm-optimization)
  * [String processing utilities](#string-processing-utilities)
  * [Profiling for further optimization](#profiling-for-further-optimization)
  * [Improvement of tree traversers](#improvement-of-tree-traversers)
@@ -148,6 +149,30 @@ The algorithms must be implemented according to mlpack's neural network interfac
 **references:** [Deep learning reading list](http://deeplearning.net/reading-list/), [Deep learning bibliography](https://memkite.com/deep-learning-bibliography/), [Playing Atari with deep reinforcement learning](https://arxiv.org/abs/1312.5602)
 
 potential mentor(s): Marcus Edel
+
+Algorithm Optimization
+----------------------
+
+mlpack is renowned for having high-quality, fast implementations of machine learning algorithms.  To this end, since 2013, we have maintained a benchmarking system that is able to help us show mlpack's efficient implementations.  However, it is always possible to make these implementations a bit faster.  Below is some example output from a recent run of the benchmarking system on some logistic regression problems.
+
+<p align="center">
+<img src="http://www.ratml.org/misc_img/lr_mammography.png" alt="logistic regression benchmark example">
+</p>
+
+Your goal in this project would be to choose a machine learning algorithm that you are interested in and knowledgeable about, then set up a series of datasets and configurations that allows you to provide a nice benchmarking view like the one above, and iteratively improve the mlpack implementation, hopefully until it is the fastest.  This could involve high-level optimizations like simply avoiding unnecessary calculations or changing default parameters when needed, or lower-level optimizations like checking that SIMD autovectorization is happening and avoiding small memory allocations and copies, and even algorithm-level optimizations like clever approximations.  Almost certainly any successful project here will involve a lot of time with a profiler.
+
+The finished product should be mergable code, but more importantly the benchmarking output, which can allow users to quickly see and understand that mlpack's implementation is good.
+
+**difficulty**: 3/10-10/10, depending on the algorithm chosen and the level of interest
+
+**deliverable**: improved implementation and benchmarking configuration providing a relevant and clear comparison of mlpack to other implementations
+
+**necessary knowledge**: a good knowledge of C++ and Armadillo, knowledge of how to use a profiler, in-depth knowledge of the algorithm to be optimized, strong familiarity with the existing implementation of the algorithm to be optimized
+
+**recommendations for preparing an application**: You should definitely be familiar with the source code of the algorithm you are interested in working with, and it would not be a bad idea to do some preliminary benchmarking and possibly submit a simple pull request with an improvement (if there is low-hanging fruit that could be easily optimized).  When we evaluate these applications it will be important to see a clear plan for progress, so that we can avoid the project "getting stuck".
+
+**potential mentor(s)**: Ryan Curtin
+
 
 String Processing Utilities
 ---------------------------
