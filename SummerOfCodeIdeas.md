@@ -18,6 +18,7 @@ For an application template, see the [Application Guide](https://github.com/mlpa
  * [Reinforcement learning](#reinforcement-learning)
  * [Algorithm optimization](#algorithm-optimization)
  * [String processing utilities](#string-processing-utilities)
+ * [Automatic bindings to new languages](#automatic-bindings-to-new-languages)
  * [Profiling for further optimization](#profiling-for-further-optimization)
  * [Improvement of tree traversers](#improvement-of-tree-traversers)
  * [LMNN with LRSDP implementation](#lmnn-with-lrsdp-implementation)
@@ -264,6 +265,39 @@ Let's do nearest neighbor search on a dataset of sentences.
 **deliverable:** Implemented design and algorithms, fully tested and ready for end users.
 
 **necessary knowledge:** a working knowledge of data science and typical data processing steps, some knowledge of the mlpack automatic bindings system, C++ knowledge, and familiarity with Armadillo and string processing in C++.
+
+**potential mentor(s)**: Ryan Curtin
+
+Automatic bindings to new languages
+-----------------------------------
+
+As of last year, mlpack now has an automatic bindings system [documented here](http://www.mlpack.org/docs/mlpack-git/doxygen/bindings.html).  So far, bindings exist for Python and command-line programs, but it would be really useful to add bindings for other languages.
+
+<p align="center">
+<img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Matlab_Logo.png" width=120px> <img src="https://www.r-project.org/logo/Rlogo.png" width=120px> <img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/30/Java_programming_language_logo.svg/419px-Java_programming_language_logo.svg.png" width=120px> <img src="http://gameover.co.in/wp-content/uploads/2015/04/scala-programming-language.jpg" width=120px> <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Julia_prog_language.svg/1280px-Julia_prog_language.svg.png" width=120px>
+</p>
+
+A couple ideas for languages are given above---MATLAB, Octave, R, Java, Scala, and Julia.  But these are certainly not the only language for which bindings could (and should) be provided.
+
+For this project, once you select your target language, you will have to design a handful of components:
+
+ * The build system workflow and CMake infrastructure so that the bindings are properly built.  i.e., for the command-line bindings, this is a single-step compilation, but for Python, this involves generating a Cython .pyx file, generating a setuptools setup.py file, then compiling the Cython bindings.
+
+ * Handling and conversion of the different types from the input language.  It's extremely important that matrices aren't copied during this step, so it is important to think this through beforehand as that may guide the design of the bindings in other ways.
+
+ * Generation of the code for the target language from the PARAM_*() macros and PROGRAM_INFO() macros.
+
+Any design process should certainly start by looking at the existing bindings, and thinking about how to make a proof-of-concept to the new language.  It's important to use the existing automatic bindings system so that the bindings we do provide in the files like `logistic_regression_main.cpp` and others can work for all languages.  So, unfortunately, hand-written bindings for each language will not suffice here, since they are difficult to maintain and keep in sync.
+
+**difficulty**: 6/10
+
+**deliverable**: working and tested binding generator to the target language, plus some simple examples of how they can be used for user documentation
+
+**necessary knowledge**: a strong knowledge of the details of the target language is necessary, as well as familiarity with the existing automatic bindings ssytem
+
+**recommendations for preparing an algorithm**: Start with the basics; think about how you would hand-write an efficient binding to the target language, and perhaps prepare a simple proof-of-concept for a binding with the same functionality as of the simple programs like `src/mlpack/methods/pca_main.cpp`. Then, think about how you would automatically generate that hand-written binding from the sources in `pca_main.cpp`, and this will guide the design that you will use for the automatic binding generator to your target language.  In your application, be sure to include a reasonable level of detail about the implementation; specifically, how the overall generator will work, how unnecessary copies will be avoided, how users will interact with the bindings, and so forth.
+
+**references**: [automatic bindings documentation](http://www.mlpack.org/docs/mlpack-git/doxygen/bindings.html)
 
 **potential mentor(s)**: Ryan Curtin
 
