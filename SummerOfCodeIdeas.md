@@ -382,7 +382,7 @@ Being familiar with the mlpack codebase, especially with existing neural network
 
 **references:** [Deep learning reading list](http://deeplearning.net/reading-list/), [Deep learning bibliography](https://memkite.com/deep-learning-bibliography/)
 
-**potential mentor(s):** Marcus Edel
+**potential mentor(s):** Marcus Edel, Mikhail Lozhnikov
 
 Alternatives to neighborhood-based collaborative filtering
 ----------------------------------------------------------
