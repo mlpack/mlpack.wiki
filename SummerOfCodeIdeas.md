@@ -394,6 +394,18 @@ Fixes to MVU and low-rank semidefinite programs
 
 **description:** This project is not for the faint of heart.  For some time now, MVU (maximum variance unfolding), a dimensionality reduction technique, has not been converging even on simple datasets.  mlpack's implementation of MVU uses LRSDP (low-rank semidefinite programs); there is not another existing implementation of MVU+LRSDP.  Many tears will be shed trying to debug this.  A good approach will probably be to compare mlpack MVU results on exceedingly simple problems with other MVU implementation results.  The final outcome of this project may not even be a successful converging algorithm but instead more information on what is going wrong.
 
+Here is a good list of papers to read or at least be familiar with:
+
+ * Basic SDP knowledge:
+   - https://pdfs.semanticscholar.org/382f/a34119451b223ee3dc1e4f498a8307dcb0cd.pdf
+ * The LRSDP algorithm:
+   - http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.682.1520&rep=rep1&type=pdf
+   - http://papers.nips.cc/paper/6517-the-non-convex-burer-monteiro-approach-works-on-smooth-semidefinite-programs.pdf
+   - https://pdfs.semanticscholar.org/9c30/9f2df266377a28c44e51dd0bfaff2c793d1c.pdf
+ * Some papers about MVU+LRSDP:
+   - http://fodava.gatech.edu/files/reports/FODAVA-09-10.pdf
+   - http://ieeexplore.ieee.org/abstract/document/4785894/ (sorry I don't have the PDF)
+
 **deliverable:** working MVU implementation, or, further details and information on the problem
 
 **difficulty:** 10/10
