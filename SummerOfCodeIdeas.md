@@ -176,11 +176,11 @@ The images correspond to different latent space used while training VAE, 2D 5, 2
 You are also encouraged to add more functionality to the VAE implementation.
 Some suggestions might be -
  
- - '''Conditional Modelling''': Use the same VAE network to reconstruct the whole MNIST digit by providing half of the digit. Refer to this [paper](https://arxiv.org/abs/1606.05908)
+ - **Conditional Modelling**: Use the same VAE network to reconstruct the whole MNIST digit by providing half of the digit. Refer to this [paper](https://arxiv.org/abs/1606.05908)
 
- - '''Regularization''': Add functionality for regularizing the network. Refer to [paper](https://arxiv.org/abs/1606.05908)
+ - **Regularization**: Add functionality for regularizing the network. Refer to [paper](https://arxiv.org/abs/1606.05908)
 
- - '''Beta VAE''': Beta VAEs are shown to generate better reconstruction loss. Beta VAE only differ in their loss function from pure VAEs. Refer to this [paper](https://openreview.net/pdf?id=Sy2fzU9gl)
+ - **Beta VAE**: Beta VAEs are shown to generate better reconstruction loss. Beta VAE only differ in their loss function from pure VAEs. Refer to this [paper](https://openreview.net/pdf?id=Sy2fzU9gl)
 
 You can also suggest your own ideas.
 
@@ -190,7 +190,7 @@ You can also suggest your own ideas.
 
 **necessary knowledge**: a good knowledge of C++ and Armadillo, fair understanding of generative models
 
-**recommendations for preparing an application**: You should get familiar with the ANN module of MLPack. Spend some time reading this [paper](https://arxiv.org/abs/1606.05908). This paper is a tutorial on VAE and explains the idea in depth. By understanding the framework beforehand we can concentrate more on implementation issues and testing.
+**recommendations for preparing an application**: You should get familiar with the ANN module of mlpack. Spend some time reading this [paper](https://arxiv.org/abs/1606.05908). This paper is a tutorial on VAE and explains the idea in depth. By understanding the framework beforehand we can concentrate more on implementation issues and testing.
 
 **potential mentor(s)**: Sumedh Ghaisas
 
@@ -225,10 +225,10 @@ String Processing Utilities
 
 For the sake of simplicity, let's assume that we have some string "hello world hello everyone".  Typically a user may want to encode this in many different ways.  Below are two simple possibilities.
 
- - '''dictionary encoding''': here we simply assign a word (or a character) to a numeric index and treat the dataset as categorical.  So our example string "hello world hello everyone" would map to [0 1 0 2] where 0 = "hello", 1 =
+ - **dictionary encoding**: here we simply assign a word (or a character) to a numeric index and treat the dataset as categorical.  So our example string "hello world hello everyone" would map to [0 1 0 2] where 0 = "hello", 1 =
 "world", and 2 = "everyone" if we were encoding words.
 
- - '''one-hot dictionary encoding''': here, we encode each word as a k-dimensional vector where only one dimension has a nonzero value, and k is the number of words in the dictionary.  So our example string "hello world hello everyone" would map to
+ - **one-hot dictionary encoding**: here, we encode each word as a k-dimensional vector where only one dimension has a nonzero value, and k is the number of words in the dictionary.  So our example string "hello world hello everyone" would map to
 
 ```
     [[1 0 1 0]
