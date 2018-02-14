@@ -164,7 +164,7 @@ This project involves implementing the basic framework of VAE as described in th
 For validity, implementation should reproduce the results shown in the same paper. 
 The paper shows experiments on MNIST dataset and uses fully connected networks for modelling. 
 The completed project should also test the de-noising ability of VAEs shown in this [paper](https://arxiv.org/abs/1606.05908). 
-This task requires to add noise to the data and use the same VAE network to reconstruct the original image.
+This task involves adding noise to the data and use the same VAE network to reconstruct the original image.
 
 <p align="center">
 <img src="http://kvfrans.com/content/images/2016/08/mnist.jpg" alt="vae mnist">
@@ -182,7 +182,7 @@ Some suggestions might be -
 
  - '''Beta VAE''': Beta VAEs are shown to generate better reconstruction loss. Beta VAE only differ in their loss function from pure VAEs. Refer to this [paper](https://openreview.net/pdf?id=Sy2fzU9gl)
 
-If can also suggest your own ideas.
+You can also suggest your own ideas.
 
 **difficulty**: 8/10 
 
