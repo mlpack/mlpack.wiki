@@ -34,6 +34,9 @@ Neuroevolution is a form of reinforcement learning, meaning that incoming data i
 <p align="center">
 <img src="https://kurg.org/media/mario_cart.gif" alt="mario cart"> <img src="https://kurg.org/media/mario_world.gif" alt="mario world">
 </p>
+<p align="center">
+<sup>Mario Kart 64 by Nick Nelson and MarI/Oby Seth Bling</sup>
+</p>
 
 NeuroEvolution of Augmenting Topologies (NEAT) can evolve networks of unbounded complexity from a minimal starting point, by searching the search space of simple networks and then looks at increasingly complex networks, which is called complexification [[Stanley]](http://nn.cs.utexas.edu/downloads/papers/stanley.ec02.pdf).
 
