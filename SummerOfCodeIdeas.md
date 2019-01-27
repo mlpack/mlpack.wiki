@@ -1,11 +1,11 @@
-Ideas for Google Summer of Code 2018
+Ideas for Google Summer of Code 2019
 ====================================
 
 These are a list of ideas compiled by mlpack developers; they range from simpler code maintenance tasks to difficult machine learning algorithm implementation, which means that there are suitable ideas for a wide range of student abilities and interests.  The "necessary knowledge" sections can often be replaced with "willing to learn" for the easier projects, and for some of the more difficult problems, a full understanding of the description statement and some coding knowledge is sufficient.
 
 In addition, these are not all of the possible projects which could be undertaken; new, interesting ideas are also suitable.
 
-A list of projects from 2013, 2014, 2015, 2016 and 2017 that aren't really applicable to this year, can be found [here](https://github.com/mlpack/mlpack/wiki/OldSummerOfCodeIdeas).
+A list of projects from 2013, 2014, 2015, 2016, 2017 and 2018 that aren't really applicable to this year, can be found [here](https://github.com/mlpack/mlpack/wiki/OldSummerOfCodeIdeas).
 
 For more information on any of these projects, visit #mlpack in freenode (IRC) or email  mlpack@lists.mlpack.org (see also http://knife.lugatgt.org/cgi-bin/mailman/listinfo/mlpack).  It is probably worth consulting the mailing list archives first; many of these projects have been discussed extensively in previous years.  Also, it is probably not a great idea to contact mentors directly (this is why their emails are not given here); a public discussion on the mailing list is preferred, if you need help or more information.
 
@@ -15,19 +15,14 @@ For an application template, see the [Application Guide](https://github.com/mlpa
 
  * [NeuroEvolution of Augmenting Topologies](#neuroevolution-of-augmenting-topologies)
  * [Particle swarm optimization](#particle-swarm-optimization)
- * [Robotic Arm](#robotic-arm)
- * [Reinforcement learning](#reinforcement-learning)
- * [Variational Autoencoders](#variational-autoencoders)
  * [Algorithm optimization](#algorithm-optimization)
  * [String processing utilities](#string-processing-utilities)
  * [Automatic bindings to new languages](#automatic-bindings-to-new-languages)
  * [Profiling for further optimization](#profiling-for-further-optimization)
  * [Improvement of tree traversers](#improvement-of-tree-traversers)
- * [LMNN with LRSDP implementation](#lmnn-with-lrsdp-implementation)
  * [Fixes to MVU and low-rank semidefinite programs](#fixes-to-mvu-and-low-rank-semidefinite-programs)
  * [Parallel stochastic optimization methods](#parallel-stochastic-optimization-methods)
  * [Essential Deep Learning Modules](#essential-deep-learning-modules)
- * [Alternatives to neighborhood-based collaborative filtering](#alternatives-to-neighborhood-based-collaborative-filtering)
  * [Profiling for parallelization](#profiling-for-parallelization)
 
 
@@ -124,107 +119,7 @@ Note that this is just an idea---there are many details left to be figured out.
 
 **recommendations for preparing an application:** This project can't really be designed on-the-fly, so a good proposal will have already gone through the existing codebase and identified what parts of the API will need to change (if any).
 
-Robotic Arm
---------------------
 
-You are likely pretty good at picking things up. That’s really great. Part of the reason that you’re pretty good at picking things up is that when you were young, you spent a lot of time trying to pick things up and learning from your experiences. For the industrial task, say, sorting objects we don't want to wait through the equivalent of an entire robotic childhood, we want robots to operate in unstructured environments while learning many tasks on the fly, either by themselves or with the assistance of a human teacher.
-
-<p align="center">
-<img src="http://kurg.org/media/robotic_arm.gif" alt="robotic arm">
-</p>
-
-This project takes up on the idea and explores different approaches towards teaching manipulation tasks to robots by applying  (already implemented) learning methods. To show the learning process, we can provide access to a standard robot arm that can be used to demonstrate your work.
-
-The idea behind this project would be, to use mlpack for various robotic manipulation tasks. The completed project would include an implementation of a simulator based on the existing robot arm, plus and that's the real focus of the project; implementing a pipeline (with tests and documentation) that uses different mlpack methods to solve the chosen task over the course of the summer. For this project, it would be up to you to observe the current mlpack API and methods, devise a design for the pipeline, and then implement everything. One idea would be to implement the simulator using processing, use OpenCV for the image processing and at the end mlpack's reinforcement framework for the model optimization. Note that this is just an idea---there are many details left to be figured out.
-
-
-**difficulty:** 8/10
-
-**deliverable:** working simulator and pipeline
-
-
-**necessary knowledge:** basic data science concepts, good familiarity with C++, Python and template metaprogramming (since that will probably be necessary), familiarity with mlpack methods API (see [src/mlpack/methods/*/](https://github.com/mlpack/mlpack/tree/master/src/mlpack/methods))
-
-**relevant tickets:** none are open at this time
-
-**potential mentor(s):** Marcus Edel
-
-**recommendations for preparing an application:** To be able to work on this you should be familiar with the source code of mlpack. We suggest that everyone who likes to apply for this idea, try to compile and explore the source code, especially the neural network and reinforcement code.
-
-Reinforcement learning
---------------------
-
-Back in 2015 DeepMind published their landmark Nature [article](https://arxiv.org/abs/1312.5602) on training deep neural networks to learn to play Atari games using raw pixels and a score function as inputs. Since then there has been a surge of interest in the capabilities of reinforcement learning using deep neural network policy networks; and honestly who didn't always wanted to play around with RL on their own domain specific automation tasks. This project revitalizes this desire and combines it with recent developments in reinforcement learning to train neural networks to play some of the unforgettable games. In more detail, this project involves implementing different reinforcement methods over the course of the summer. A good project will select one or two algorithms and implement them (with tests and documentation. Note while in principle, the implementation of an agent that can play one of the Atari games is quite simple, this project concentrates more on the recent ideas, e.g:
-
-- **Double DQN:** The Double DQN algorithm was released by [Google’s DeepMind group](https://arxiv.org/abs/1509.06461) back in 2015, and adds stability to the learning by using a Q evaluation which is known, to overestimate action values under certain conditions, to use in the td-error formula that is less prone to "jiggering".
-
-- **Proximal Policy Optimization Algorithms:** The PPO method was released by [OpenAI](https://arxiv.org/pdf/1707.06347.pdf) in 2017, and it made a splash by it's state of the art performance, while being much easier to implement.
-
-- **Persistent Advantage Learning DQN:** In [Google’s DeepMind group](https://arxiv.org/abs/1512.04860) presented a novel RL exploration bonus based on an adaptation of count-based exploration for high-dimensional spaces. One of the main benefits is that the agent is able to recognize and adjust its behaviors efficiently to salient events.
-
-The algorithms must be implemented according to mlpack's neural network interface and the existing reinforcement learning structure so that they work interchangeable. In addition, this project could possibly contain a research component -- benchmarking runtimes of different algorithms with other existing implementations.
-
-<p align="center">
-<img src="http://kurg.org/media/breakout_sample.gif" alt="breakout sample image sequence"> <img src="http://kurg.org/media/space_invaders_sample.gif" alt="breakout sample image sequence"> <img src="http://kurg.org/media/enduro_sample.gif" alt="breakout sample image sequence">
-</p>
-
-*Note: We already have written code to communicate with the OpenAI Gym toolkit. You can find the code here: [https://github.com/zoq/gym_tcp_api](https://github.com/zoq/gym_tcp_api)*
-
-**difficulty:** 7/10
-
-**deliverable:** Implemented algorithms and proof (via tests) that the algortihms work with the mlpack's code base.
-
-**necessary knowledge:** a working knowledge of neural networks and reinforcement learning, willingness to dive into some literature on the topic, basic C++
-
-**recommendations for preparing an application:** To be able to work on this you should be familiar with the source code of mlpack, especially: [src/mlpack/methods/reinforcement_learning/](https://github.com/mlpack/mlpack/tree/master/src/mlpack/methods/reinforcement_learning). We suggest that everyone who likes to apply for this idea, compile and explore the source code including the tests: [src/mlpack/tests/](https://github.com/mlpack/mlpack/tree/master/src/mlpack/tests/). If you have more time, try to review the documents linked below, and in your application provide comments/questions/ideas/tradeoffs/considerations based on your brainstorming.
-
-**relevant tickets:** none are open at this time
-
-**references:** [Deep learning reading list](http://deeplearning.net/reading-list/), [Deep learning bibliography](https://memkite.com/deep-learning-bibliography/), [Playing Atari with deep reinforcement learning](https://arxiv.org/abs/1312.5602)
-
-potential mentor(s): Marcus Edel
-
-Variational Autoencoders
---------------------
-
-Variational Autoencoders(VAE) are widely used in unsupervised learning of complicated distributions.
-The more classical generative models depend upon sampling techniques such as MCMC. 
-These sampling techniques are unable to scale to high dimensional spaces, for example distribution over set of images. 
-Due to this reason, VAEs get rid of sampling by introducing gradient based optimization. 
-
-This project involves implementing the basic framework of VAE as described in this [paper](https://arxiv.org/abs/1312.6114).
-For validity, implementation should reproduce the results shown in the same paper. 
-The paper shows experiments on MNIST dataset and uses fully connected networks for modelling. 
-The completed project should also test the de-noising ability of VAEs shown in this [paper](https://arxiv.org/abs/1606.05908). 
-This task involves adding noise to the data and use the same VAE network to reconstruct the original image.
-
-<p align="center">
-<img src="http://kvfrans.com/content/images/2016/08/mnist.jpg" alt="vae mnist">
-</p>
-
-The above image shows the samples generated by VAEs after training on MNIST dataset.
-The images correspond to different latent space used while training VAE, 2D 5, 2D 10, 2D 15, respectively.
-
-You are also encouraged to add more functionality to the VAE implementation.
-Some suggestions might be -
- 
- - **Conditional Modelling**: Use the same VAE network to reconstruct the whole MNIST digit by providing half of the digit. Refer to this [paper](https://arxiv.org/abs/1606.05908)
-
- - **Regularization**: Add functionality for regularizing the network. Refer to [paper](https://arxiv.org/abs/1606.05908)
-
- - **Beta VAE**: Beta VAEs are shown to generate better reconstruction loss. Beta VAE only differ in their loss function from pure VAEs. Refer to this [paper](https://openreview.net/pdf?id=Sy2fzU9gl)
-
-You can also suggest your own ideas.
-
-**difficulty**: 8/10 
-
-**deliverable**: Basic VAE framework with rigorous tests, able to reproduce results shown in the paper
-
-**necessary knowledge**: a good knowledge of C++ and Armadillo, fair understanding of generative models
-
-**recommendations for preparing an application**: You should get familiar with the ANN module of mlpack. Spend some time reading this [paper](https://arxiv.org/abs/1606.05908). This paper is a tutorial on VAE and explains the idea in depth. By understanding the framework beforehand we can concentrate more on implementation issues and testing.
-
-**potential mentor(s)**: Sumedh Ghaisas
 
 Algorithm Optimization
 ----------------------
@@ -406,20 +301,7 @@ Improvement of tree traversers
 
 **potential mentor(s):** Ryan Curtin
 
-LMNN with LRSDP implementation
-------------------------------
 
-**description:** mlpack has a working LRSDP (low-rank semidefinite program) implementation, which gives faster solutions to SDPs.  This could give good speedups for existing SDP-based machine learning methods, such as LMNN (large margin nearest neighbor).  This project should only entail the expression of LMNN as a low-rank SDP and then the implementation should be straightforward because the mlpack LRSDP API is straightforward.  The difficulty is still quite high, though, because debugging LRSDPs is complex.
-
-**deliverable:** working, tested LMNN implementation with extensive documentation
-
-**difficulty:** 9/10
-
-**necessary knowledge:** in-depth C++ knowledge, understanding of semidefinite programs; familiarity with LMNN is helpful
-
-**relevant tickets:** none open at this time
-
-**potential mentor(s):** Ryan Curtin
 
 Fixes to MVU and low-rank semidefinite programs
 -----------------------------------------------
@@ -470,23 +352,6 @@ Being familiar with the mlpack codebase, especially with existing neural network
 **references:** [Deep learning reading list](http://deeplearning.net/reading-list/), [Deep learning bibliography](https://memkite.com/deep-learning-bibliography/)
 
 **potential mentor(s):** Marcus Edel, Mikhail Lozhnikov, Shikhar Jaiswal
-
-Alternatives to neighborhood-based collaborative filtering
-----------------------------------------------------------
-
-**description:** The past two years in Summer of Code have seen the addition of a highly flexible collaborative filtering framework to mlpack.  This framework offers numerous different types of matrix factorizations, and is likely the most flexible package for this (with respect to matrix factorizations).  However, the implementation uses k-nearest-neighbors to select its recommendations, whereas there are more options.  This project entails the investigation of alternatives (for example, weighted nearest neighbors and regression techniques) and the implementation of these alternatives in a flexible manner.
-
-**deliverable:** Implemented alternatives to k-NN for recommendation selection
-
-**difficulty:** 7/10
-
-**necessary knowledge:** experience with C++ and templates, knowledge of recommendation systems, willingness to read the literature
-
-**relevant tickets:** [#406](../issues/406)
-
-**references:** this paper describes an alternative to k-NN recommendation selection: http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.129.4662&rep=rep1&type=pdf
-
-**potential mentor(s):** Ryan Curtin, Sumedh Ghaisas
 
 Profiling for Parallelization
 ---------------------------------
