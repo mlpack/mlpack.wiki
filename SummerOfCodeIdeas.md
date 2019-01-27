@@ -13,6 +13,7 @@ For more information on any of these projects, visit #mlpack in freenode (IRC) o
 
 For an application template, see the [Application Guide](https://github.com/mlpack/mlpack/wiki/Google-Summer-of-Code-Application-Guide).
 
+ * [NeuroEvolution of Augmenting Topologies](#neuroevolution-of-augmenting-topologies)
  * [Particle swarm optimization](#particle-swarm-optimization)
  * [Robotic Arm](#robotic-arm)
  * [Reinforcement learning](#reinforcement-learning)
@@ -28,6 +29,37 @@ For an application template, see the [Application Guide](https://github.com/mlpa
  * [Essential Deep Learning Modules](#essential-deep-learning-modules)
  * [Alternatives to neighborhood-based collaborative filtering](#alternatives-to-neighborhood-based-collaborative-filtering)
  * [Profiling for parallelization](#profiling-for-parallelization)
+
+
+NeuroEvolution of Augmenting Topologies
+--------------------
+
+Neuroevolution is a form of reinforcement learning, meaning that incoming data is raw and not marked or labeled. Instead, specific actions are rewarded or discouraged.
+
+<p align="center">
+<img src="https://kurg.org/media/mario_cart.gif" alt="mario cart"> <img src="https://kurg.org/media/mario_world.gif" alt="mario world">
+</p>
+
+NeuroEvolution of Augmenting Topologies (NEAT) can evolve networks of unbounded complexity from a minimal starting point, by searching the search space of simple networks and then looks at increasingly complex networks, which is called complexification [[Stanley]](http://nn.cs.utexas.edu/downloads/papers/stanley.ec02.pdf).
+
+There are many use cases for neuroevolution; NEAT has been used in many fields, from physics calculations to game development [Miikkulainen]. Researchers at Fermilab used NEAT to compute the most accurate current measurement of the mass of the top quark at the Tevatron Collider. On the other end of the spectrum, NEAT was used in the MarI/O project written by Seth Bling, who was able to complete the first level of Super Mario World using NEAT [[Bling]](https://www.youtube.com/watch?v=qv6UVOQ0F44).
+
+NEAT must be implemented according to mlpack's optimization interface so that the method can work with different functions.
+
+**difficulty:** 8/10
+
+**deliverable:** Implemented NeuroEvolution of Augmenting Topologies (NEAT) and proof (via tests) that the algortihms works on different test functions.
+
+
+**necessary knowledge:** a working knowledge of what neural networks are, willingness to dive into some literature on the topic, basic C++
+
+**recommendations for preparing an application:** To be able to work on this you should be familiar with the source code of mlpack and mlpack's optimization framewwork ensmallen. We suggest that everyone who wishes to apply for this idea, try to compile the source code and explore the source code.
+
+**relevant tickets:** none are open at this time
+
+references: [Evolving Neural Networks through Augmenting Topologies](http://nn.cs.utexas.edu/downloads/papers/stanley.ec02.pdf), [ensmallen: a flexible C++ library for efficient function optimization](https://www.ensmallen.org/files/ensmallen_2018.pdf)
+
+**potential mentor(s):** Marcus Edel
 
 Particle swarm optimization
 --------------------
