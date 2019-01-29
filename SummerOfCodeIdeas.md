@@ -242,13 +242,13 @@ Let's do nearest neighbor search on a dataset of sentences.
 Automatic bindings to new languages
 -----------------------------------
 
-As of last year, mlpack now has an automatic bindings system [documented here](http://www.mlpack.org/docs/mlpack-git/doxygen/bindings.html).  So far, bindings exist for Python and command-line programs, but it would be really useful to add bindings for other languages.
+As of last year, mlpack now has an automatic bindings system [documented here](http://www.mlpack.org/docs/mlpack-git/doxygen/bindings.html).  So far, bindings exist for Python, command-line programs, Markdown documentation, and PRs are in progress for Go and Julia; it would be really useful to add bindings for even more languages.
 
 <p align="center">
-<img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Matlab_Logo.png" width=120px> <img src="https://www.r-project.org/logo/Rlogo.png" width=120px> <img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/30/Java_programming_language_logo.svg/419px-Java_programming_language_logo.svg.png" width=120px> <img src="http://gameover.co.in/wp-content/uploads/2015/04/scala-programming-language.jpg" width=120px> <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Julia_prog_language.svg/1280px-Julia_prog_language.svg.png" width=120px>
+<img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Matlab_Logo.png" width=120px> <img src="https://www.r-project.org/logo/Rlogo.png" width=120px> <img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/30/Java_programming_language_logo.svg/419px-Java_programming_language_logo.svg.png" width=120px> <img src="http://gameover.co.in/wp-content/uploads/2015/04/scala-programming-language.jpg" width=120px>
 </p>
 
-A couple ideas for languages are given above---MATLAB, Octave, R, Java, Scala, and Julia.  But these are certainly not the only language for which bindings could (and should) be provided.
+A couple ideas for languages are given above---MATLAB, Octave, R, Java, Scala.  But these are certainly not the only language for which bindings could (and should) be provided.
 
 For this project, once you select your target language, you will have to design a handful of components:
 
@@ -264,7 +264,7 @@ Any design process should certainly start by looking at the existing bindings, a
 
 **deliverable**: working and tested binding generator to the target language, plus some simple examples of how they can be used for user documentation
 
-**necessary knowledge**: a strong knowledge of the details of the target language is necessary, as well as familiarity with the existing automatic bindings ssytem
+**necessary knowledge**: a strong knowledge of the details of the target language is necessary, as well as familiarity with the existing automatic bindings system
 
 **recommendations for preparing an algorithm**: Start with the basics; think about how you would hand-write an efficient binding to the target language, and perhaps prepare a simple proof-of-concept for a binding with the same functionality as of the simple programs like `src/mlpack/methods/pca_main.cpp`. Then, think about how you would automatically generate that hand-written binding from the sources in `pca_main.cpp`, and this will guide the design that you will use for the automatic binding generator to your target language.  In your application, be sure to include a reasonable level of detail about the implementation; specifically, how the overall generator will work, how unnecessary copies will be avoided, how users will interact with the bindings, and so forth.
 
