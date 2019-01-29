@@ -3,6 +3,7 @@ This page collects old, no longer used Summer of Code ideas.  These may have alr
 See also the up-to-date SummerOfCodeIdeas page.
 
  * [Robotic Arm](#robotic-arm)
+ * [Fixes to MVU and low-rank semidefinite programs](#fixes-to-mvu-and-low-rank-semidefinite-programs)
  * [Reinforcement learning](#reinforcement-learning)
  * [Variational Autoencoders](#variational-autoencoders)
  * [LMNN with LRSDP implementation](#lmnn-with-lrsdp-implementation)
@@ -50,6 +51,50 @@ The idea behind this project would be, to use mlpack for various robotic manipul
 **potential mentor(s):** Marcus Edel
 
 **recommendations for preparing an application:** To be able to work on this you should be familiar with the source code of mlpack. We suggest that everyone who likes to apply for this idea, try to compile and explore the source code, especially the neural network and reinforcement code.
+
+Fixes to MVU and low-rank semidefinite programs
+-----------------------------------------------
+
+**description:** This project is not for the faint of heart.  For some time now, MVU (maximum variance unfolding), a dimensionality reduction technique, has not been converging even on simple datasets.  mlpack's implementation of MVU uses LRSDP (low-rank semidefinite programs); there is not another existing implementation of MVU+LRSDP.  Many tears will be shed trying to debug this.  A good approach will probably be to compare mlpack MVU results on exceedingly simple problems with other MVU implementation results.  The final outcome of this project may not even be a successful converging algorithm but instead more information on what is going wrong.
+
+Here is a good list of papers to read or at least be familiar with:
+
+ * Basic SDP knowledge:
+   - https://pdfs.semanticscholar.org/382f/a34119451b223ee3dc1e4f498a8307dcb0cd.pdf
+ * The LRSDP algorithm:
+   - http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.682.1520&rep=rep1&type=pdf
+   - http://papers.nips.cc/paper/6517-the-non-convex-burer-monteiro-approach-works-on-smooth-semidefinite-programs.pdf
+   - https://pdfs.semanticscholar.org/9c30/9f2df266377a28c44e51dd0bfaff2c793d1c.pdf
+ * Some papers about MVU+LRSDP:
+   - http://fodava.gatech.edu/files/reports/FODAVA-09-10.pdf
+   - http://ieeexplore.ieee.org/abstract/document/4785894/ (sorry I don't have the PDF)
+
+**deliverable:** working MVU implementation, or, further details and information on the problem
+
+**difficulty:** 10/10
+
+**necessary knowledge:** understanding of convexity and duality, knowledge of semidefinite programs, incredible determination and perseverance
+
+**potential mentor(s):** Ryan Curtin
+
+**why not this year?** I don't think it's feasible to approach and solve this problem in a summer.
+
+Profiling for further optimization
+----------------------------------
+
+**description:** mlpack could run even faster if it used profiling information during compilation.  This entails adding extra build steps to the build process: first, to run a subset of mlpack programs with profiling information, and second, to rebuild mlpack using that profiling information.  The difficulty here is choosing datasets which reflect general characteristics of the datasets which users will run mlpack methods with.  If an unusual dataset is chosen, then mlpack will be compiled to run very quickly on that type of dataset -- but it will not run as well on other datasets.  Another issue here is that the profiling process should not take extremely long (that is, longer than an hour or so), so we cannot choose a *huge* variety of large datasets.
+
+**deliverable:** a 'make profile' build option which performs the profiling as described above
+
+**difficulty:** 6/10
+
+**necessary knowledge:** some machine learning familiarity, some CMake scripting
+
+**relevant tickets:** [#48](../issues/48)
+
+**potential mentor(s):** Ryan Curtin
+
+**why not this year?** I think this is not enough work for an entire summer.
 
 Reinforcement learning
 --------------------
