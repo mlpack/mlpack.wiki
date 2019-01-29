@@ -125,7 +125,7 @@ mlpack-TensorFlow Translator
 ----------------------------
 
 <p align="center">
-<img src="http://ratml.org/misc_img/mlpack-translation.png" width="600" alt="mlpack translation to other libraries">
+<img src="http://ratml.org/misc_img/mlpack_translation.png" width="600" alt="mlpack translation to other libraries">
 </p>
 
 mlpack has a neural network library, which is made up of roughly the same components as all of the other toolkits, like TensorFlow, Keras, MXNet, PyTorch, DyNet, and others.  When each of these libraries save neural networks, they are just saving the weights and the structure of the network.  So, it **should** be possible to take a model trained with mlpack and evaluate it with TensorFlow, or take a model trained with PyTorch, and evaluate it with mlpack (or any other combination).
