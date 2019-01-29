@@ -15,6 +15,7 @@ For an application template, see the [Application Guide](https://github.com/mlpa
 
  * [NeuroEvolution of Augmenting Topologies](#neuroevolution-of-augmenting-topologies)
  * [Particle swarm optimization](#particle-swarm-optimization)
+ * [mlpack-TensorFlow translator](#mlpack-tensorflow-translator)
  * [Algorithm optimization](#algorithm-optimization)
  * [String processing utilities](#string-processing-utilities)
  * [Automatic bindings to new languages](#automatic-bindings-to-new-languages)
@@ -120,7 +121,39 @@ Note that this is just an idea---there are many details left to be figured out.
 
 **recommendations for preparing an application:** This project can't really be designed on-the-fly, so a good proposal will have already gone through the existing codebase and identified what parts of the API will need to change (if any).
 
+mlpack-TensorFlow Translator
+----------------------------
 
+<p align="center">
+<img src="http://ratml.org/misc_img/mlpack-translation.png" width="600" alt="mlpack translation to other libraries">
+</p>
+
+mlpack has a neural network library, which is made up of roughly the same components as all of the other toolkits, like TensorFlow, Keras, MXNet, PyTorch, DyNet, and others.  When each of these libraries save neural networks, they are just saving the weights and the structure of the network.  So, it **should** be possible to take a model trained with mlpack and evaluate it with TensorFlow, or take a model trained with PyTorch, and evaluate it with mlpack (or any other combination).
+
+The goal of this project would be to create a "translation layer" between mlpack and other libraries, so that someone could transform mlpack models into TensorFlow models or vice versa.  TensorFlow is not the only possible target---other good ones could include Keras, PyTorch, or MXNet.  (Or even others!)
+
+Since this code is likely to have code specific to the other libraries, we should avoid putting it in the main mlpack repository and so instead this will involve the creation of an entirely new repository for the "translator".  When it's ready, perhaps it could be used something like this:
+
+```
+$ python train_model_with_tensorflow.py --model-output-file tensorflow_model.h5
+$ mlpack_converter -f TensorFlow -t mlpack -i tensorflow_model.h5 -o mlpack_model.bin
+$ mlpack_nn -i mlpack_model.bin -T test_points.csv -p output_predictions.csv -v
+```
+
+Of course, that's just a basic idea.  Maybe what you are thinking is a little different than that, and that's okay!
+
+
+**difficulty**: 6/10
+
+**deliverable**: a repository containing a code that compiles to a program that translates to and from a target language (or multiple target languages), including tests to ensure that everything is working right
+
+**necessary knowledge**: how to use mlpack's neural network code, how to use the target library's code, how to serialize models in mlpack, the representations of layers in the target library
+
+**recommendations for preparing an application**: You'll need to be an expert on how mlpack neural networks are stored on disk and in memory, so you should familiarize yourself with that code.  Whatever library you want to translate from may represent neural networks differently---for instance, mlpack puts activations as separate layers, whereas Keras may include those in a layer.  So you will need to know how basic layers are represented, since you may need to have some "translation" between the two architectures.  When you apply, be sure to specify the types of models that you'll be able to translate between, what you'll do if you encounter a layer you don't know about, and the exact "translations" between types of layers.  It'll be really important to test this translator too, so be sure to put some thought into your testing strategy.  Whatever library we are translating to may change over time, so ideally if the representation of their models changes, we're going to want to be sure that our tests break if our code is not adapted accordingly.
+
+**potential mentor(s)**: Ryan Curtin
+
+**relevant issue(s)**: #1254 isn't done yet, and would be a great place to get started, since having a command-line program that runs neural networks for mlpack would be really helpful for the project.
 
 Algorithm Optimization
 ----------------------
