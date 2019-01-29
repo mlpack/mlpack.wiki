@@ -18,9 +18,7 @@ For an application template, see the [Application Guide](https://github.com/mlpa
  * [Algorithm optimization](#algorithm-optimization)
  * [String processing utilities](#string-processing-utilities)
  * [Automatic bindings to new languages](#automatic-bindings-to-new-languages)
- * [Profiling for further optimization](#profiling-for-further-optimization)
  * [Improvement of tree traversers](#improvement-of-tree-traversers)
- * [Fixes to MVU and low-rank semidefinite programs](#fixes-to-mvu-and-low-rank-semidefinite-programs)
  * [Parallel stochastic optimization methods](#parallel-stochastic-optimization-methods)
  * [Essential Deep Learning Modules](#essential-deep-learning-modules)
  * [Profiling for parallelization](#profiling-for-parallelization)
@@ -274,20 +272,6 @@ Any design process should certainly start by looking at the existing bindings, a
 
 **potential mentor(s)**: Ryan Curtin
 
-Profiling for further optimization
-----------------------------------
-
-**description:** mlpack could run even faster if it used profiling information during compilation.  This entails adding extra build steps to the build process: first, to run a subset of mlpack programs with profiling information, and second, to rebuild mlpack using that profiling information.  The difficulty here is choosing datasets which reflect general characteristics of the datasets which users will run mlpack methods with.  If an unusual dataset is chosen, then mlpack will be compiled to run very quickly on that type of dataset -- but it will not run as well on other datasets.  Another issue here is that the profiling process should not take extremely long (that is, longer than an hour or so), so we cannot choose a *huge* variety of large datasets.
-
-**deliverable:** a 'make profile' build option which performs the profiling as described above
-
-**difficulty:** 6/10
-
-**necessary knowledge:** some machine learning familiarity, some CMake scripting
-
-**relevant tickets:** [#48](../issues/48)
-
-**potential mentor(s):** Ryan Curtin
 
 Improvement of tree traversers
 ------------------------------
@@ -301,33 +285,6 @@ Improvement of tree traversers
 **necessary knowledge:** very in-depth C++ knowledge and understanding of tree structures; familiarity with machine learning methods is helpful
 
 **relevant tickets:** [#235](../issues/235)
-
-**potential mentor(s):** Ryan Curtin
-
-
-
-Fixes to MVU and low-rank semidefinite programs
------------------------------------------------
-
-**description:** This project is not for the faint of heart.  For some time now, MVU (maximum variance unfolding), a dimensionality reduction technique, has not been converging even on simple datasets.  mlpack's implementation of MVU uses LRSDP (low-rank semidefinite programs); there is not another existing implementation of MVU+LRSDP.  Many tears will be shed trying to debug this.  A good approach will probably be to compare mlpack MVU results on exceedingly simple problems with other MVU implementation results.  The final outcome of this project may not even be a successful converging algorithm but instead more information on what is going wrong.
-
-Here is a good list of papers to read or at least be familiar with:
-
- * Basic SDP knowledge:
-   - https://pdfs.semanticscholar.org/382f/a34119451b223ee3dc1e4f498a8307dcb0cd.pdf
- * The LRSDP algorithm:
-   - http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.682.1520&rep=rep1&type=pdf
-   - http://papers.nips.cc/paper/6517-the-non-convex-burer-monteiro-approach-works-on-smooth-semidefinite-programs.pdf
-   - https://pdfs.semanticscholar.org/9c30/9f2df266377a28c44e51dd0bfaff2c793d1c.pdf
- * Some papers about MVU+LRSDP:
-   - http://fodava.gatech.edu/files/reports/FODAVA-09-10.pdf
-   - http://ieeexplore.ieee.org/abstract/document/4785894/ (sorry I don't have the PDF)
-
-**deliverable:** working MVU implementation, or, further details and information on the problem
-
-**difficulty:** 10/10
-
-**necessary knowledge:** understanding of convexity and duality, knowledge of semidefinite programs, incredible determination and perseverance
 
 **potential mentor(s):** Ryan Curtin
 
@@ -381,7 +338,7 @@ Furthermore, another contribution could be identifying thread-unsafe sections of
 
 **relevant tickets:** 173
 
-**potential mentor(s):** Yannis Mentekidis
+**potential mentor(s):** Ryan Curtin
 
 **recommendations for preparing an application:** The project description is vague. A good proposal will solidify some of the ideas, and propose both what parts of the code base need changing and what needs to be added to the API - as mentioned, users might not want to employ this feature.
 
