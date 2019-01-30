@@ -140,7 +140,9 @@ $ mlpack_converter -f TensorFlow -t mlpack -i tensorflow_model.h5 -o mlpack_mode
 $ mlpack_nn -i mlpack_model.bin -T test_points.csv -p output_predictions.csv -v
 ```
 
-Of course, that's just a basic idea.  Maybe what you are thinking is a little different than that, and that's okay!
+Of course, that's just a basic idea.  Maybe what you are thinking is a little different than that, and that's okay!  In fact, maybe an idea here would be to look into the ONNX project and see how we can interface with it with mlpack:
+
+https://github.com/onnx/onnx
 
 
 **difficulty**: 6/10
