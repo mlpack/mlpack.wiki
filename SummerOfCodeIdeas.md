@@ -155,7 +155,7 @@ https://github.com/onnx/onnx
 
 **potential mentor(s)**: Ryan Curtin
 
-**relevant issue(s)**: #1254 isn't done yet, and would be a great place to get started, since having a command-line program that runs neural networks for mlpack would be really helpful for the project.
+**relevant issue(s)**: [#1254](http://github.com/mlpack/mlpack/issues/1254) isn't done yet, and would be a great place to get started, since having a command-line program that runs neural networks for mlpack would be really helpful for the project.
 
 Algorithm Optimization
 ----------------------
