@@ -170,7 +170,7 @@ Increasingly in data science projects it's important to be able to deploy the tr
 Now, to some, like my cat (pictured above), it might be exciting to some to put mlpack on things like a Raspberry Pi, but personally I like vintage computers and I think it would be **way** more exciting to put mlpack on the 386 I have sitting on my floor:
 
 <p align="center">
-<img src="http://ratml.org/misc_img/386.jpg" width="400" alt="386"> <img src="http://www.ratml.org/misc_img/mlpack_5.25.jpg">
+<img src="http://ratml.org/misc_img/386.jpg" width="250" alt="386"> <img src="http://www.ratml.org/misc_img/mlpack_5.25.jpg" width="250" alt="floppy disk">
 </p>
 
 I would love to be able to put some mlpack algorithm (like, say, `mlpack_knn`) on that 5.25" floppy and get it running on that 386.  But... that means we only have 1.2 MB to store mlpack and all of its dependencies!  Can we even do that?  That is the challenge of this project.
