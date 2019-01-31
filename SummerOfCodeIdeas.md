@@ -164,7 +164,7 @@ mlpack on RPi and other resource-constrained devices
 Increasingly in data science projects it's important to be able to deploy the trained models onto some small device, like, perhaps, a Raspberry Pi, or an IoT-enabled security camera, or an embedded router, or some other computing device that doesn't have much RAM.  But a modern project like mlpack, with its dependencies, can be a little hard to get onto these devices because it can have a big footprint!  When I compile `mlpack_test` on my system, it's 44 MB!  (And its dependencies, like OpenBLAS, are pretty big too!)
 
 <p align="center">
-<img src="http://ratml.org/misc_img/fritz_rpi.jpg" width="600" alt="Ryan's hand holding a Raspberry Pi with cat watching">
+<img src="http://ratml.org/misc_img/fritz_rpi2.jpg" width="600" alt="Ryan's hand holding a Raspberry Pi with cat watching">
 </p>
 
 Now, to some, like my cat (pictured above), it might be exciting to some to put mlpack on things like a Raspberry Pi, but personally I like vintage computers and I think it would be **way** more exciting to put mlpack on the 386 I have sitting on my floor:
