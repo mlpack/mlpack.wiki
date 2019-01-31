@@ -154,7 +154,7 @@ https://github.com/onnx/onnx
 
 **recommendations for preparing an application**: You'll need to be an expert on how mlpack neural networks are stored on disk and in memory, so you should familiarize yourself with that code.  Whatever library you want to translate from may represent neural networks differently---for instance, mlpack puts activations as separate layers, whereas Keras may include those in a layer.  So you will need to know how basic layers are represented, since you may need to have some "translation" between the two architectures.  When you apply, be sure to specify the types of models that you'll be able to translate between, what you'll do if you encounter a layer you don't know about, and the exact "translations" between types of layers.  It'll be really important to test this translator too, so be sure to put some thought into your testing strategy.  Whatever library we are translating to may change over time, so ideally if the representation of their models changes, we're going to want to be sure that our tests break if our code is not adapted accordingly.
 
-**potential mentor(s)**: Ryan Curtin
+**potential mentor(s)**: Ryan Curtin, Atharva Khandait
 
 **relevant issue(s)**: [#1254](http://github.com/mlpack/mlpack/issues/1254) isn't done yet, and would be a great place to get started, since having a command-line program that runs neural networks for mlpack would be really helpful for the project.
 
