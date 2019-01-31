@@ -195,7 +195,7 @@ That's just a starting point.  It would be up to you to figure out how to procee
 
 **recommendations for preparing an application**: You should strive to submit an application that shows that you have a plan for how to put mlpack on something really small.  Ideally you should have already played with mlpack enough to have identified how large the applications built with mlpack already are, and how large their dependencies are.  It will be crucial here to provide a good plan of how to approach the problem, since after all before you do the work you can't know how small mlpack will be after each improvement you make.  
 
-**potential mentor(s)**: Ryan Curtin
+**potential mentor(s)**: Ryan Curtin, Marcus Edel
 
 Algorithm Optimization
 ----------------------
