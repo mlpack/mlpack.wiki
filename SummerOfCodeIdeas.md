@@ -17,6 +17,7 @@ For an application template, see the [Application Guide](https://github.com/mlpa
  * [Particle swarm optimization](#particle-swarm-optimization)
  * [mlpack-TensorFlow translator](#mlpack-tensorflow-translator)
  * [mlpack on RPi and other resource constrained devices](#mlpack-on-rpi-and-other-resource-constrained-devices)
+ * [Reinforcement learning](#reinforcement-learning)
  * [Algorithm optimization](#algorithm-optimization)
  * [String processing utilities](#string-processing-utilities)
  * [Automatic bindings to new languages](#automatic-bindings-to-new-languages)
@@ -196,6 +197,47 @@ That's just a starting point.  It would be up to you to figure out how to procee
 **recommendations for preparing an application**: You should strive to submit an application that shows that you have a plan for how to put mlpack on something really small.  Ideally you should have already played with mlpack enough to have identified how large the applications built with mlpack already are, and how large their dependencies are.  It will be crucial here to provide a good plan of how to approach the problem, since after all before you do the work you can't know how small mlpack will be after each improvement you make.  
 
 **potential mentor(s)**: Ryan Curtin, Marcus Edel
+
+Reinforcement learning
+--------------------
+
+Back in 2015 DeepMind published their landmark Nature [article](https://arxiv.org/abs/1312.5602) on training deep neural networks to learn to play Atari games using raw pixels and a score function as inputs. Since then there has been a surge of interest in the capabilities of reinforcement learning using deep neural network policy networks; and honestly who didn't always wanted to play around with RL on their own domain specific automation tasks. This project revitalizes this desire and combines it with recent developments in reinforcement learning to train neural networks to play some of the unforgettable games. In more detail, this project involves implementing different reinforcement methods over the course of the summer. A good project will select one or two algorithms and implement them (with tests and documentation. Note while in principle, the implementation of an agent that can play one of the Atari games is quite simple, this project concentrates more on the recent ideas, e.g:
+
+- **Accelerated Methods for Deep Reinforcement Learning:** [Accelerated Methods for Deep Reinforcement Learning](https://arxiv.org/pdf/1803.02811.pdf) Investigate how to optimize existing deep RL algorithms for modern
+computers, specifically for a combination of CPUs and GPUs.
+
+- **Actor Critic using Kronecker-Factored Trust Region:** [ACKTR](https://arxiv.org/pdf/1708.05144.pdf) uses an approximation to compute the natural gradient update, and apply the natural gradient update to both the actor and the critic.
+
+- **Rainbow: Combining Improvements in Deep Reinforcement Learning:** [Rainbow: Combining Improvements in Deep Reinforcement Learning](https://arxiv.org/pdf/1710.02298.pdf) examines six extensions to the standard DQN algorithm (Double Q-learning, Prioritized replay, Dueling networks, Multi-step learning, Distributional RL, Noisy).
+
+- **Proximal Policy Optimization Algorithms:** The PPO method was released by [OpenAI](https://arxiv.org/pdf/1707.06347.pdf) in 2017, and it made a splash by it's state of the art performance, while being much easier to implement.
+
+- **Persistent Advantage Learning DQN:** In [Google’s DeepMind group](https://arxiv.org/abs/1512.04860) presented a novel RL exploration bonus based on an adaptation of count-based exploration for high-dimensional spaces. One of the main benefits is that the agent is able to recognize and adjust its behaviors efficiently to salient events.
+
+The algorithms must be implemented according to mlpack's neural network interface and the existing reinforcement learning structure so that they work interchangeable. In addition, this project could possibly contain a research component -- benchmarking runtimes of different algorithms with other existing implementations.
+
+<p align="center">
+<img src="https://kurg.org/media/conv_agent.png" alt="robot arm rl">
+</p>
+<p align="center">
+<sup><a href="https://skymind.ai/wiki/deep-reinforcement-learning">A Beginner's Guide to Deep Reinforcement Learning</a></sup>
+</p>
+
+*Note: We already have written code to communicate with the OpenAI Gym toolkit. You can find the code here: [https://github.com/zoq/gym_tcp_api](https://github.com/zoq/gym_tcp_api)*
+
+**difficulty:** 7/10
+
+**deliverable:** Implemented algorithms and proof (via tests) that the algortihms work with the mlpack's code base.
+
+**necessary knowledge:** a working knowledge of neural networks and reinforcement learning, willingness to dive into some literature on the topic, basic C++
+
+**recommendations for preparing an application:** To be able to work on this you should be familiar with the source code of mlpack, especially: [src/mlpack/methods/reinforcement_learning/](https://github.com/mlpack/mlpack/tree/master/src/mlpack/methods/reinforcement_learning). We suggest that everyone who likes to apply for this idea, compile and explore the source code including the tests: [src/mlpack/tests/](https://github.com/mlpack/mlpack/tree/master/src/mlpack/tests/). If you have more time, try to review the documents linked below, and in your application provide comments/questions/ideas/tradeoffs/considerations based on your brainstorming.
+
+**relevant tickets:** none are open at this time
+
+**references:** [Deep learning reading list](http://deeplearning.net/reading-list/), [Deep learning bibliography](https://memkite.com/deep-learning-bibliography/), [Playing Atari with deep reinforcement learning](https://arxiv.org/abs/1312.5602)
+
+potential mentor(s): Manish Kumar, Marcus Edel
 
 Algorithm Optimization
 ----------------------
