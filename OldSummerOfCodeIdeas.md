@@ -5,7 +5,6 @@ See also the up-to-date SummerOfCodeIdeas page.
  * [Robotic Arm](#robotic-arm)
  * [Fixes to MVU and low-rank semidefinite programs](#fixes-to-mvu-and-low-rank-semidefinite-programs)
  * [Profiling for further optimization](#profiling-for-further-optimization)
- * [Reinforcement learning](#reinforcement-learning)
  * [Variational Autoencoders](#variational-autoencoders)
  * [LMNN with LRSDP implementation](#lmnn-with-lrsdp-implementation)
  * [Alternatives to neighborhood-based collaborative filtering](#alternatives-to-neighborhood-based-collaborative-filtering)
