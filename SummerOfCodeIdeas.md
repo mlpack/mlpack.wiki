@@ -22,7 +22,6 @@ For an application template, see the [Application Guide](https://github.com/mlpa
  * [String processing utilities](#string-processing-utilities)
  * [Automatic bindings to new languages](#automatic-bindings-to-new-languages)
  * [Improvement of tree traversers](#improvement-of-tree-traversers)
- * [Parallel stochastic optimization methods](#parallel-stochastic-optimization-methods)
  * [Essential Deep Learning Modules](#essential-deep-learning-modules)
  * [Profiling for parallelization](#profiling-for-parallelization)
 
