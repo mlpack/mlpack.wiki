@@ -24,7 +24,7 @@ For an application template, see the [Application Guide](https://github.com/mlpa
  * [Improvement of tree traversers](#improvement-of-tree-traversers)
  * [Essential Deep Learning Modules](#essential-deep-learning-modules)
  * [Profiling for parallelization](#profiling-for-parallelization)
- * [Application of ANN Algorithms Implemented in MLPACK](#application-of-ann-algorithms-implemented-in-mlpack)
+ * [Application of ANN Algorithms Implemented in mlpack](#application-of-ann-algorithms-implemented-in-mlpack)
 
 
 NeuroEvolution of Augmenting Topologies
@@ -459,23 +459,23 @@ Furthermore, another contribution could be identifying thread-unsafe sections of
 
 **recommendations for preparing an application:** The project description is vague. A good proposal will solidify some of the ideas, and propose both what parts of the code base need changing and what needs to be added to the API - as mentioned, users might not want to employ this feature.
 
-Application of ANN Algorithms Implemented in MLPACK
+Application of ANN Algorithms Implemented in mlpack
 -----------------------------------------------
 Over the course of last couple of years various ANN (Artificial Neural Network) algorithms have been implemented
-as a part of MLPACK. This project will concentrate on applying some of these algorithm to certain datasets to 
-see how they fare. This will allow us to show (off!) the potential usage of MLPack through various real world domains. But like string theory, there are extra dimensions to this projects. 
+as a part of mlpack. This project will concentrate on applying some of these algorithm to certain datasets to 
+see how they fare. This will allow us to show (off!) the potential usage of mlpack through various real world domains. But like string theory, there are extra dimensions to this projects. 
   * 1 - When I am new to any library I learn a great deal about the API seeing example code rather than documentations.
   * 2 - Project such as these would establish a certain robustness. We will be able to provide sample learning curves and code snippets through blogs. 
   * 3 - Cool graphs will keep the summer enjoyable. Samples such as pictures, sounds, shakespeare english, or playing game with RL framework, everything is welcome here.
 
 The project should try to expand in all these dimensions and hopefully plan to end it better than Interstellar itself. Any form of ANN application will be accepted here, but some super cool ideas to get you thinking -
-  * Using RNNs to model MLPack itself. Can we model C++ or its style used in MLPack? Can we generate any sample code that looks "okay"?
-  * Last year's GSoc gifted us with VAE implementation, that opens up image modelling. Could even try connecting it with LSTM to model time dependent data. 
+  * Using RNNs to model mlpack itself. Can we model C++ or its style used in mlpack? Can we generate any sample code that looks "okay"?
+  * Last year's GSoC gifted us with VAE implementation, that opens up image modelling. Could even try connecting it with LSTM to model time dependent data. 
   * To be continued...
 
-**difficulty:** MLPack-Complete, at least as "hard" as any other GSoc project. Just kidding... Difficulty will depend on the algorithms selected for implementation. 
+**difficulty:** mlpack-Complete, at least as "hard" as any other GSoC project. Just kidding... Difficulty will depend on the algorithms selected for implementation. 
 
-**necessary knowledge:** Familiarity with general NN algorithms and analyzing results with plotting tools. Being able to hack around MLPack ANN and RL codebase. 
+**necessary knowledge:** Familiarity with general NN algorithms and analyzing results with plotting tools. Being able to hack around mlpack ANN and RL codebase. 
 
 **relevant tickets:** None so far
 
