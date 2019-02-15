@@ -468,6 +468,13 @@ see how they fare. This will allow us to show (off!) the potential usage of mlpa
   * 2 - Project such as these would establish a certain robustness. We will be able to provide sample learning curves and code snippets through blogs. 
   * 3 - Cool graphs will keep the summer enjoyable. Samples such as pictures, sounds, shakespeare english, or playing game with RL framework, everything is welcome here.
 
+<p align="center">
+<img src="http://kurg.org/media/model_zoo.jpg" width="400" alt="PSO Illustration">
+</p>
+<p align="center">
+<sup><a href="https://github.com/mlpack/models">mlpack's - Model Zoo</a></sup>
+</p>
+
 The project should try to expand in all these dimensions and hopefully plan to end it better than Interstellar itself. Any form of ANN application will be accepted here, but some super cool ideas to get you thinking -
   * Using RNNs to model mlpack itself. Can we model C++ or its style used in mlpack? Can we generate any sample code that looks "okay"?
   * Last year's GSoC gifted us with VAE implementation, that opens up image modelling. Could even try connecting it with LSTM to model time dependent data. 
