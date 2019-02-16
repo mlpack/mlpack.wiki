@@ -11,7 +11,7 @@
   * [[Summer Of Code Ideas|SummerOfCodeIdeas]]
   * [[Application Guide|Google Summer Of Code Application Guide]]
   * [Blog posts](http://mlpack.org/gsocblog/)
-* misc. reference
+* Miscellaneous Reference
   * [[Release Preparation Guide|ReleasePreparationGuide]]
   * [[Building mlpack on Windows|WindowsBuild]]
   * [[Jenkins Slave Configuration|JenkinsSlaveConfiguration]]
