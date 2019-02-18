@@ -25,7 +25,7 @@ For an application template, see the [Application Guide](https://github.com/mlpa
  * [Essential Deep Learning Modules](#essential-deep-learning-modules)
  * [Profiling for parallelization](#profiling-for-parallelization)
  * [Application of ANN Algorithms Implemented in mlpack](#application-of-ann-algorithms-implemented-in-mlpack)
-
+ * [Quantum Gaussian Mixture Models](#quantum-gaussian-mixture-models)
 
 NeuroEvolution of Augmenting Topologies
 --------------------
@@ -487,3 +487,29 @@ The project should try to expand in all these dimensions and hopefully plan to e
 **relevant tickets:** None so far
 
 **potential mentor(s):** Marcus Edel, Sumedh Ghaisas
+
+Quantum Gaussian Mixture Models
+----------------------------------
+(No quantum computer or simulator Required!) Gaussian Mixture Models, or GMMs, are used widely across many domains of machine learning. In classical GMM, the data distribution is thought of to be a mixture of many independent gaussian distributions. In this project, we will tackle the word 'independent' and see if we can gain some advantage in modelling. In classical GMMs, probability of point A belonging to cluster C1, P(A|C1) does not affect P(A|C2), but instead while training EM will take this into consideration while maximizing the likelihood of the data. But what if we make P(A|C1) depend on P(A|C2)? Do we get more expressive power? Or is it just another way of expressing the same problem? 
+A very unique solution comes up through quantum mechanics, more specifically wave functions. [This paper](https://arxiv.org/pdf/1612.09199.pdf) explains the idea in details. In short, we will be modelling, each cluster as a wave, squaring of which will produce the distribution comparable to classical case of GMM. Rather than mixing the distribution we will be mixing the underlying wave functions. The data distribution will be the square of this mixed wave functions. This will allow the data distribution to take multitude of forms as mixing of waves will form interference patterns based on the phase angle between these waves. Although, optimizing such a case for multi cluster is not tractable yet, the case with 2 cluster could be optimized with EM algorithm as the paper explains.
+
+<p align="center">
+<img src="https://i.stack.imgur.com/mMIhr.png" width="400" alt="Wave Interference">
+</p>
+<p align="center">
+<sup><a href="https://github.com/mlpack/models">Wave Interference Pattern</a></sup>
+</p>
+
+One obvious advantage that I see is wider phase angle between cluster will cancel out the waves and may zero probability regions, I cannot imagine any situation where this can be produced by classical model. Such zero probability regions will be useful in many models, especially latent space modelling. The project will first concentrate on implementing QGMM for the case of 2 classes and go on to compare QGMM with classical GMM on various fronts - 
+ * Sample efficiency - how fast it trains
+ * Accuracy - how better it models the data
+ * Edge cases - What can QGMM model that GMM cannot, and vice versa
+With all this information we will finally decide if any extra expressive power is attained by QGMM. And with some luck, we should be able to solidify this idea over the summer.
+
+**difficulty:** 8/10 
+
+**necessary knowledge:** Basic math involved in GMM and EM. Basic interest in quantum physics. No special quantum physics knowledge required expect for the wave function described aptly in [QGMM paper](https://arxiv.org/pdf/1612.09199.pdf). 
+
+**relevant tickets:** None so far
+
+**potential mentor(s):** Sumedh Ghaisas
