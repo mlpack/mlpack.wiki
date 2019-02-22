@@ -6,7 +6,7 @@
   * [The Future of mlpack](http://www.igglybob.com/mlpack_future.pdf)
   * [Armadillo](http://arma.sourceforge.net)
   * [Travis](https://travis-ci.org/mlpack/mlpack)
-  * [[Testing Guidelines|Testing Guidelines (WIP)]]
+  * [[Testing Guidelines|TestingGuidelines]]
 * Google Summer of Code
   * [[Summer Of Code Ideas|SummerOfCodeIdeas]]
   * [[Application Guide|Google Summer Of Code Application Guide]]
