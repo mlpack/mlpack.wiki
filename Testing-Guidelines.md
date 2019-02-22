@@ -43,28 +43,32 @@ Ideally, the best source of logical tests are values computed manually by defini
 
 ### Manual Computation
 ```
-You implemented a recently published activation function module, however the publication doesn't
-mention any practical value based results, except for the formula. Here, manual computation is the
-most plausible approach for creating tests for your code.
+You implemented a recently published activation function module, however the
+publication doesn't mention any practical value based results, except for
+the formula. Here, manual computation is the most plausible approach for
+creating tests for your code.
 ```
 
 ### Authored Test Cases
 ```
-You implemented the module for a new type of Generative Adversarial Network (GAN) from a peer reviewed
-publication and wish to test the same. However, testing is an abstract concept here, since GANs are
-used to primarily generate data. In such a scenario, it is advised to replicate the test models
-depicted in the paper, and comparing the output data (or imagery) directly with the standard results
+You implemented the module for a new type of Generative Adversarial Network (GAN)
+from a peer reviewed publication and wish to test the same. However, testing is an
+abstract concept here, since GANs are used to primarily generate data. In such a
+scenario, it is advised to replicate the test models depicted in the paper, and
+comparing the output data (or imagery) directly with the standard results
 mentioned in the paper.
 ```
 
 ### External Libraries
 ```
-You implemented the module for computing 2D convolutions on the given matrix. However, it is cumbersome
-to manually compute the different test cases with different parameters (stride, filter size, padding
-and so on). Also, since it is a general functionality, you couldn't find any authored publications
-with test cases for the same. As a last resort, you can head to tensorflow.nn.conv_2d()
-(https://www.tensorflow.org/api_docs/python/tf/nn/conv2d) and pass the input matrix and other parameters
-and record the result, later using it as a test case for the results generated from your implementation.
+You implemented the module for computing 2D convolutions on the given matrix.
+However, it is cumbersome to manually compute the different test cases with
+different parameters (stride, filter size, padding and so on). Also, since it
+is a general functionality, you couldn't find any authored publications with
+test cases for the same. As a last resort, you can head to
+tensorflow.nn.conv_2d() (https://www.tensorflow.org/api_docs/python/tf/nn/conv2d)
+and pass the input matrix and other parameters and record the result, later
+using it as a test case for the results generated from your implementation.
 ```
 
 ## Creating Tests
