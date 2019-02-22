@@ -4,6 +4,10 @@ Software testing is an integral part of development workflow of every major piec
 
 It is also worth noting, that while it is great to follow all of these mentioned guidelines, a number of them are open to interpretation depending upon unique situations. So we highly encourage people to start a conversation whenever in doubt. Shall we begin?
 
+## What to Test?
+
+While we appreciate your dedication to test each individual line of your code separately in a unit test, it is simply too redundant. However, this doesn't mean that you should leave areas of your code unchecked at all. Ultimately, we wish to get a working and correct implementation of a functionality out of your code. Ideally we strive to test out individual functions and the use of those functions in conjunction with previously available functionality.
+
 ## Objective and Limits
 
 The end goal of software testing is to provide as much code coverage as possible for every line of code written. mlpack wouldn't be useful at all if simply the code you wrote is wrong; wrong code is subjectively much worse than no code at all. A good test suite would aim to test the logical (it arrives at the correct solution) and semantic (it arrives at the solution using the correct methodology) aspects of the code. Syntactical checking is provided by the compiler, so we do not worry about that. However, there are still hurdles to realizing this objective. With mlpack, we expect contributors to provide valid test-cases, which itself is an error prone task, especially in situations where manual calculation is hard. Furthermore, valid test-cases only test the logical correctness of the code, semantical issues can arise as well. Take the following piece of code from a previous case seen in mlpack,
@@ -17,7 +21,7 @@ Correct
 g.each_col() += (arma::sum(norm.each_col() % -stdInv, 1) + (var % arma::mean(-2 * inputMean, 1))) / input.n_cols;
 ```
 
-The above piece of code is used while computing the backward function of Batch Normalization layer. On a quick look, it doesn't seem to be radically different in the two cases, however, there is a subtle difference,
+The above piece of code is used while computing the backward function of `Batch Normalization` layer. On a quick look, it doesn't seem to be radically different in the two cases, however, there is a subtle difference,
 
 ```
 Assuming,
@@ -39,23 +43,31 @@ Ideally, the best source of logical tests are values computed manually by defini
 
 ### Manual Computation
 ```
-
+You implemented a recently published activation function module, however the publication doesn't
+mention any practical value based results, except for the formula. Here, manual computation is the
+most plausible approach for creating tests for your code.
 ```
 
 ### Authored Test Cases
 ```
-
+You implemented the module for a new type of Generative Adversarial Network (GAN) from a peer reviewed
+publication and wish to test the same. However, testing is an abstract concept here, since GANs are
+used to primarily generate data. In such a scenario, it is advised to replicate the test models
+depicted in the paper, and comparing the output data (or imagery) directly with the standard results
+mentioned in the paper.
 ```
 
 ### External Libraries
 ```
-You have recently implemented the module for computing 2D convolutions on the given matrix, however,
-it is cumbersome to manually compute the different test cases with different parameters (stride,
-filter size, padding and so on). Also, since it is a general functionality, you couldn't find any authored
-publications with test cases for the same. As a last resort, you can head to tensorflow.nn.conv_2d()
+You implemented the module for computing 2D convolutions on the given matrix. However, it is cumbersome
+to manually compute the different test cases with different parameters (stride, filter size, padding
+and so on). Also, since it is a general functionality, you couldn't find any authored publications
+with test cases for the same. As a last resort, you can head to tensorflow.nn.conv_2d()
 (https://www.tensorflow.org/api_docs/python/tf/nn/conv2d) and pass the input matrix and other parameters
 and record the result, later using it as a test case for the results generated from your implementation.
 ```
 
-## Reporting and Analyzing Failures
+## Creating Tests
 
+
+## Reporting and Analyzing Failures
