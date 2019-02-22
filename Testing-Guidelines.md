@@ -15,10 +15,12 @@ The end goal of software testing is to provide as much code coverage as possible
 ### Logically Correct but Semantically Incorrect
 ```
 Incorrect
-g.each_col() += arma::sum(norm.each_col() % -stdInv, 1) + var % arma::mean(-2 * inputMean, 1) / input.n_cols;
+g.each_col() += arma::sum(norm.each_col() % -stdInv, 1)
+                + var % arma::mean(-2 * inputMean, 1) / input.n_cols;
 
 Correct
-g.each_col() += (arma::sum(norm.each_col() % -stdInv, 1) + (var % arma::mean(-2 * inputMean, 1))) / input.n_cols;
+g.each_col() += (arma::sum(norm.each_col() % -stdInv, 1)
+                 + (var % arma::mean(-2 * inputMean, 1))) / input.n_cols;
 ```
 
 The above piece of code is used while computing the backward function of `Batch Normalization` layer. On a quick look, it doesn't seem to be radically different in the two cases, however, there is a subtle difference,
