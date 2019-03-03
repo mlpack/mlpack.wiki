@@ -424,7 +424,7 @@ Essential Deep Learning Modules
 **recommendations for preparing an application:**
 Being familiar with the mlpack codebase, especially with existing neural network code is the first step if you wish to take up this task. We suggest that you build mlpack on your system and explore the functionalities. Take a look at the different layers and basic network structures. When you prepare your application, provide some comments/ideas/tradeoffs/considerations about your decision process, when choosing the models you want to implement over the summer.
 
-**relevant tickets:** [#1207](../issues/1207)
+**relevant tickets:** [#1207](../issues/1207), [#1437](https://github.com/mlpack/mlpack/pull/1437), [#1477](https://github.com/mlpack/mlpack/pull/1477), [#1558](https://github.com/mlpack/mlpack/pull/1558)
 
 **references:** [Deep learning reading list](http://deeplearning.net/reading-list/), [Deep learning bibliography](https://memkite.com/deep-learning-bibliography/)
 
