@@ -83,6 +83,19 @@ For time and resource-based constraints, `Travis` only runs the test cases for a
 $ i=0; while(true); do echo $i; bin/mlpack_test -t Your_Test_Case 2>&1 | grep 'fatal error'; i=$(($i + 1)); sleep 1; done
 ```
 
+It's useful to run that script for ~1000 iterations and make sure the test does not fail in that period.  If you don't do this, then you should not be surprised if a bug gets opened and you get tagged in it because the test you wrote that got merged was not stable. :)
+
+Note that if you are writing a test for a binding (i.e. something in `src/mlpack/tests/main_tests/`), then `BINDING_TYPE_TEST` is defined such that `math::RandomSeed()` doesn't do anything.  Therefore, in place of a call to `RandomSeed()`, use this code (which is just the implementation of `RandomSeed()`):
+
+```
+const size_t seed = std::time(NULL);
+mlpack::math::randGen.seed((uint32_t) seed);
+srand((unsigned int) seed);
+arma::arma_rng::set_seed(seed);
+```
+
+Then you can build and use the same loop as above.
+
 ## Reporting and Analyzing Failures
 
 Okay, so we're through with the conception and the implementation of the test cases for your code. However, it may still happen that your code may fail to compile, raise a test-case exception, or a test failure. Here's what you can do to correct the implementation:
