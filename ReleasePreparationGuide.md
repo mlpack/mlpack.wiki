@@ -5,7 +5,6 @@ There are some things to be done before a release which are easy to forget but s
 
 1.  Make sure all builds are passing so that the release can be done.  That includes the Windows build.
 1.  Document new features in HISTORY.txt, and don't forget to include ticket numbers where relevant.
-1.  Set the specific version of ensmallen to download in `CMakeLists.txt`.
 1.  If needed, create a new branch that does not contain features that should not be released.  Then remove those features.
 1.  Run `release-mlpack.sh` with the new version number.
 1.  Send announcement to mlpack list and post announcement on MLOSS.
