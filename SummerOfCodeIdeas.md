@@ -513,3 +513,21 @@ With all this information we will finally decide if any extra expressive power i
 **relevant tickets:** None so far
 
 **potential mentor(s):** Sumedh Ghaisas
+
+Build System (CMake) Modernization 
+--------------------
+mlpack is used and devleoped in a wide variety of contexts. As a result of this, the CMake configuration files have to support different operating systems, compilers, and library paths. While the current solution works sufficiently, users with even slightly nonstandard setups often have a difficult time building mlpack from source. In addition, some suboptimal compromises have been made, such as preventing the system to search for boost-cmake. 
+Luckily, CMake has seen some new features in 3.0.0 and forward which can be used to fundamentally restructure the build process to be clearer and more portable.
+Note that the mlpack build process is reasonably complex and includes multiple other language bindings.
+
+**difficulty:** 4/10
+
+**deliverable:** working CMakeList files matching modern conventions
+
+**necessary knowledge:** build system tools such as cmake and makefiles. Some resources for "modern" CMake can be found [here](https://cliutils.gitlab.io/modern-cmake/), [here](https://pabloariasal.github.io/2018/02/19/its-time-to-do-cmake-right/), and [here](https://gist.github.com/mbinna/c61dbb39bca0e4fb7d1f73b0d66a4fd1)
+
+**relevant tickets:** [#2113](../issues/2113)
+
+**potential mentor(s):** Ryan Birmingham
+
+**recommendations for preparing an application:** It may be a good idea to prepare or adapt a simple project or proof of concept which uses "modern" CMake, to demonstrate an understanding of the requirements of this project.
