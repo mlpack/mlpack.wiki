@@ -62,6 +62,6 @@ Being accepted into Google Summer of Code is a competitive process and the propo
 
 One good place to start might be the "get involved" page on the mlpack website:
 
-http://mlpack.org/involved.html
+https://www.mlpack.org/community.html
 
 We look forward to hearing from you!
