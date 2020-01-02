@@ -2,7 +2,12 @@ This page collects old, no longer used Summer of Code ideas.  These may have alr
 
 See also the up-to-date SummerOfCodeIdeas page.
 
+ * [NeuroEvolution of Augmenting Topologies](#neuroevolution-of-augmenting-topologies)
+ * [Particle swarm optimization](#particle-swarm-optimization)
+ * [mlpack-TensorFlow translator](#mlpack-tensorflow-translator)
+ * [String processing utilities](#string-processing-utilities)
  * [Robotic Arm](#robotic-arm)
+ * [Quantum Gaussian Mixture Models](#quantum-gaussian-mixture-models)
  * [Fixes to MVU and low-rank semidefinite programs](#fixes-to-mvu-and-low-rank-semidefinite-programs)
  * [Profiling for further optimization](#profiling-for-further-optimization)
  * [Variational Autoencoders](#variational-autoencoders)
@@ -26,6 +31,231 @@ See also the up-to-date SummerOfCodeIdeas page.
  * [Python bindings and R bindings for mlpack](#python-bindings-and-r-bindings-for-mlpack)
  * [Automatic benchmarking of mlpack methods](#automatic-benchmarking-of-mlpack-methods)
  * [Packaging in Debian (and Ubuntu)](#packaging-in-debian-and-ubuntu)
+
+NeuroEvolution of Augmenting Topologies
+--------------------
+
+Neuroevolution is a form of reinforcement learning, meaning that incoming data is raw and not marked or labeled. Instead, specific actions are rewarded or discouraged.
+
+<p align="center">
+<img src="https://kurg.org/media/mario_cart.gif" alt="mario cart"> <img src="https://kurg.org/media/mario_world.gif" alt="mario world">
+</p>
+<p align="center">
+<sup>Mario Kart 64 by Nick Nelson and MarI/O by Seth Bling</sup>
+</p>
+
+NeuroEvolution of Augmenting Topologies (NEAT) can evolve networks of unbounded complexity from a minimal starting point, by searching the search space of simple networks and then looks at increasingly complex networks, which is called complexification [[Stanley]](http://nn.cs.utexas.edu/downloads/papers/stanley.ec02.pdf).
+
+There are many use cases for neuroevolution; NEAT has been used in many fields, from physics calculations to game development [Miikkulainen]. Researchers at Fermilab used NEAT to compute the most accurate current measurement of the mass of the top quark at the Tevatron Collider. On the other end of the spectrum, NEAT was used in the MarI/O project written by Seth Bling, who was able to complete the first level of Super Mario World using NEAT [[Bling]](https://www.youtube.com/watch?v=qv6UVOQ0F44).
+
+NEAT must be implemented according to mlpack's optimization interface so that the method can work with different functions.
+
+**difficulty:** 8/10
+
+**deliverable:** Implemented NeuroEvolution of Augmenting Topologies (NEAT) and proof (via tests) that the algortihms works on different test functions.
+
+
+**necessary knowledge:** a working knowledge of what neural networks are, willingness to dive into some literature on the topic, basic C++
+
+**recommendations for preparing an application:** To be able to work on this you should be familiar with the source code of mlpack and mlpack's optimization framewwork ensmallen. We suggest that everyone who wishes to apply for this idea, try to compile the source code and explore the source code.
+
+**relevant tickets:** none are open at this time
+
+references: [Evolving Neural Networks through Augmenting Topologies](http://nn.cs.utexas.edu/downloads/papers/stanley.ec02.pdf), [ensmallen: a flexible C++ library for efficient function optimization](https://www.ensmallen.org/files/ensmallen_2018.pdf)
+
+**potential mentor(s):** Marcus Edel
+
+Particle swarm optimization
+--------------------
+
+Particle swarm optimization (PSO) is a population-based stochastic optimization technique developed by Eberhart and Kennedy in 1995, inspired by social behavior of bird flocking or fish schooling;
+
+<p align="center">
+<img src="http://kurg.org/media/pso_illustration.jpg" width="400" alt="PSO Illustration">
+</p>
+<p align="center">
+<sup>Walter Baxter - A murmuration of starlings at Gretna.</sup>
+</p>
+
+In PSO, the potential solutions, called particles, fly through the problem space by following the current optimum particles to find a solution. Several variants of PSO have been proposed up to date e.g.
+
+- **global best (gbest) PSO**: uses a star neighborhood topology, where each particle has the entire swarm as its neighborhood (all particles are attracted to one global best position).
+
+- **local best (lbest) PSO**: uses a ring topology, where each particle’s neighborhood consists of itself and its immediate two neighbors (each particle is attracted to a different neighborhood position).
+
+In recent years, Particle Swarm Optimization (PSO) methods have gained popularity in solving single objective but solving constrained optimization problems using PSO has been attempted in past but arguably stays as one of the challenging issues. For unconstrained problems we have something like this:
+
+```c++
+class ObjectiveFunction
+{
+  // Evaluates the actual optimization problem.
+  double Evaluate(...)
+}
+
+ObjectiveFunction f;
+Optimizer optimizer(....);
+optimizer.Optimize(f, f.GetInitialPoint());
+```
+
+This idea takes a closer look at [constrained optimization problems](https://en.wikipedia.org/wiki/Test_functions_for_optimization#Test_functions_for_constrained_optimization) that are encountered in numerous applications (using PSO).
+
+So this project is divided into two parts: First implement one or two unconstrained methods and afterwards takes a look at one or two constrained methods. Note mlpack has already an optimization infrastructure for handling [unconstrained](https://github.com/mlpack/ensmallen/tree/master/include/ensmallen_bits) [problems](https://github.com/mlpack/ensmallen/tree/master/include/ensmallen_bits/problems), However, there is no infrastructure to deal with constrained problems. That is a detail that will need to be worked out in the proposal. For constrained PSO, we wish to pass a number of constraints, I can imagine an API something like this:
+
+```c++
+class ConstrainedFunction
+{
+  // Evaluates the actual optimization problem.
+  double Evaluate(...) {}
+
+  // Returns all equality constraints of the given problem.
+  // Maybe it makes sense to express the constraineds in a matrix form or
+  // perhaps we can use C++11 lambda functions, maybe a combination of both.
+  void EqualityConstraint(...) {}
+}
+```
+
+Note that this is just an idea---there are many details left to be figured out.
+
+**difficulty:** 7/10
+
+**deliverable:** working PSO optimizer for unconstrained and contrained problems.
+
+**necessary knowledge:** basic data science concepts, good familiarity with C++ and template metaprogramming (since that will probably be necessary), familiarity with mlpack optimizer API (see [https://github.com/mlpack/ensmallen/tree/master/include/ensmallen_bits/problems](https://github.com/mlpack/ensmallen/tree/master/include/ensmallen_bits/))
+
+**relevant tickets:** none are open at this time
+
+**potential mentor(s):** Marcus Edel
+
+**recommendations for preparing an application:** This project can't really be designed on-the-fly, so a good proposal will have already gone through the existing codebase and identified what parts of the API will need to change (if any).
+
+mlpack-TensorFlow Translator
+----------------------------
+
+<p align="center">
+<img src="http://ratml.org/misc_img/mlpack_translation.png" width="600" alt="mlpack translation to other libraries">
+</p>
+
+mlpack has a neural network module in `src/mlpack/methods/ann/`, which is made up of roughly the same components as all of the other toolkits, like TensorFlow, Keras, MXNet, PyTorch, DyNet, and others.  When each of these libraries save neural networks, they are just saving the weights and the structure of the network.  So, it **should** be possible to take a model trained with mlpack and evaluate it with TensorFlow, or take a model trained with PyTorch, and evaluate it with mlpack (or any other combination).
+
+The goal of this project would be to create a "translation layer" between mlpack and other libraries, so that someone could transform mlpack models into TensorFlow models or vice versa.  TensorFlow is not the only possible target---other good ones could include Keras, PyTorch, or MXNet.  (Or even others!)
+
+Since this code is likely to have code specific to the other libraries, we should avoid putting it in the main mlpack repository and so instead this will involve the creation of an entirely new repository for the "translator".  When it's ready, perhaps it could be used something like this:
+
+```
+$ python train_model_with_tensorflow.py --model-output-file tensorflow_model.h5
+$ mlpack_converter -f TensorFlow -t mlpack -i tensorflow_model.h5 -o mlpack_model.bin
+$ mlpack_nn -i mlpack_model.bin -T test_points.csv -p output_predictions.csv -v
+```
+
+Of course, that's just a basic idea.  Maybe what you are thinking is a little different than that, and that's okay!  In fact, maybe an idea here would be to look into the ONNX project and see how we can interface with it with mlpack:
+
+https://github.com/onnx/onnx
+
+
+**difficulty**: 6/10
+
+**deliverable**: a repository containing a code that compiles to a program that translates to and from a target language (or multiple target languages), including tests to ensure that everything is working right
+
+**necessary knowledge**: how to use mlpack's neural network code, how to use the target library's code, how to serialize models in mlpack, the representations of layers in the target library
+
+**recommendations for preparing an application**: You'll need to be an expert on how mlpack neural networks are stored on disk and in memory, so you should familiarize yourself with that code.  Whatever library you want to translate from may represent neural networks differently---for instance, mlpack puts activations as separate layers, whereas Keras may include those in a layer.  So you will need to know how basic layers are represented, since you may need to have some "translation" between the two architectures.  When you apply, be sure to specify the types of models that you'll be able to translate between, what you'll do if you encounter a layer you don't know about, and the exact "translations" between types of layers.  It'll be really important to test this translator too, so be sure to put some thought into your testing strategy.  Whatever library we are translating to may change over time, so ideally if the representation of their models changes, we're going to want to be sure that our tests break if our code is not adapted accordingly.
+
+**potential mentor(s)**: Ryan Curtin, Atharva Khandait
+
+**relevant issue(s)**: [#1254](http://github.com/mlpack/mlpack/issues/1254) isn't done yet, and would be a great place to get started, since having a command-line program that runs neural networks for mlpack would be really helpful for the project.
+
+String Processing Utilities
+---------------------------
+
+**description:** mlpack and many other machine learning libraries are built upon a core of LAPACK- and BLAS-like algorithms that expect numeric data (specifically, single or double precision numeric data).  But much of today's interesting data is in other formats, such as dates or strings.  Some machine learning libraries handle this by writing generic algorithms that can also support types like strings; but this can cause huge runtime penalties.  Instead it is better to provide some utilities that can convert string datatypes (or other datatypes) to the numeric datatypes required by the algorithms implemented in mlpack.
+
+For the sake of simplicity, let's assume that we have some string "hello world hello everyone".  Typically a user may want to encode this in many different ways.  Below are two simple possibilities.
+
+ - **dictionary encoding**: here we simply assign a word (or a character) to a numeric index and treat the dataset as categorical.  So our example string "hello world hello everyone" would map to [0 1 0 2] where 0 = "hello", 1 =
+"world", and 2 = "everyone" if we were encoding words.
+
+ - **one-hot dictionary encoding**: here, we encode each word as a k-dimensional vector where only one dimension has a nonzero value, and k is the number of words in the dictionary.  So our example string "hello world hello everyone" would map to
+
+```
+    [[1 0 1 0]
+     [0 1 0 0]
+     [0 0 0 1]]
+```
+
+   where the first row is 1 if the word is "hello" and 0 otherwise, the second row is 1 if the word is "world" and 0 otherwise, and the third row is 1 if the world is "everyone" and 0 otherwise.
+
+Other useful encodings might be TF-IDF or related techniques.
+
+We want users to be able to convert seamlessly between these representations, in different languages.  Therefore, we might imagine some functionality like the following:
+
+```
+class DictionaryEncoding
+{
+ public:
+  // ...
+              
+  /**
+   * Use dictionary encoding to fill the 'output' matrix with numeric data.
+   *
+   * ...
+   */
+  void Encode(const std::vector<std::string>& strings,
+              std::map<size_t, std::string>& mappings,
+              arma::Mat<eT>& output);
+};
+```
+This has some similarity to the `NormalizeLabels()` function found in 
+`src/mlpack/core/data/normalize_labels.hpp`, but takes the idea somewhat further
+in that it makes the encoding and decoding process classes of their own.
+
+On top of this, this could be integrated with the preprocessing utilities to 
+provide a command-line program and Python binding that can convert a dataset of
+labels to a numeric dataset that can then be used with mlpack algorithms (or 
+other algorithms).  Below is a demo of what we might expect a user to do when 
+they interact with mlpack's tools.
+
+```
+$ echo "Let's do nearest neighbor search on a dataset of sentences."
+$ head -4 sentences.csv
+A tetrad is a set of four notes in music theory.
+Notable people with the surname include:
+Gunspinning is a western art such as trick roping.
+The play is a tragicomedy about a small rural town in Ireland.
+$ mlpack_preprocess_encode -i sentences.csv -o sentences-numeric.csv -a "tf-idf" -e encoding.bin --strip-nonalnum --lowercase -v
+[INFO ] Loading 'sentences.csv' as string data... X columns.
+[INFO ] 1533 different words in the dataset.
+[INFO ] Output one-hot encoded matrix is of size 1533 x X.
+[INFO ] Saving output to 'sentences-numeric.csv'...
+[INFO ] Saving output model to 'encoding.bin'...
+$ mlpack_knn -r sentences-numeric.csv -k 1 -n neighbors.csv
+```
+
+Or they might want to use Python:
+
+```
+>>> print("Let's do nearest neighbor search on a dataset of sentences.")
+Let's do nearest neighbor search on a dataset of sentences.
+>>> print(sentences[0:4])
+['A tetrad is a set of four notes in music theory.', 'Notable people with the surname include:', 'Gunspinning is a western art such as trick roping.', 'The play is a tragicomedy about a small rural town in Ireland']
+>>> from mlpack import preprocess_encode, knn
+>>> encoding = preprocess_encode(input=sentences, algorithm="tf-idf", strip-nonalnum=True, lowercase=True, verbose=True)
+[INFO ] Input string data 'sentences' as string data contains 1000 columns.
+[INFO ] 1533 different words in the dataset.
+[INFO ] Output one-hot encoded matrix is of size 1533 x X.
+[INFO ] Saving output to 'sentences-numeric.csv'...
+[INFO ] Saving output model to 'encoding.bin'...
+>>> knn_results = knn(reference=encoding['output'], k=1)
+```
+
+**recommendations for preparing an application:** The key to a successful project here is first defining the API that will be provided to the user.  So in your application, it should be completely clear how the user will input their strings, how they will be converted to numeric values, and then how the resulting numeric values can be converted back to strings.  It would be a good idea to make sure that your design is flexible enough to allow other conversion strategies, as well as handling data with other formats (graph data, for instance).
+
+**difficulty:** 5/10
+
+**deliverable:** Implemented design and algorithms, fully tested and ready for end users.
+
+**necessary knowledge:** a working knowledge of data science and typical data processing steps, some knowledge of the mlpack automatic bindings system, C++ knowledge, and familiarity with Armadillo and string processing in C++.
+
+**potential mentor(s)**: Ryan Curtin
 
 Robotic Arm
 --------------------
@@ -51,6 +281,32 @@ The idea behind this project would be, to use mlpack for various robotic manipul
 **potential mentor(s):** Marcus Edel
 
 **recommendations for preparing an application:** To be able to work on this you should be familiar with the source code of mlpack. We suggest that everyone who likes to apply for this idea, try to compile and explore the source code, especially the neural network and reinforcement code.
+
+Quantum Gaussian Mixture Models
+----------------------------------
+(No quantum computer or simulator Required!) Gaussian Mixture Models, or GMMs, are used widely across many domains of machine learning. In classical GMM, the data distribution is thought of to be a mixture of many independent gaussian distributions. In this project, we will tackle the word 'independent' and see if we can gain some advantage in modelling. In classical GMMs, probability of point A belonging to cluster C1, P(A|C1) does not affect P(A|C2), but instead while training EM will take this into consideration while maximizing the likelihood of the data. But what if we make P(A|C1) depend on P(A|C2)? Do we get more expressive power? Or is it just another way of expressing the same problem? 
+A very unique solution comes up through quantum mechanics, more specifically wave functions. [This paper](https://arxiv.org/pdf/1612.09199.pdf) explains the idea in details. In short, we will be modelling, each cluster as a wave, squaring of which will produce the distribution comparable to classical case of GMM. Rather than mixing the distribution we will be mixing the underlying wave functions. The data distribution will be the square of this mixed wave functions. This will allow the data distribution to take multitude of forms as mixing of waves will form interference patterns based on the phase angle between these waves. Although, optimizing such a case for multi cluster is not tractable yet, the case with 2 cluster could be optimized with EM algorithm as the paper explains.
+
+<p align="center">
+<img src="https://i.stack.imgur.com/mMIhr.png" width="400" alt="Wave Interference">
+</p>
+<p align="center">
+<sup><a href="https://github.com/mlpack/models">Wave Interference Pattern</a></sup>
+</p>
+
+One obvious advantage that I see is wider phase angle between cluster will cancel out the waves and may zero probability regions, I cannot imagine any situation where this can be produced by classical model. Such zero probability regions will be useful in many models, especially latent space modelling. The project will first concentrate on implementing QGMM for the case of 2 classes and go on to compare QGMM with classical GMM on various fronts - 
+ * Sample efficiency - how fast it trains
+ * Accuracy - how better it models the data
+ * Edge cases - What can QGMM model that GMM cannot, and vice versa
+With all this information we will finally decide if any extra expressive power is attained by QGMM. And with some luck, we should be able to solidify this idea over the summer.
+
+**difficulty:** 8/10 
+
+**necessary knowledge:** Basic math involved in GMM and EM. Basic interest in quantum physics. No special quantum physics knowledge required expect for the wave function described aptly in [QGMM paper](https://arxiv.org/pdf/1612.09199.pdf). 
+
+**relevant tickets:** None so far
+
+**potential mentor(s):** Sumedh Ghaisas
 
 Fixes to MVU and low-rank semidefinite programs
 -----------------------------------------------
