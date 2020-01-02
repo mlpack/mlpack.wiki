@@ -125,7 +125,7 @@ The finished product should be mergable code, but more importantly the benchmark
 
 **recommendations for preparing an application**: You should definitely be familiar with the source code of the algorithm you are interested in working with, and it would not be a bad idea to do some preliminary benchmarking and possibly submit a simple pull request with an improvement (if there is low-hanging fruit that could be easily optimized).  When we evaluate these applications it will be important to see a clear plan for progress, so that we can avoid the project "getting stuck".
 
-**potential mentor(s)**: Ryan Curtin, Shikhar Jaiswal
+**potential mentor(s)**: Ryan Curtin, Shikhar Jaiswal, Sangyeon Kim
 
 Automatic bindings to new languages
 -----------------------------------
