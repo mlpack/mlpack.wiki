@@ -230,7 +230,7 @@ void Class::Method(int num)
 {
   DoSomething();
 
-  for(int i = 0; i < num; i++)
+  for (int i = 0; i < num; i++)
     DoSomethingElse(i);
 }
 ```
