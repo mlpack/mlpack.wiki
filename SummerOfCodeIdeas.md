@@ -1,15 +1,15 @@
-Ideas for Google Summer of Code 2019
+Ideas for Google Summer of Code 2020
 ====================================
 
 These are a list of ideas compiled by mlpack developers; they range from simpler code maintenance tasks to difficult machine learning algorithm implementation, which means that there are suitable ideas for a wide range of student abilities and interests.  The "necessary knowledge" sections can often be replaced with "willing to learn" for the easier projects, and for some of the more difficult problems, a full understanding of the description statement and some coding knowledge is sufficient.
 
 In addition, these are not all of the possible projects which could be undertaken; new, interesting ideas are also suitable.
 
-A list of projects from 2013, 2014, 2015, 2016, 2017 and 2018 that aren't really applicable to this year, can be found [here](https://github.com/mlpack/mlpack/wiki/OldSummerOfCodeIdeas).
+A list of projects from 2013, 2014, 2015, 2016, 2017, 2018 and 2019 that aren't really applicable to this year, can be found [here](https://github.com/mlpack/mlpack/wiki/OldSummerOfCodeIdeas).
 
 For more information on any of these projects, visit #mlpack in freenode (IRC) or email  mlpack@lists.mlpack.org (see also http://knife.lugatgt.org/cgi-bin/mailman/listinfo/mlpack).  It is probably worth consulting the mailing list archives first; many of these projects have been discussed extensively in previous years.  **Also, it is probably not a great idea to contact mentors directly (this is why their emails are not given here); a public discussion on the mailing list is preferred, if you need help or more information. Please also do not expect the mentors to respond to individual emails for this very reason.**
 
-***If you are looking for how to get started with mlpack***, see the [GSoC](http://www.mlpack.org/gsoc.html) page, the [get involved](http://www.mlpack.org/involved.html) page, and the [tutorials](http://www.mlpack.org/docs/mlpack-git/doxygen.php?doc=tutorials.html) and try to compile and run simple mlpack programs.  Then, you could look at the list of issues on Github and maybe you can find an easy and interesting bug to solve.
+***If you are looking for how to get started with mlpack***, see the [GSoC](http://www.mlpack.org/gsoc.html) page, the [community](https://www.mlpack.org/community.html) page, and the [tutorials](https://www.mlpack.org/doc/mlpack-git/cli_documentation.html#tutorials) and try to compile and run simple mlpack programs.  Then, you could look at the list of issues on Github and maybe you can find an easy and interesting bug to solve.
 
 For an application template, see the [Application Guide](https://github.com/mlpack/mlpack/wiki/Google-Summer-of-Code-Application-Guide).
 
