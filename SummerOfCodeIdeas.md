@@ -60,12 +60,12 @@ method and the implementation of these methods in a flexible manner.
 
 **relevant ticket(s)**: none are open at this time
 
-**potential mentor(s)**: Marcus Edel
-
 **recommendations for preparing an application:**: This project can't really be
 designed on-the-fly, so a good proposal will have already gone through the
 existing optimization codebase and identified what parts of the API will need
 to change (if any), what the API for the optimization methods should look like
+
+**potential mentor(s)**: Marcus Edel
 
 mlpack on RPi and other resource-constrained devices
 ----------------------------------------------------
