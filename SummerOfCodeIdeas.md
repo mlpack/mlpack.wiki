@@ -13,6 +13,7 @@ For more information on any of these projects, visit #mlpack in freenode (IRC) o
 
 For an application template, see the [Application Guide](https://github.com/mlpack/mlpack/wiki/Google-Summer-of-Code-Application-Guide).
 
+ * [Enhance CMA-ES](#enhance-cma-es)
  * [mlpack on RPi and other resource constrained devices](#mlpack-on-rpi-and-other-resource-constrained-devices)
  * [Reinforcement learning](#reinforcement-learning)
  * [Algorithm optimization](#algorithm-optimization)
@@ -23,6 +24,45 @@ For an application template, see the [Application Guide](https://github.com/mlpa
  * [Application of ANN Algorithms Implemented in mlpack](#application-of-ann-algorithms-implemented-in-mlpack)
  * [Build System (CMake) Modernization](#build-system-cmake-modernization)
 
+Enhance CMA-ES
+--------------
+
+The Covariance Matrix Adaptation Evolution Strategy
+([CMA-ES](https://en.wikipedia.org/wiki/CMA-ES)) is an evolution strategy that
+adapts the covariance matrix of a normal search distribution. Compared to many
+other evolutionary algorithms, an important property of the CMA-ES is its
+invariance against linear transformations of the search space.
+
+<p align="center">
+<img src="https://upload.wikimedia.org/wikipedia/commons/d/d8/Concept_of_directional_optimization_in_CMA-ES_algorithm.png" width="500" alt="CMA-ES various generations.">
+</p>
+
+CMA-ES is one of the most robust algorithms on real-world problems. Inr ecent
+years, several methods have been developed to increasethe performance of the
+CMA-ES e.g:
+
+- **[saACM-ES](https://arxiv.org/abs/1204.2356):** Self-adaptive surrogate-assisted covariance matrix adaptation evolution strategy
+- **[IPOP-CMA-ES](https://ieeexplore.ieee.org/document/1554902):** A Restart CMA Evolution Strategy with increasing population size
+- **[Active-CMA-ES](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.114.4239&rep=rep1&type=pdfn):** Improving Evolution Strategies throughActive Covariance Matrix Adaptation
+
+This project entails the investigation of methods to improve the original CMA-ES
+method and the implementation of these methods in a flexible manner.
+
+
+**difficulty**: 8/10
+
+**deliverable**: working CMA-ES based optimizer
+
+**necessary knowledge**: basic data science concepts, good familiarity with C++ and template metaprogramming, familiarity with mlpack/ensmallen API
+
+**relevant ticket(s)**: none are open at this time
+
+**potential mentor(s)**: Marcus Edel
+
+**recommendations for preparing an application:**: This project can't really be
+designed on-the-fly, so a good proposal will have already gone through the
+existing optimization codebase and identified what parts of the API will need
+to change (if any), what the API for the optimization methods should look like
 
 mlpack on RPi and other resource-constrained devices
 ----------------------------------------------------
