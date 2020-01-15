@@ -36,6 +36,9 @@ invariance against linear transformations of the search space.
 <p align="center">
 <img src="https://upload.wikimedia.org/wikipedia/commons/d/d8/Concept_of_directional_optimization_in_CMA-ES_algorithm.png" width="500" alt="CMA-ES various generations.">
 </p>
+<p align="center">
+<sup><a href="https://en.wikipedia.org/wiki/CMA-ES">Optimization run with CMA-ES.</a></sup>
+</p>
 
 CMA-ES is one of the most robust algorithms on real-world problems. Inr ecent
 years, several methods have been developed to increasethe performance of the
