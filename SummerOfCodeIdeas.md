@@ -23,6 +23,7 @@ For an application template, see the [Application Guide](https://github.com/mlpa
  * [Profiling for parallelization](#profiling-for-parallelization)
  * [Application of ANN Algorithms Implemented in mlpack](#application-of-ann-algorithms-implemented-in-mlpack)
  * [Build System (CMake) Modernization](#build-system-cmake-modernization)
+ * [MLpack Visualization Tool](#mlpack-visualization-tool)
 
 Enhance CMA-ES
 --------------
