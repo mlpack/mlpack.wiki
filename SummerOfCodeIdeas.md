@@ -223,12 +223,10 @@ Improvement of tree traversers
 Essential Deep Learning Modules
 ----------------------------------------
 
-**description:** In the past years Deep Learning has markedly attracted a lot of attention in the Machine Learning community for its ability to learn features that allow high performance in a variety of tasks. For example, DeepMind has shown that neural networks can learn to play Atari games just by observing large amounts of images, without being trained explicitly on how to play games. This project involves implementing essential building blocks of deep learning algorithms based on the existing neural network codebase. A good project will select a some of the architectures and implement them (with tests and documentation) over the course of the summer. This could include Restricted Boltzmann Machines (RBM) and training algorithms, Deep Belief Networks (DBN), Radial Basis Function Networks (RBFN) and Bidirectional Recurrent Networks (BRN). Generative Adversarial Networks (GAN). The architecture should be designed to build a foundation to integrating many more models including support for other state-of-the-art deep learning techniques. Note this project aims to revisit some of the traditional models from a more modern perspective e.g.:
+**description:** In the past years Deep Learning has markedly attracted a lot of attention in the Machine Learning community for its ability to learn features that allow high performance in a variety of tasks. For example, DeepMind has shown that neural networks can learn to play Atari games just by observing large amounts of images, without being trained explicitly on how to play games. This project involves implementing essential building blocks of deep learning algorithms based on the existing neural network codebase. A good project will select some of the architectures and implement them (with tests and documentation) over the course of the summer. This could include Deep Belief Networks (DBN), Radial Basis Function Networks (RBFN) and Generative Adversarial Networks (GAN). The architecture should be designed to build a foundation to integrating many more models including support for other state-of-the-art deep learning techniques. Note this project aims to revisit some of the traditional models from a more modern perspective e.g.:
 
-- **RBM:** [Spike and slab restricted boltzmann machine](http://www.jmlr.org/proceedings/papers/v15/courville11a.html)
 - **RBFN:** [Back to the Future: Radial Basis Function Networks Revisited](http://jmlr.org/proceedings/papers/v51/que16.html), [Learning methods for radial basis function networks](http://www.sciencedirect.com/science/article/pii/S0167739X04000378)
-- **BRN:** [Bidirectional Recurrent Neural Networks](http://dl.acm.org/citation.cfm?id=2205129)
-- **GAN:** [Improved Techniques for Training GANs](https://arxiv.org/abs/1606.03498), [Stacked Generative Adversarial Networks](https://arxiv.org/abs/1612.04357)
+- **GAN:** [Improved Training of Wasserstein GANs](https://arxiv.org/abs/1704.00028), [PacGAN](https://arxiv.org/abs/1712.04086)
 
 **deliverable:** Implemented deep learning modules and proof (via tests) that the code works.
 
@@ -243,7 +241,7 @@ Being familiar with the mlpack codebase, especially with existing neural network
 
 **references:** [Deep learning reading list](http://deeplearning.net/reading-list/), [Deep learning bibliography](https://memkite.com/deep-learning-bibliography/)
 
-**potential mentor(s):** Marcus Edel, Mikhail Lozhnikov, Shikhar Jaiswal
+**potential mentor(s):** Marcus Edel, Mikhail Lozhnikov, Shikhar Jaiswal, Saksham Bansal
 
 Profiling for Parallelization
 ---------------------------------
