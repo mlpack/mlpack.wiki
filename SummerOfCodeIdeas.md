@@ -313,7 +313,7 @@ Note that the mlpack build process is reasonably complex and includes multiple o
 
 **necessary knowledge:** build system tools such as cmake and makefiles. Some resources for "modern" CMake can be found [here](https://cliutils.gitlab.io/modern-cmake/), [here](https://pabloariasal.github.io/2018/02/19/its-time-to-do-cmake-right/), and [here](https://gist.github.com/mbinna/c61dbb39bca0e4fb7d1f73b0d66a4fd1)
 
-**relevant tickets:** [#2113](../issues/2113)
+**relevant tickets:** [#2113](../issues/2113), [#2215](../issues/2215)
 
 **potential mentor(s):** Ryan Birmingham
 
