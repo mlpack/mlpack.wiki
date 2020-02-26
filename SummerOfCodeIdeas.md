@@ -336,23 +336,26 @@ Note: As integrating with existing tools leads to limitations in features and al
 
 **recommendations for preparing an application:** It may be a good idea to prepare or adopt a simple project or proof of concept which helps in visualizing machine learning models, to demonstrate an understanding of the requirements of this project.
 
-Implementation and Adaptation of Pytorch Modules 
+Improvisation and Implementation of ANN Modules 
 -------------------------------------------------
 mlpack has a great ANN module but when compared to Tensorflow or Pytorch it still lags behind in terms of features and flexibility. Hence it would be great if the missing features can be hunted down and implemented/fixed.
-It often happens that when we need a specific feature, we open an issue, get that particular feature implemented and move on. In this context a feature can be an extra parameter in one of the layers (for eg: padding support in maxpool layers) or implementation of a new layer, activation function, etc. from scratch.
-The applicant is expected to be thorough with the ANN module structure of both libraries, i.e., mlpack and Pytorch and also be comfortable with the basic maths behind the layers/functions he/she would be modifying or implementing from scratch.
+It often happens that when we need a specific feature, we open an issue, get that particular feature implemented and move on. In this context a feature can be an extra parameter in one of the layers (for eg: padding support in maxpool layers) or implementation of a new layer, activation function, etc. from scratch. Research papers keep coming up and often there are improvements over existing layers.
+Another thing that comes to mind is the absence of accessor functions for some layers which can be fixed. There are quite some shortcomings that I cannot recall but they keep cropping up while using the library.
+The applicant is expected to be thorough with the ANN module structure of both libraries, i.e., mlpack and Pytorch (or anything else that you might use for reference) and also be comfortable with the basic maths behind the layers/functions he/she would be modifying or implementing from scratch.
 In addition to this, there are a number of open issues related to the ANN module which can be solved as part of this project.
 The entire project is to be done in such a way that all changes are backward compatible, i.e., previously written code shall still run without any issue.
 
-**difficulty:** 6/10
+**difficulty:** 6/10 (depends more on what exactly you are seeking to change)
 
-**deliverable:** A reformed ANN module
+**deliverable:** A reformed and more robust ANN module
 
-**necessary knowledge:** Thorough knowledge of how mlpack layers are implemented, sufficient experience with Pytorch and fundamental clarity about forward propagation, backward propagation and gradient mathematics.
+**necessary knowledge:** Thorough knowledge of how mlpack layers are implemented, sufficient experience with Pytorch (or any other standard framework) and fundamental clarity about forward propagation, backward propagation and gradient mathematics. Extensive experimentation/work with mlpack will help you to build a strong proposal.
 
-**relevant tickets:** To be updated later
+**relevant tickets:** Any open issue related to the ANN module.
 
 **potential mentor(s):** Sreenik Seal
 
 **recommendations for preparing an application:** This project is scalable to a certain degree, that is, by implementing only a couple of layers properly, one should be comfortable enough to work with the remaining layers. That being said, the application should also describe a solid design approach with respect to the reformed ANN codebase and explicitly mention the changes to be brought about in detail.
 To be kept in mind is also the fact that writing tests is as vital as the implementation of the feature itself.
+The proposal should also highlight how you are going to use the entire three months of coding period efficiently.
+This idea is open to some extent, i.e., the applicant has a certain liberty in choosing the direction of the project. However, it is advisable to discuss your approach in the IRC before writing the proposal. Best of luck!
