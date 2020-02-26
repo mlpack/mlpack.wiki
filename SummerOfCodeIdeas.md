@@ -169,7 +169,7 @@ The finished product should be mergable code, but more importantly the benchmark
 
 **recommendations for preparing an application**: You should definitely be familiar with the source code of the algorithm you are interested in working with, and it would not be a bad idea to do some preliminary benchmarking and possibly submit a simple pull request with an improvement (if there is low-hanging fruit that could be easily optimized).  When we evaluate these applications it will be important to see a clear plan for progress, so that we can avoid the project "getting stuck".
 
-**potential mentor(s)**: Ryan Curtin, Shikhar Jaiswal, Sangyeon Kim
+**potential mentor(s)**: Ryan Curtin, Shikhar Jaiswal, Sangyeon Kim, Saksham Bansal
 
 Automatic bindings to new languages
 -----------------------------------
@@ -299,7 +299,7 @@ The project should try to expand in all these dimensions and hopefully plan to e
 
 **relevant tickets:** None so far
 
-**potential mentor(s):** Marcus Edel, Sumedh Ghaisas, Shikhar Jaiswal
+**potential mentor(s):** Marcus Edel, Sumedh Ghaisas, Shikhar Jaiswal, Saksham Bansal
 
 Build System (CMake) Modernization
 --------------------
