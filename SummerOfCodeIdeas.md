@@ -200,7 +200,7 @@ Any design process should certainly start by looking at the existing bindings, a
 
 **recommendations for preparing an algorithm**: Start with the basics; think about how you would hand-write an efficient binding to the target language, and perhaps prepare a simple proof-of-concept for a binding with the same functionality as of the simple programs like `src/mlpack/methods/pca_main.cpp`. Then, think about how you would automatically generate that hand-written binding from the sources in `pca_main.cpp`, and this will guide the design that you will use for the automatic binding generator to your target language.  In your application, be sure to include a reasonable level of detail about the implementation; specifically, how the overall generator will work, how unnecessary copies will be avoided, how users will interact with the bindings, and so forth.
 
-**references**: [automatic bindings documentation](http://www.mlpack.org/docs/mlpack-git/doxygen/bindings.html)
+**references**: [automatic bindings documentation](https://www.mlpack.org/doc/mlpack-git/cli_documentation.html#binding_documentation)
 
 **potential mentor(s)**: Ryan Curtin
 
