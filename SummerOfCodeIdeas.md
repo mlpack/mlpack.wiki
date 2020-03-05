@@ -24,6 +24,7 @@ For an application template, see the [Application Guide](https://github.com/mlpa
  * [Application of ANN Algorithms Implemented in mlpack](#application-of-ann-algorithms-implemented-in-mlpack)
  * [Build System (CMake) Modernization](#build-system-cmake-modernization)
  * [Visualization Tool](#visualization-tool)
+ * [Improvisation and Implementation of ANN Modules](#improvisation-and-implementation-of-ann-modules)
 
 Enhance CMA-ES
 --------------
