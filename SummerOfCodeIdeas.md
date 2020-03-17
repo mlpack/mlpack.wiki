@@ -335,6 +335,8 @@ Note: As integrating with existing tools leads to limitations in features and al
 
 **relevant tickets:** None
 
+**potential mentor(s):** Ryan Birmingham
+
 **recommendations for preparing an application:** It may be a good idea to prepare or adopt a simple project or proof of concept which helps in visualizing machine learning models, to demonstrate an understanding of the requirements of this project.
 
 Improvisation and Implementation of ANN Modules 
