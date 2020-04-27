@@ -32,7 +32,7 @@ We will aim to perform the preprocessing in the constructor, re-calculate any pr
 
 * The constructor of an mlpack object *must* return a _valid_ object which is ready to be used (and/or trained).  For a machine learning method, any training should not take place in the constructor: instead, constructing the object should set parameters to train with (note that it is often useful to provide a constructor that calls a training function too).
 
-* mlpack objects should provide copy and move constructors; the copy constructor should have warnings in its documentation if the copy may be memory-intensive.
+* mlpack objects should provide copy and move constructors and operators (if different behavior than the default versions are needed); these functions should have warnings in their documentation if the computational cost may be memory-intensive (i.e. if there is a big copy).
 
 * mlpack objects should be serializable via a `Serialize()` function (see the section on serialization).
 
