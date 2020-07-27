@@ -15,6 +15,7 @@ There are some things to be done before a release which are easy to forget but s
   - _notes from 3.3.2 release_: needs to commit finished history block only to tag
   - _notes from 3.3.2 release_: website did not update right; had to change versions in .md links with sed
   - _notes from 3.3.2 release_: soversion for library wasn't right---need to manually update src/mlpack/CMakeLists.txt
+  - _notes from 3.3.2 release_: seems like src/mlpack/core/util/version.hpp did not get updated!
 1.  Send announcement to mlpack list.
 1.  Add release notes to Github page.
 1.  Start the benchmark build and try to remember to check on it in two weeks (actually, this is probably the first thing you should do, but too late now, right?).
