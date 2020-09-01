@@ -28,6 +28,32 @@ Push to distributions
 6. For each release of Fedora/EPEL, `fedpkg switch-branch <release>; git merge master; git push; fedpkg build; fedpkg update`.
 7. When the waiting period is over for each update, push to stable (3-7 days for Fedora, 2 weeks for EPEL).
 
+ _notes from 3.4.0 release_: this isn't automated
+
+###### Python
+
+See https://github.com/mlpack/mlpack-wheels, and update `BUILD_COMMIT` in `travis.yml` and `appveyor.yml`.
+
+###### Julia
+
+See https://github.com/mlpack/mlpack.jl, specifically the file `rel/deployment.md`.
+
+###### R
+
+TODO (the process is not fully devised yet)
+
+###### Go
+
+See https://github.com/mlpack/mlpack-go/, specifically the file `rel/deployment.md`.
+
+###### Ubuntu/Debian
+
+This isn't automated; it's handled downstream.
+
+###### vcpkg
+
+This isn't automated; it's handled downstream.
+
 Push new benchmarks to website
 ------------------------------
 
