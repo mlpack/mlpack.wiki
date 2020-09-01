@@ -3,15 +3,6 @@
 
 There are some things to be done before a release which are easy to forget but shouldn't be forgotten.  A simple guide is here:
 
-1.  Make sure all builds are passing so that the release can be done.  That includes the Windows build.
-  - _notes from 3.3.2 release_: azure passes, so I didn't do this
-  - _notes from 3.4.0 release_: this step should be removed.
-1.  Document new features in HISTORY.txt, and don't forget to include ticket numbers where relevant.
-  - _notes from 3.3.2 release_: I just added a version and a date
-  - _notes from 3.4.0 release_: release script updated to handle this
-1.  If needed, create a new branch that does not contain features that should not be released.  Then remove those features.
-  - _notes from 3.3.2 release_: I don't know of any features to avoid releasing
-  - _notes from 3.4.0 release_: this should be removed
 1.  Run `release-mlpack.sh` with the new version number.
   - _notes from 3.3.2 release_: updating Doxyfile needed a bit of changing
   - _notes from 3.3.2 release_: needs to fail if there are any uncommitted changes
@@ -23,9 +14,6 @@ There are some things to be done before a release which are easy to forget but s
   - _notes from 3.4.0 release_: all files now seem to be updating correctly
 1.  Send announcement to mlpack list.
 1.  Add release notes to Github page.
-1.  Start the benchmark build and try to remember to check on it in two weeks (actually, this is probably the first thing you should do, but too late now, right?).
-  - _notes from 3.3.2 release_: we don't have the build resources to run this right now, unfortunately
-  - _notes from 3.4.0 release_: this should probably also be removed
 
 Push to distributions
 ---------------------
