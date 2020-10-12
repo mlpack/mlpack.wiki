@@ -482,3 +482,16 @@ Following a lengthy discussion in [#195](https://github.com/mlpack/mlpack/issues
 
 * no citations in the `-h` output of any mlpack program (that is, no citations in `PROGRAM_INFO()` macros).
 * citations in comments should be in BiBTeX format (keep it simple -- author, year, pages, title, journal/conference; no need for the DOI or URL or abstract or anything).  One exception for URLs is arXiv papers; for instance, ICLR does not have proceedings; all the papers are on arXiv.  So we can assume that arXiv URLs won't go out of date and therefore they should be ok to put in the code.
+
+
+Lambda Functions
+----------------
+
+Lambda functions can be used to encapsulate code that is passed to another method. The brace placement will follow the same guidelines as other functions i.e. The opening braces of lambda function will also be indented. An example of lambda function is shown below.
+```
+digits.erase(std::remove_if(digits.begin(), digits.end(), [&blacklist](int i)
+    {
+      return blacklist.find(i) != blacklist.end();
+    }),
+  digits.end());
+```
