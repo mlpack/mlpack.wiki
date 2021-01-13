@@ -42,7 +42,7 @@ invariance against linear transformations of the search space.
 <sup><a href="https://en.wikipedia.org/wiki/CMA-ES">Optimization run with CMA-ES.</a></sup>
 </p>
 
-CMA-ES is one of the most robust algorithms on real-world problems. Inr ecent
+CMA-ES is one of the most robust algorithms on real-world problems. In recent
 years, several methods have been developed to increasethe performance of the
 CMA-ES e.g:
 
