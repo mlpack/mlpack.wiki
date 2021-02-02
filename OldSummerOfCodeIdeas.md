@@ -2,6 +2,7 @@ This page collects old, no longer used Summer of Code ideas.  These may have alr
 
 See also the up-to-date SummerOfCodeIdeas page.
 
+ * [Essential Deep Learning Modules](#essential-deep-learning-modules)
  * [NeuroEvolution of Augmenting Topologies](#neuroevolution-of-augmenting-topologies)
  * [Particle swarm optimization](#particle-swarm-optimization)
  * [mlpack-TensorFlow translator](#mlpack-tensorflow-translator)
@@ -31,6 +32,29 @@ See also the up-to-date SummerOfCodeIdeas page.
  * [Python bindings and R bindings for mlpack](#python-bindings-and-r-bindings-for-mlpack)
  * [Automatic benchmarking of mlpack methods](#automatic-benchmarking-of-mlpack-methods)
  * [Packaging in Debian (and Ubuntu)](#packaging-in-debian-and-ubuntu)
+
+Essential Deep Learning Modules
+----------------------------------------
+
+**description:** In the past years Deep Learning has markedly attracted a lot of attention in the Machine Learning community for its ability to learn features that allow high performance in a variety of tasks. For example, DeepMind has shown that neural networks can learn to play Atari games just by observing large amounts of images, without being trained explicitly on how to play games. This project involves implementing essential building blocks of deep learning algorithms based on the existing neural network codebase. A good project will select some of the architectures and implement them (with tests and documentation) over the course of the summer. This could include Deep Belief Networks (DBN), Radial Basis Function Networks (RBFN) and Generative Adversarial Networks (GAN). The architecture should be designed to build a foundation to integrating many more models including support for other state-of-the-art deep learning techniques. Note this project aims to revisit some of the traditional models from a more modern perspective e.g.:
+
+- **RBFN:** [Back to the Future: Radial Basis Function Networks Revisited](http://jmlr.org/proceedings/papers/v51/que16.html), [Learning methods for radial basis function networks](http://www.sciencedirect.com/science/article/pii/S0167739X04000378)
+- **GAN:** [Improved Training of Wasserstein GANs](https://arxiv.org/abs/1704.00028), [PacGAN](https://arxiv.org/abs/1712.04086)
+
+**deliverable:** Implemented deep learning modules and proof (via tests) that the code works.
+
+**difficulty:** 6/10
+
+**necessary knowledge:** a working knowledge of what neural networks are, willingness to dive into some literature on the topic, basic C++
+
+**recommendations for preparing an application:**
+Being familiar with the mlpack codebase, especially with existing neural network code is the first step if you wish to take up this task. We suggest that you build mlpack on your system and explore the functionalities. Take a look at the different layers and basic network structures. When you prepare your application, provide some comments/ideas/tradeoffs/considerations about your decision process, when choosing the models you want to implement over the summer.
+
+**relevant tickets:** [#1207](../issues/1207), [#1437](https://github.com/mlpack/mlpack/pull/1437), [#1477](https://github.com/mlpack/mlpack/pull/1477), [#1558](https://github.com/mlpack/mlpack/pull/1558)
+
+**references:** [Deep learning reading list](http://deeplearning.net/reading-list/), [Deep learning bibliography](https://memkite.com/deep-learning-bibliography/)
+
+**potential mentor(s):** Marcus Edel, Mikhail Lozhnikov, Shikhar Jaiswal, Saksham Bansal
 
 NeuroEvolution of Augmenting Topologies
 --------------------
