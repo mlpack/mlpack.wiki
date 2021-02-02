@@ -13,18 +13,42 @@ For more information on any of these projects, visit #mlpack in freenode (IRC) o
 
 For an application template, see the [Application Guide](https://github.com/mlpack/mlpack/wiki/Google-Summer-of-Code-Application-Guide).
 
+ * [Example Zoo](#example-zoo)
  * [Enhance CMA-ES](#enhance-cma-es)
  * [mlpack on RPi and other resource constrained devices](#mlpack-on-rpi-and-other-resource-constrained-devices)
  * [Reinforcement learning](#reinforcement-learning)
  * [Algorithm optimization](#algorithm-optimization)
  * [Automatic bindings to new languages](#automatic-bindings-to-new-languages)
  * [Improvement of tree traversers](#improvement-of-tree-traversers)
- * [Essential Deep Learning Modules](#essential-deep-learning-modules)
  * [Profiling for parallelization](#profiling-for-parallelization)
- * [Application of ANN Algorithms Implemented in mlpack](#application-of-ann-algorithms-implemented-in-mlpack)
  * [Build System (CMake) Modernization](#build-system-cmake-modernization)
  * [Visualization Tool](#visualization-tool)
  * [Improvisation and Implementation of ANN Modules](#improvisation-and-implementation-of-ann-modules)
+
+Example Zoo
+-----------------------------------------------
+Over the course of the last of years, various machine-learning algorithms have been implemented as a part of mlpack. This project will focus on applying some of the algorithms to interesting datasets to see how they fare. This will allow us to show (off!) the potential usage of mlpack through various real-world domains. But like string theory, there are extra dimensions to this project.
+
+  * 1 - When I am new to any library, I learn a great deal about the API seeing and running example code rather than documentation.
+  * 2 - A project such as these would establish certain robustness. We will be able to provide sample learning curves and code snippets through blogs.
+  * 3 - Cool graphs will keep the summer enjoyable. Samples such as pictures, sounds, Shakespeare English, or playing games with the RL framework, everything is welcome here.
+
+<p align="center">
+<img src="http://kurg.org/media/model_zoo.jpg" width="400" alt="Example Zoo Illustration">
+</p>
+<p align="center">
+<sup><a href="https://github.com/mlpack/examples">mlpack's - Example Zoo</a></sup>
+</p>
+
+The project should directly tie in the [examples infrastructure](https://github.com/mlpack/examples) we already use, which is a mixture of Jupyter notebooks (C++, Python, Go, R, Julia) and separate executables (C++). 
+
+**difficulty:** mlpack-complete, at least as "hard" as any other GSoC project. Just kidding... Difficulty will depend on the algorithms selected for implementation. 
+
+**necessary knowledge:** Familiarity with the several machine-learning algorithms implemented in mlpack and analyzing results with plotting tools. Being able to hack around mlpack.
+
+**relevant tickets:** None so far
+
+**potential mentor(s):** Marcus Edel
 
 Enhance CMA-ES
 --------------
@@ -221,29 +245,6 @@ Improvement of tree traversers
 
 **potential mentor(s):** Ryan Curtin
 
-Essential Deep Learning Modules
-----------------------------------------
-
-**description:** In the past years Deep Learning has markedly attracted a lot of attention in the Machine Learning community for its ability to learn features that allow high performance in a variety of tasks. For example, DeepMind has shown that neural networks can learn to play Atari games just by observing large amounts of images, without being trained explicitly on how to play games. This project involves implementing essential building blocks of deep learning algorithms based on the existing neural network codebase. A good project will select some of the architectures and implement them (with tests and documentation) over the course of the summer. This could include Deep Belief Networks (DBN), Radial Basis Function Networks (RBFN) and Generative Adversarial Networks (GAN). The architecture should be designed to build a foundation to integrating many more models including support for other state-of-the-art deep learning techniques. Note this project aims to revisit some of the traditional models from a more modern perspective e.g.:
-
-- **RBFN:** [Back to the Future: Radial Basis Function Networks Revisited](http://jmlr.org/proceedings/papers/v51/que16.html), [Learning methods for radial basis function networks](http://www.sciencedirect.com/science/article/pii/S0167739X04000378)
-- **GAN:** [Improved Training of Wasserstein GANs](https://arxiv.org/abs/1704.00028), [PacGAN](https://arxiv.org/abs/1712.04086)
-
-**deliverable:** Implemented deep learning modules and proof (via tests) that the code works.
-
-**difficulty:** 6/10
-
-**necessary knowledge:** a working knowledge of what neural networks are, willingness to dive into some literature on the topic, basic C++
-
-**recommendations for preparing an application:**
-Being familiar with the mlpack codebase, especially with existing neural network code is the first step if you wish to take up this task. We suggest that you build mlpack on your system and explore the functionalities. Take a look at the different layers and basic network structures. When you prepare your application, provide some comments/ideas/tradeoffs/considerations about your decision process, when choosing the models you want to implement over the summer.
-
-**relevant tickets:** [#1207](../issues/1207), [#1437](https://github.com/mlpack/mlpack/pull/1437), [#1477](https://github.com/mlpack/mlpack/pull/1477), [#1558](https://github.com/mlpack/mlpack/pull/1558)
-
-**references:** [Deep learning reading list](http://deeplearning.net/reading-list/), [Deep learning bibliography](https://memkite.com/deep-learning-bibliography/)
-
-**potential mentor(s):** Marcus Edel, Mikhail Lozhnikov, Shikhar Jaiswal, Saksham Bansal
-
 Profiling for Parallelization
 ---------------------------------
 
@@ -272,35 +273,6 @@ Furthermore, another contribution could be identifying thread-unsafe sections of
 **potential mentor(s):** Ryan Curtin
 
 **recommendations for preparing an application:** The project description is vague. A good proposal will solidify some of the ideas, and propose both what parts of the code base need changing and what needs to be added to the API - as mentioned, users might not want to employ this feature.
-
-Application of ANN Algorithms Implemented in mlpack
------------------------------------------------
-Over the course of last couple of years various ANN (Artificial Neural Network) algorithms have been implemented
-as a part of mlpack. This project will concentrate on applying some of these algorithm to certain datasets to 
-see how they fare. This will allow us to show (off!) the potential usage of mlpack through various real world domains. But like string theory, there are extra dimensions to this projects. 
-  * 1 - When I am new to any library I learn a great deal about the API seeing example code rather than documentations.
-  * 2 - Project such as these would establish a certain robustness. We will be able to provide sample learning curves and code snippets through blogs. 
-  * 3 - Cool graphs will keep the summer enjoyable. Samples such as pictures, sounds, shakespeare english, or playing game with RL framework, everything is welcome here.
-
-<p align="center">
-<img src="http://kurg.org/media/model_zoo.jpg" width="400" alt="PSO Illustration">
-</p>
-<p align="center">
-<sup><a href="https://github.com/mlpack/models">mlpack's - Model Zoo</a></sup>
-</p>
-
-The project should try to expand in all these dimensions and hopefully plan to end it better than Interstellar itself. Any form of ANN application will be accepted here, but some super cool ideas to get you thinking -
-  * Using RNNs to model mlpack itself. Can we model C++ or its style used in mlpack? Can we generate any sample code that looks "okay"?
-  * Last year's GSoC gifted us with VAE implementation, that opens up image modelling. Could even try connecting it with LSTM to model time dependent data. 
-  * To be continued...
-
-**difficulty:** mlpack-Complete, at least as "hard" as any other GSoC project. Just kidding... Difficulty will depend on the algorithms selected for implementation. 
-
-**necessary knowledge:** Familiarity with general NN algorithms and analyzing results with plotting tools. Being able to hack around mlpack ANN and RL codebase. 
-
-**relevant tickets:** None so far
-
-**potential mentor(s):** Marcus Edel, Sumedh Ghaisas, Shikhar Jaiswal, Saksham Bansal
 
 Build System (CMake) Modernization
 --------------------
