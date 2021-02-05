@@ -32,6 +32,7 @@ See also the up-to-date SummerOfCodeIdeas page.
  * [Python bindings and R bindings for mlpack](#python-bindings-and-r-bindings-for-mlpack)
  * [Automatic benchmarking of mlpack methods](#automatic-benchmarking-of-mlpack-methods)
  * [Packaging in Debian (and Ubuntu)](#packaging-in-debian-and-ubuntu)
+ * [mlpack on RPi and other resource constrained devices](#mlpack-on-rpi-and-other-resource-constrained-devices)
 
 Essential Deep Learning Modules
 ----------------------------------------
@@ -888,3 +889,42 @@ Packaging in Debian (and Ubuntu)
 **relevant tickets:** [#327](../issues/327)
 
 **why not this year?** This is far too little work for a good GSoC project.  It could be part of another project, though.
+
+mlpack on RPi and other resource-constrained devices
+----------------------------------------------------
+
+Increasingly in data science projects, it's important to be able to deploy the trained models onto some small device, like, perhaps, a Raspberry Pi, or an IoT-enabled security camera, or an embedded router, or some other computing device that doesn't have much RAM.  But a modern project like mlpack, with its dependencies, can be a little hard to get onto these devices because it can have a big footprint!  When I compile `mlpack_test` on my system, it's 44 MB!  (And its dependencies, like OpenBLAS, are pretty big too!)
+
+<p align="center">
+<img src="http://ratml.org/misc_img/fritz_rpi2.jpg" width="600" alt="Ryan's hand holding a Raspberry Pi with cat watching">
+</p>
+
+Now, to some, like my cat (pictured above), it might be exciting to some to put mlpack on things like a Raspberry Pi, but personally I like vintage computers and I think it would be **way** more exciting to put mlpack on the 386 I have sitting on my floor:
+
+<p align="center">
+<img src="http://ratml.org/misc_img/386.jpg" width="250" alt="386"> <img src="http://www.ratml.org/misc_img/mlpack_5.25.jpg" width="250" alt="floppy disk">
+</p>
+
+I would love to be able to put some mlpack algorithm (like, say, `mlpack_knn`) on that 5.25" floppy and get it running on that 386.  But... that means we only have 1.2 MB to store mlpack and all of its dependencies!  Can we even do that?  That is the challenge of this project.
+
+It could also be really cool to get mlpack running on something like a [VoCore](https://vocore.io/), and I'll happily buy one and set it up for a student to use.  I'll also make anything else in my collection available to play with remotely (an old Sun SparcStation 10, a SunBlade 350, an SGI Octane, an SGI Onyx, a 486 that I have to get a new motherboard for, my MIPS router, old phones, a Nokia N810 (does that thing even still work?), anything else I can dig up...), and I can serve as the onsite hands to burn the mlpack floppy and put it in the 386.
+
+And if you aren't interested in vintage computing, well, maybe I can dig up something newer.  But it will still be resource-constrained since that's the point of the project!  mlpack would be really useful for real-world applications if someone could train their model on a powerful desktop with mlpack, but then still be able to run it out in the field on whatever is available to them.  1.2 MB is an ambitious goal for sure.  How do we get there?  Below are some ideas:
+
+  1. See what compiling with `-Os` gets us.  (You can do that way before the project starts, that might be a nice warmup and it shouldn't take long.)
+  2. Statically link mlpack against all its dependencies and strip unused code.
+  3. Find any unused functions that are being compiled into mlpack programs and strip them too.
+  4. Identify excessive RAM usage for resource-constrained devices, once the program is running.
+  5. Set up QEMU with some limited systems that might serve as decent testbeds.
+
+That's just a starting point.  It would be up to you to figure out how to proceed with this one, and in the end, the goal would be that we could not only get mlpack running on the 386, but have a nice writeup detailing how we did it, and we could make it easy for others to get mlpack models running on their resource-constrained devices.
+
+**difficulty**: 6/10
+
+**deliverable**: build system changes for mlpack that allow it to be run on severely resource-constrained devices, a nice writeup of how it can be adapted for other uses, and perhaps a 5.25" floppy disk with some mlpack algorithm on it :)
+
+**necessary knowledge**: good knowledge of C++ and low-level Linux details; linker knowledge and systems knowledge is a necessity; machine learning knowledge is somewhat helpful but not a huge prerequisite; cross-compilation will be necessary so you will need to know how to do that
+
+**recommendations for preparing an application**: You should strive to submit an application that shows that you have a plan for how to put mlpack on something really small.  Ideally, you should have already played with mlpack enough to have identified how large the applications built with mlpack already are, and how large their dependencies are.  It will be crucial here to provide a good plan of how to approach the problem, since after all before you do the work you can't know how small mlpack will be after each improvement you make.  
+
+**potential mentor(s)**: Ryan Curtin, Marcus Edel, Shikhar Jaiswal
