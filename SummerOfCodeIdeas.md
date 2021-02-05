@@ -7,7 +7,7 @@ In addition, these are not all of the possible projects which could be undertake
 
 A list of projects from 2013, 2014, 2015, 2016, 2017, 2018, 2019 and 2020 that aren't really applicable to this year, can be found [here](https://github.com/mlpack/mlpack/wiki/OldSummerOfCodeIdeas).
 
-For more information on any of these projects, visit #mlpack in freenode (IRC) or email  mlpack@lists.mlpack.org (see also http://knife.lugatgt.org/cgi-bin/mailman/listinfo/mlpack).  It is probably worth consulting the mailing list archives first; many of these projects have been discussed extensively in previous years.  **Also, it is probably not a great idea to contact mentors directly (this is why their emails are not given here); a public discussion on the mailing list is preferred, if you need help or more information. Please also do not expect the mentors to respond to individual emails for this very reason.**
+For more information on any of these projects, visit #mlpack in freenode (IRC) or email  mlpack@lists.mlpack.org (see also http://knife.lugatgt.org/cgi-bin/mailman/listinfo/mlpack).  It is probably worth consulting the mailing list archives first; many of these projects have been discussed extensively in previous years.  **Also, it is probably not a great idea to contact mentors directly (this is why their emails are not given here); a public discussion on the mailing list is preferred if you need help or more information. Please also do not expect the mentors to respond to individual emails for this very reason.**
 
 ***If you are looking for how to get started with mlpack***, see the [GSoC](http://www.mlpack.org/gsoc.html) page, the [community](https://www.mlpack.org/community.html) page, and the [tutorials](https://www.mlpack.org/doc/mlpack-git/cli_documentation.html#tutorials) and try to compile and run simple mlpack programs.  Then, you could look at the list of issues on Github and maybe you can find an easy and interesting bug to solve.
 
@@ -27,7 +27,7 @@ For an application template, see the [Application Guide](https://github.com/mlpa
 
 Example Zoo
 -----------------------------------------------
-Over the course of the last of years, various machine-learning algorithms have been implemented as a part of mlpack. This project will focus on applying some of the algorithms to interesting datasets to see how they fare. This will allow us to show (off!) the potential usage of mlpack through various real-world domains. But like string theory, there are extra dimensions to this project.
+Over the course of the last years, various machine-learning algorithms have been implemented as a part of mlpack. This project will focus on applying some of the algorithms to interesting datasets to see how they fare. This will allow us to show (off!) the potential usage of mlpack through various real-world domains. But like string theory, there are extra dimensions to this project.
 
   * 1 - When I am new to any library, I learn a great deal about the API seeing and running example code rather than documentation.
   * 2 - A project such as these would establish certain robustness. We will be able to provide sample learning curves and code snippets through blogs.
@@ -42,7 +42,7 @@ Over the course of the last of years, various machine-learning algorithms have b
 
 The project should directly tie in the [examples infrastructure](https://github.com/mlpack/examples) we already use, which is a mixture of Jupyter notebooks (C++, Python, Go, R, Julia) and separate executables (C++). 
 
-**difficulty:** mlpack-complete, at least as "hard" as any other GSoC project. Just kidding... Difficulty will depend on the algorithms selected for implementation. 
+**difficulty:** mlpack-complete, at least as "hard" as any other GSoC project. Just kidding... The difficulty will depend on the algorithms selected for implementation. 
 
 **necessary knowledge:** Familiarity with the several machine-learning algorithms implemented in mlpack and analyzing results with plotting tools. Being able to hack around mlpack.
 
@@ -54,7 +54,7 @@ Enhance CMA-ES
 --------------
 
 The Covariance Matrix Adaptation Evolution Strategy
-([CMA-ES](https://en.wikipedia.org/wiki/CMA-ES)) is an evolution strategy that
+([CMA-ES](https://en.wikipedia.org/wiki/CMA-ES)) is an evolutionary strategy that
 adapts the covariance matrix of a normal search distribution. Compared to many
 other evolutionary algorithms, an important property of the CMA-ES is its
 invariance against linear transformations of the search space.
@@ -66,8 +66,8 @@ invariance against linear transformations of the search space.
 <sup><a href="https://en.wikipedia.org/wiki/CMA-ES">Optimization run with CMA-ES.</a></sup>
 </p>
 
-CMA-ES is one of the most robust algorithms on real-world problems. In recent
-years, several methods have been developed to increasethe performance of the
+CMA-ES is one of the most robust algorithms for real-world problems. In recent
+years, several methods have been developed to increase the performance of the
 CMA-ES e.g:
 
 - **[saACM-ES](https://arxiv.org/abs/1204.2356):** Self-adaptive surrogate-assisted covariance matrix adaptation evolution strategy
@@ -96,7 +96,7 @@ to change (if any), what the API for the optimization methods should look like
 mlpack on RPi and other resource-constrained devices
 ----------------------------------------------------
 
-Increasingly in data science projects it's important to be able to deploy the trained models onto some small device, like, perhaps, a Raspberry Pi, or an IoT-enabled security camera, or an embedded router, or some other computing device that doesn't have much RAM.  But a modern project like mlpack, with its dependencies, can be a little hard to get onto these devices because it can have a big footprint!  When I compile `mlpack_test` on my system, it's 44 MB!  (And its dependencies, like OpenBLAS, are pretty big too!)
+Increasingly in data science projects, it's important to be able to deploy the trained models onto some small device, like, perhaps, a Raspberry Pi, or an IoT-enabled security camera, or an embedded router, or some other computing device that doesn't have much RAM.  But a modern project like mlpack, with its dependencies, can be a little hard to get onto these devices because it can have a big footprint!  When I compile `mlpack_test` on my system, it's 44 MB!  (And its dependencies, like OpenBLAS, are pretty big too!)
 
 <p align="center">
 <img src="http://ratml.org/misc_img/fritz_rpi2.jpg" width="600" alt="Ryan's hand holding a Raspberry Pi with cat watching">
@@ -112,30 +112,30 @@ I would love to be able to put some mlpack algorithm (like, say, `mlpack_knn`) o
 
 It could also be really cool to get mlpack running on something like a [VoCore](https://vocore.io/), and I'll happily buy one and set it up for a student to use.  I'll also make anything else in my collection available to play with remotely (an old Sun SparcStation 10, a SunBlade 350, an SGI Octane, an SGI Onyx, a 486 that I have to get a new motherboard for, my MIPS router, old phones, a Nokia N810 (does that thing even still work?), anything else I can dig up...), and I can serve as the onsite hands to burn the mlpack floppy and put it in the 386.
 
-And if you aren't interested in vintage computing, well, maybe I can dig up something newer.  But it will still be resource-constrained, since that's the point of the project!  mlpack would be really useful for real-world applications if someone could train their model on a powerful desktop with mlpack, but then still be able to run it out in the field on whatever is available to them.  1.2 MB is an ambitious goal for sure.  How do we get there?  Below are some ideas:
+And if you aren't interested in vintage computing, well, maybe I can dig up something newer.  But it will still be resource-constrained since that's the point of the project!  mlpack would be really useful for real-world applications if someone could train their model on a powerful desktop with mlpack, but then still be able to run it out in the field on whatever is available to them.  1.2 MB is an ambitious goal for sure.  How do we get there?  Below are some ideas:
 
   1. See what compiling with `-Os` gets us.  (You can do that way before the project starts, that might be a nice warmup and it shouldn't take long.)
   2. Statically link mlpack against all its dependencies and strip unused code.
   3. Find any unused functions that are being compiled into mlpack programs and strip them too.
   4. Identify excessive RAM usage for resource-constrained devices, once the program is running.
-  5. Set up QEMU with some limited systems that might serve as decent test beds.
+  5. Set up QEMU with some limited systems that might serve as decent testbeds.
 
-That's just a starting point.  It would be up to you to figure out how to proceed with this one, and in the end the goal would be that we could not only get mlpack running on the 386, but have a nice writeup detailing how we did it, and we could make it easy for others to get mlpack models running on their resource-constrained devices.
+That's just a starting point.  It would be up to you to figure out how to proceed with this one, and in the end, the goal would be that we could not only get mlpack running on the 386, but have a nice writeup detailing how we did it, and we could make it easy for others to get mlpack models running on their resource-constrained devices.
 
 **difficulty**: 6/10
 
 **deliverable**: build system changes for mlpack that allow it to be run on severely resource-constrained devices, a nice writeup of how it can be adapted for other uses, and perhaps a 5.25" floppy disk with some mlpack algorithm on it :)
 
-**necessary knowledge**: a good knowledge of C++ and low-level Linux details; linker knowledge and systems knowledge is a necessity; machine learning knowledge is somewhat helpful but not a huge prerequisite; cross-compilation will be necessary so you will need to know how to do that
+**necessary knowledge**: good knowledge of C++ and low-level Linux details; linker knowledge and systems knowledge is a necessity; machine learning knowledge is somewhat helpful but not a huge prerequisite; cross-compilation will be necessary so you will need to know how to do that
 
-**recommendations for preparing an application**: You should strive to submit an application that shows that you have a plan for how to put mlpack on something really small.  Ideally you should have already played with mlpack enough to have identified how large the applications built with mlpack already are, and how large their dependencies are.  It will be crucial here to provide a good plan of how to approach the problem, since after all before you do the work you can't know how small mlpack will be after each improvement you make.  
+**recommendations for preparing an application**: You should strive to submit an application that shows that you have a plan for how to put mlpack on something really small.  Ideally, you should have already played with mlpack enough to have identified how large the applications built with mlpack already are, and how large their dependencies are.  It will be crucial here to provide a good plan of how to approach the problem, since after all before you do the work you can't know how small mlpack will be after each improvement you make.  
 
 **potential mentor(s)**: Ryan Curtin, Marcus Edel, Shikhar Jaiswal
 
 Reinforcement learning
 --------------------
 
-Back in 2015 DeepMind published their landmark Nature [article](https://arxiv.org/abs/1312.5602) on training deep neural networks to learn to play Atari games using raw pixels and a score function as inputs. Since then there has been a surge of interest in the capabilities of reinforcement learning using deep neural network policy networks; and honestly who didn't always wanted to play around with RL on their own domain specific automation tasks. This project revitalizes this desire and combines it with recent developments in reinforcement learning to train neural networks to play some of the unforgettable games. In more detail, this project involves implementing different reinforcement methods over the course of the summer. A good project will select one or two algorithms and implement them (with tests and documentation. Note while in principle, the implementation of an agent that can play one of the Atari games is quite simple, this project concentrates more on the recent ideas, e.g:
+Back in 2015 DeepMind published their landmark Nature [article](https://arxiv.org/abs/1312.5602) on training deep neural networks to learn to play Atari games using raw pixels and a score function as inputs. Since then there has been a surge of interest in the capabilities of reinforcement learning using deep neural network policy networks, and honestly who didn't always want to play around with RL on their own domain-specific automation tasks. This project revitalizes this desire and combines it with recent developments in reinforcement learning to train neural networks to play some of the unforgettable games. In more detail, this project involves implementing different reinforcement methods over the course of the summer. A good project will select one or two algorithms and implement them (with tests and documentation. Note while in principle, the implementation of an agent that can play one of the Atari games is quite simple, this project concentrates more on the recent ideas, e.g:
 
 - **Accelerated Methods for Deep Reinforcement Learning:** [Accelerated Methods for Deep Reinforcement Learning](https://arxiv.org/pdf/1803.02811.pdf) Investigate how to optimize existing deep RL algorithms for modern
 computers, specifically for a combination of CPUs and GPUs.
@@ -144,11 +144,11 @@ computers, specifically for a combination of CPUs and GPUs.
 
 - **Rainbow: Combining Improvements in Deep Reinforcement Learning:** [Rainbow: Combining Improvements in Deep Reinforcement Learning](https://arxiv.org/pdf/1710.02298.pdf) examines six extensions to the standard DQN algorithm (Double Q-learning, Prioritized replay, Dueling networks, Multi-step learning, Distributional RL, Noisy).
 
-- **Proximal Policy Optimization Algorithms:** The PPO method was released by [OpenAI](https://arxiv.org/pdf/1707.06347.pdf) in 2017, and it made a splash by it's state of the art performance, while being much easier to implement.
+- **Proximal Policy Optimization Algorithms:** The PPO method was released by [OpenAI](https://arxiv.org/pdf/1707.06347.pdf) in 2017, and it made a splash by it's state of the art performance while being much easier to implement.
 
 - **Persistent Advantage Learning DQN:** In [Google’s DeepMind group](https://arxiv.org/abs/1512.04860) presented a novel RL exploration bonus based on an adaptation of count-based exploration for high-dimensional spaces. One of the main benefits is that the agent is able to recognize and adjust its behaviors efficiently to salient events.
 
-The algorithms must be implemented according to mlpack's neural network interface and the existing reinforcement learning structure so that they work interchangeable. In addition, this project could possibly contain a research component -- benchmarking runtimes of different algorithms with other existing implementations.
+The algorithms must be implemented according to mlpack's neural network interface and the existing reinforcement learning structure so that they work interchangeably. In addition, this project could possibly contain a research component -- benchmarking runtimes of different algorithms with other existing implementations.
 
 <p align="center">
 <img src="https://kurg.org/media/conv_agent.png" alt="robot arm rl">
@@ -161,7 +161,7 @@ The algorithms must be implemented according to mlpack's neural network interfac
 
 **difficulty:** 7/10
 
-**deliverable:** Implemented algorithms and proof (via tests) that the algortihms work with the mlpack's code base.
+**deliverable:** Implemented algorithms and proof (via tests) that the algorithms work with the mlpack's codebase.
 
 **necessary knowledge:** a working knowledge of neural networks and reinforcement learning, willingness to dive into some literature on the topic, basic C++
 
@@ -184,13 +184,13 @@ mlpack is renowned for having high-quality, fast implementations of machine lear
 
 Your goal in this project would be to choose a machine learning algorithm that you are interested in and knowledgeable about, then set up a series of datasets and configurations that allows you to provide a nice benchmarking view like the one above, and iteratively improve the mlpack implementation, hopefully until it is the fastest.  This could involve high-level optimizations like simply avoiding unnecessary calculations or changing default parameters when needed, or lower-level optimizations like checking that SIMD autovectorization is happening and avoiding small memory allocations and copies, and even algorithm-level optimizations like clever approximations.  Almost certainly any successful project here will involve a lot of time with a profiler.
 
-The finished product should be mergable code, but more importantly the benchmarking output, which can allow users to quickly see and understand that mlpack's implementation is good.
+The finished product should be mergable code, but more importantly, the benchmarking output, which can allow users to quickly see and understand that mlpack's implementation is good.
 
 **difficulty**: 3/10-10/10, depending on the algorithm chosen and the level of interest
 
 **deliverable**: improved implementation and benchmarking configuration providing a relevant and clear comparison of mlpack to other implementations
 
-**necessary knowledge**: a good knowledge of C++ and Armadillo, knowledge of how to use a profiler, in-depth knowledge of the algorithm to be optimized, strong familiarity with the existing implementation of the algorithm to be optimized
+**necessary knowledge**: good knowledge of C++ and Armadillo, knowledge of how to use a profiler, in-depth knowledge of the algorithm to be optimized, strong familiarity with the existing implementation of the algorithm to be optimized
 
 **recommendations for preparing an application**: You should definitely be familiar with the source code of the algorithm you are interested in working with, and it would not be a bad idea to do some preliminary benchmarking and possibly submit a simple pull request with an improvement (if there is low-hanging fruit that could be easily optimized).  When we evaluate these applications it will be important to see a clear plan for progress, so that we can avoid the project "getting stuck".
 
@@ -205,7 +205,7 @@ As of last year, mlpack now has an automatic bindings system [documented here](h
 <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Matlab_Logo.png" width=120px> <img src="https://www.r-project.org/logo/Rlogo.png" width=120px> <img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/30/Java_programming_language_logo.svg/419px-Java_programming_language_logo.svg.png" width=120px> <img src="http://gameover.co.in/wp-content/uploads/2015/04/scala-programming-language.jpg" width=120px>
 </p>
 
-A couple ideas for languages are given above---MATLAB, Octave, R, Java, Scala.  But these are certainly not the only language for which bindings could (and should) be provided.
+A couple of ideas for languages are given above---MATLAB, Octave, R, Java, Scala.  But these are certainly not the only language for which bindings could (and should) be provided.
 
 For this project, once you select your target language, you will have to design a handful of components:
 
@@ -221,9 +221,9 @@ Any design process should certainly start by looking at the existing bindings, a
 
 **deliverable**: working and tested binding generator to the target language, plus some simple examples of how they can be used for user documentation
 
-**necessary knowledge**: a strong knowledge of the details of the target language is necessary, as well as familiarity with the existing automatic bindings system
+**necessary knowledge**: strong knowledge of the details of the target language is necessary, as well as familiarity with the existing automatic bindings system
 
-**recommendations for preparing an algorithm**: Start with the basics; think about how you would hand-write an efficient binding to the target language, and perhaps prepare a simple proof-of-concept for a binding with the same functionality as of the simple programs like `src/mlpack/methods/pca_main.cpp`. Then, think about how you would automatically generate that hand-written binding from the sources in `pca_main.cpp`, and this will guide the design that you will use for the automatic binding generator to your target language.  In your application, be sure to include a reasonable level of detail about the implementation; specifically, how the overall generator will work, how unnecessary copies will be avoided, how users will interact with the bindings, and so forth.
+**recommendations for preparing an algorithm**: Start with the basics; think about how you would hand-write an efficient binding to the target language, and perhaps prepare a simple proof-of-concept for binding with the same functionality as of the simple programs like `src/mlpack/methods/pca_main.cpp`. Then, think about how you would automatically generate that hand-written binding from the sources in `pca_main.cpp`, and this will guide the design that you will use for the automatic binding generator to your target language.  In your application, be sure to include a reasonable level of detail about the implementation; specifically, how the overall generator will work, how unnecessary copies will be avoided, how users will interact with the bindings, and so forth.
 
 **references**: [automatic bindings documentation](https://www.mlpack.org/doc/mlpack-git/cli_documentation.html#binding_documentation)
 
@@ -250,17 +250,17 @@ Profiling for Parallelization
 
 Efficiency and scalability is very important for the users of mlpack.
 
-Some of our algorithms, such as the DTree (`methods/det`) and LSH (`methods/lsh`) already employ parallelism through OpenMP, to speed things up without complicating the codebase too much. Unfortunatelly, there's still a lot of algorithms implemented in mlpack that currently only utilize a single core.
+Some of our algorithms, such as the DTree (`methods/det`) and LSH (`methods/lsh`) already employ parallelism through OpenMP, to speed things up without complicating the codebase too much. Unfortunately, there's still a lot of algorithms implemented in mlpack that currently only utilize a single core.
 
 For this project, you will explore the mlpack codebase, and identify algorithms that you can parallelize with OpenMP so we can take advantage of the multiple cores most machines have.
 
 There are multiple ways mlpack could employ parallelism. Some of these are:
 
- * Replacing the embarassingly parallel sections, for example code that performs the same computation for multiple data, with parallel code.
- * Substituting the algorithm itself with a parallel version, that works for 1 or more threads (since some users might still want to use the singlethreaded code).
- * Identifying and parallelizing bottlenecks in the core libraries of mlpack - this might offer significant performance boost for many algorithms, however it may be difficult to test, and might end up being underwhelming in most situations, since mlpack relies on OpenBLAS (under Armadillo) for all our matrix computations. (OpenBLAS is already multi-threaded)
+ * Replacing the embarrassingly parallel sections, for example, code that performs the same computation for multiple data, with parallel code.
+ * Substituting the algorithm itself with a parallel version, that works for 1 or more threads (since some users might still want to use the single-threaded code).
+ * Identifying and parallelizing bottlenecks in the core libraries of mlpack - this might offer a significant performance boost for many algorithms, however, it may be difficult to test, and might end up being underwhelming in most situations since mlpack relies on OpenBLAS (under Armadillo) for all our matrix computations. (OpenBLAS is already multi-threaded)
 
-Furthermore, another contribution could be identifying thread-unsafe sections of code in the core libraries, and modifying it to make it thread-safe. This will have significant impact for future developers, since it will be easier for them to write parallel code. (once the sequential version has been thoroughly debugged)
+Furthermore, another contribution could be identifying thread-unsafe sections of code in the core libraries, and modifying it to make it thread-safe. This will have a significant impact on future developers since it will be easier for them to write parallel code. (once the sequential version has been thoroughly debugged)
 
 **difficulty:** 5/10 - 9/10, depending on the chosen approach(es).
 
@@ -272,11 +272,11 @@ Furthermore, another contribution could be identifying thread-unsafe sections of
 
 **potential mentor(s):** Ryan Curtin
 
-**recommendations for preparing an application:** The project description is vague. A good proposal will solidify some of the ideas, and propose both what parts of the code base need changing and what needs to be added to the API - as mentioned, users might not want to employ this feature.
+**recommendations for preparing an application:** The project description is vague. A good proposal will solidify some of the ideas, and propose both what parts of the codebase need changing and what needs to be added to the API - as mentioned, users might not want to employ this feature.
 
 Build System (CMake) Modernization
 --------------------
-mlpack is used and devleoped in a wide variety of contexts. As a result of this, the CMake configuration files have to support different operating systems, compilers, and library paths. While the current solution works sufficiently, users with even slightly nonstandard setups often have a difficult time building mlpack from source. In addition, some suboptimal compromises have been made, such as preventing the system to search for boost-cmake. 
+mlpack is used and developed in a wide variety of contexts. As a result of this, the CMake configuration files have to support different operating systems, compilers, and library paths. While the current solution works sufficiently, users with even slightly nonstandard setups often have a difficult time building mlpack from the source. In addition, some suboptimal compromises have been made, such as preventing the system to search for boost-cmake. 
 Luckily, CMake has seen some new features in 3.0.0 and forward which can be used to fundamentally restructure the build process to be clearer and more portable.
 Note that the mlpack build process is reasonably complex and includes multiple other language bindings.
 
@@ -314,7 +314,7 @@ Note: As integrating with existing tools leads to limitations in features and al
 Improvisation and Implementation of ANN Modules 
 -------------------------------------------------
 mlpack has a great ANN module but when compared to Tensorflow or Pytorch it still lags behind in terms of features and flexibility. Hence it would be great if the missing features can be hunted down and implemented/fixed.
-It often happens that when we need a specific feature, we open an issue, get that particular feature implemented and move on. In this context a feature can be an extra parameter in one of the layers (for eg: padding support in maxpool layers) or implementation of a new layer, activation function, etc. from scratch. Research papers keep coming up and often there are improvements over existing layers.
+It often happens that when we need a specific feature, we open an issue, get that particular feature implemented and move on. In this context, a feature can be an extra parameter in one of the layers (for eg: padding support in maxpool layers) or implementation of a new layer, activation function, etc. from scratch. Research papers keep coming up and often there are improvements over existing layers.
 Another thing that comes to mind is the absence of accessor functions for some layers which can be fixed. There are quite some shortcomings that I cannot recall but they keep cropping up while using the library.
 The applicant is expected to be thorough with the ANN module structure of both libraries, i.e., mlpack and Pytorch (or anything else that you might use for reference) and also be comfortable with the basic maths behind the layers/functions he/she would be modifying or implementing from scratch.
 In addition to this, there are a number of open issues related to the ANN module which can be solved as part of this project.
@@ -333,4 +333,4 @@ The entire project is to be done in such a way that all changes are backward com
 **recommendations for preparing an application:** This project is scalable to a certain degree, that is, by implementing only a couple of layers properly, one should be comfortable enough to work with the remaining layers. That being said, the application should also describe a solid design approach with respect to the reformed ANN codebase and explicitly mention the changes to be brought about in detail.
 To be kept in mind is also the fact that writing tests is as vital as the implementation of the feature itself.
 The proposal should also highlight how you are going to use the entire three months of coding period efficiently.
-This idea is open to some extent, i.e., the applicant has a certain liberty in choosing the direction of the project. However, it is advisable to discuss your approach in the IRC before writing the proposal. Best of luck!
+This idea is open to some extent, i.e., the applicant has certain liberty in choosing the direction of the project. However, it is advisable to discuss your approach in the IRC before writing the proposal. Best of luck!
