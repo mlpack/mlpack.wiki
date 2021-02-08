@@ -23,6 +23,7 @@ For an application template, see the [Application Guide](https://github.com/mlpa
  * [Build System (CMake) Modernization](#build-system-cmake-modernization)
  * [Visualization Tool](#visualization-tool)
  * [Improvisation and Implementation of ANN Modules](#improvisation-and-implementation-of-ann-modules)
+ * [Multi-objective Optimization](#multi-objective-optimization)
 
 Example Zoo
 -----------------------------------------------
@@ -294,3 +295,19 @@ The entire project is to be done in such a way that all changes are backward com
 To be kept in mind is also the fact that writing tests is as vital as the implementation of the feature itself.
 The proposal should also highlight how you are going to use the entire three months of coding period efficiently.
 This idea is open to some extent, i.e., the applicant has certain liberty in choosing the direction of the project. However, it is advisable to discuss your approach in the IRC before writing the proposal. Best of luck!
+
+Multi-objective Optimization
+-------------------------------------------------
+ensmallen, a header-only library for numerical optimization, recently added support for multi-objective optimization with the addition of the NSGA2 optimizer. 
+This project would involve adding more multi-objective optimization algorithms to ensmallen. 
+Optimizers to be implemented can include [Directed Search Domain](http://personalpages.manchester.ac.uk/staff/S.Utyuzhnikov/Papers/DSDreprint.pdf), [Successive Pareto Optimization](https://doi.org/10.1137%2F080729013), [PGEN](https://doi.org/10.1118%2F1.2335486) etc.
+
+**deliverable:** Working multi-objective optimizer(s).
+
+**difficulty:** 2/10-6/10, depending on the algorithm chosen and the level of interest.
+
+**necessary knowledge:** familiarity with C++ and template metaprogramming, machine learning methods, multi-objective optimization and ensmallen APIs is helpful.
+
+**relevant tickets:** [mlpack/ensmallen#149](https://github.com/mlpack/ensmallen/pull/149), [mlpack/ensmallen#176](https://github.com/mlpack/ensmallen/issues/176)
+
+**potential mentor(s):** Sayan Goswami
