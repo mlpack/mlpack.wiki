@@ -14,7 +14,7 @@ For more information on any of these projects, visit #mlpack in freenode (IRC) o
 For an application template, see the [Application Guide](https://github.com/mlpack/mlpack/wiki/Google-Summer-of-Code-Application-Guide).
 
  * [Example Zoo](#example-zoo)
- * [A set of examples to run on embedded systems](#A set of examples to run on embedded systems)
+ * [A set of examples to run on embedded systems](#A-set-of-examples-to-run-on-embedded-systems)
  * [Enhance CMA-ES](#enhance-cma-es)
  * [Reinforcement learning](#reinforcement-learning)
  * [Algorithm optimization](#algorithm-optimization)
