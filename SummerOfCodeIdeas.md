@@ -19,7 +19,6 @@ For an application template, see the [Application Guide](https://github.com/mlpa
  * [Reinforcement learning](#reinforcement-learning)
  * [Algorithm optimization](#algorithm-optimization)
  * [Automatic bindings to new languages](#automatic-bindings-to-new-languages)
- * [Improvement of tree traversers](#improvement-of-tree-traversers)
  * [Profiling for parallelization](#profiling-for-parallelization)
  * [Build System (CMake) Modernization](#build-system-cmake-modernization)
  * [Visualization Tool](#visualization-tool)
@@ -212,7 +211,7 @@ As of last year, mlpack now has an automatic bindings system [documented here](h
 <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Matlab_Logo.png" width=120px> <img src="https://www.r-project.org/logo/Rlogo.png" width=120px> <img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/30/Java_programming_language_logo.svg/419px-Java_programming_language_logo.svg.png" width=120px> <img src="http://gameover.co.in/wp-content/uploads/2015/04/scala-programming-language.jpg" width=120px>
 </p>
 
-A couple of ideas for languages are given above---MATLAB, Octave, R, Java, Scala.  But these are certainly not the only language for which bindings could (and should) be provided.
+A couple of ideas for languages are given above---MATLAB, Octave, Java, Scala.  But these are certainly not the only language for which bindings could (and should) be provided.
 
 For this project, once you select your target language, you will have to design a handful of components:
 
@@ -235,22 +234,6 @@ Any design process should certainly start by looking at the existing bindings, a
 **references**: [automatic bindings documentation](https://www.mlpack.org/doc/mlpack-git/cli_documentation.html#binding_documentation)
 
 **potential mentor(s)**: Ryan Curtin
-
-
-Improvement of tree traversers
-------------------------------
-
-**description:** Many of mlpack's machine learning methods are dual-tree algorithms.  These dual-tree algorithms are abstracted in such a way that they all use the same tree traversal methods.  If these traversers could be improved, this would result in runtime gains for all tree-based mlpack methods.  This requires a lot of abstract thought in very weird ways and often debugging and profiling tree traversers is fraught with sadness.
-
-**deliverable:** demonstrably improved runtime for tree-based methods
-
-**difficulty:** 9/10
-
-**necessary knowledge:** very in-depth C++ knowledge and understanding of tree structures; familiarity with machine learning methods is helpful
-
-**relevant tickets:** [#235](../issues/235)
-
-**potential mentor(s):** Ryan Curtin
 
 Profiling for Parallelization
 ---------------------------------
@@ -400,3 +383,24 @@ The aim of models repository is to showcase the power of mlpack, with pre-traine
 **potential mentor(s):** Kartik Dutt
 
 **recommendations for preparing an application :** The application should ideally have some pseudo-code explaining the API of the new model / dataset / dataloader and how it would help the organization (i.e. usage of the model / dataset). It should also mention timeline and targets for each phase. This idea can be stretched to very complex algorithms ergo the applicant has certain liberty in choosing the direction of the project. It is advisable to discuss your algorithms / datasets in the mailing list before writing the proposal. Looking forward to working with you!
+
+Improve mlpack's tree ensemble support
+---------------------------------------
+
+Tree ensembles have regularly been shown to be among the best-performing machine learning models out there; they regularly win Kaggle competitions.
+
+mlpack has support for random forests and decision trees that is quite modular, and so we'd like to see it improved to have the same type of support as popular tree ensemble libraries such as [XGBoost](https://xgboost.ai/), [LightGBM](https://github.com/microsoft/LightGBM), and [CatBoost](https://catboost.ai/).  mlpack's decision tree and random forest implementations are quite generic via the use of templates, so it should be feasible to implement new strategies for creating decision trees or ensembles of trees.
+
+The goal of this project is to implement additional support for random forests or tree ensembles.  There are lots of possibilities:
+
+ - Implement a tree gradient boosting algorithm.
+ - Profile and improve the existing decision tree's performance.
+ - Compare and improve the performance of mlpack's algorithms on embedded or low-resource devices as compared to competitors.
+
+Those are just a few potential ideas.
+
+**difficulty:** between 4/10 to 6/10
+
+**necessary knowledge:** a deep understanding of decision trees, random forests, or gradient boosting algorithms.  Definitely familiarity with algorithms like XGBoost will be needed.
+
+**potential mentor(s):** TBD
