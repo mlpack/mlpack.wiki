@@ -14,6 +14,7 @@ For more information on any of these projects, visit #mlpack in freenode (IRC) o
 For an application template, see the [Application Guide](https://github.com/mlpack/mlpack/wiki/Google-Summer-of-Code-Application-Guide).
 
  * [Example Zoo](#example-zoo)
+ * [A set of examples to run on embedded systems](#A set of examples to run on embedded systems)
  * [Enhance CMA-ES](#enhance-cma-es)
  * [Reinforcement learning](#reinforcement-learning)
  * [Algorithm optimization](#algorithm-optimization)
@@ -50,6 +51,50 @@ The project should directly tie in the [examples infrastructure](https://github.
 **relevant tickets:** None so far
 
 **potential mentor(s):** Marcus Edel
+
+A set of examples to run on embedded systems
+--------------------------------------------------
+**description**: in the last year we have been working on adding support for
+embedded platforms. Currently, the [pull request](https://github.com/mlpack/mlpack/pull/2531)
+is close to being merged. This pull request provides support for aarch64 and arm32 architectures.
+However, it would be nice to have a set of examples and documentation
+to explain for the users and mlpack community how to use these new features.
+Personally, I like vintage computing and embedded systems, and happy to optimize
+any software and eliminate any non-necessary features. It could be really cool
+to see mlpack running on resource-constrained devices by only executing `make`.
+
+This project builds on the last year [project](https://github.com/mlpack/mlpack/wiki/OldSummerOfCodeIdeas#mlpack-on-rpi-and-other-resource-constrained-devices), and extend it to make it simple to users by adding examples in the mlpack's Examples zoo repository created last year which is still new and have a modest
+set of examples. However running knn, svm, kmeans and an already trained ANN models
+on resources constrained devices can be a different thing.
+
+To allow the user to use mlpack methods on embedded systems, the written examples
+need to be lightweight and have a very low impact on memory and storage. In order to
+have an idea of what the project might look like here are some ideas:
+
+* Try to see if a Makefile for cross-compiler can generate arm binaries.
+* Prepare a list of machine learning methods that are suitable for resource-constrained devices
+
+**deliverables**: A set of examples of using mlpack methods that can run on any
+aarch64 and arm32 devices such as RaspberryPI (0, 1, 2, 3, 4), Beagleboard and
+any arm based SoC chip.
+
+**difficulties** 5/10  The project is simple, but be prepared this project might
+requires a lot of refactoring, testing and documentation, and writing a lot of mlpack
+examples.
+
+**relevant tickets**: [#2531](https://github.com/mlpack/mlpack/pull/2531)
+
+**necessary knowledge**: A good knowledge of C++ and cross-compiling toolchains
+are required, being familiar with mlpack codebase is necessary. In addition, good
+knowledge of machine learning and is a plus.
+
+**recommendations for preparing an application**: The project will need to have a
+a good proposal that shows you listed interesting machine learning methods to run
+on embedded systems, and how you are going to minimize the memory and storage footprint
+without reducing functionalities for the users, you need also to show that you have a plan
+for making it easy to user to cross-compile on embedded systems.
+
+**potential mentor(s)**: Omar Shrit
 
 Enhance CMA-ES
 --------------
