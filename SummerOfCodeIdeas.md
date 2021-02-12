@@ -25,6 +25,7 @@ For an application template, see the [Application Guide](https://github.com/mlpa
  * [Improvisation and Implementation of ANN Modules](#improvisation-and-implementation-of-ann-modules)
  * [Multi-objective Optimization](#multi-objective-optimization)
  * [Ready to use Models in mlpack](#ready-to-use-models-in-mlpack)
+ * [Improve mlpack's tree ensemble support](#improve-mlpacks-tree-ensemble-support)
 
 Example Zoo
 -----------------------------------------------
