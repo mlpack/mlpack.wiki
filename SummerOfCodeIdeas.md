@@ -14,7 +14,7 @@ For more information on any of these projects, visit #mlpack in freenode (IRC) o
 For an application template, see the [Application Guide](https://github.com/mlpack/mlpack/wiki/Google-Summer-of-Code-Application-Guide).
 
  * [Example Zoo](#example-zoo)
- * [A set of examples to run on embedded systems](#A-set-of-examples-to-run-on-embedded-systems)
+ * [Example Zoo, Embedded Edition](#Example-Zoo,-Embedded-Edition)
  * [Enhance CMA-ES](#enhance-cma-es)
  * [Reinforcement learning](#reinforcement-learning)
  * [Algorithm optimization](#algorithm-optimization)
@@ -52,7 +52,7 @@ The project should directly tie in the [examples infrastructure](https://github.
 
 **potential mentor(s):** Marcus Edel
 
-A set of examples to run on embedded systems
+Example Zoo, Embedded Edition
 --------------------------------------------------
 **description**: in the last year we have been working on adding support for
 embedded platforms. Currently, the [pull request](https://github.com/mlpack/mlpack/pull/2531)
