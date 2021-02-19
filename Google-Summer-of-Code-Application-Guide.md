@@ -2,7 +2,7 @@ This page has some details on how you should prepare your proposal.  It is only 
 
 ## Things to think about before applying
 
-Before you consider applying to work on mlpack for Google Summer of Code 2020, please consider the following points:
+Before you consider applying to work on mlpack for Google Summer of Code 2021, please consider the following points:
 
 Students who are accepted into the Google Summer of Code program are expected to work full-time hours for the 12 weeks of the program -- that's 40 hours a week. It is not a good idea to try to do GSoC and also work another job; there simply isn't enough time.  It's okay if your schedule doesn't allow 40 hours weeks every week (for instance, if you are going on vacation) but you'll have to let us know so that we can work around it.
 
