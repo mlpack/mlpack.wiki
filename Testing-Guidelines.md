@@ -75,7 +75,10 @@ using it as a test case for the results generated from your implementation.
 
 ## Creating Tests
 
-We use the unit test framework provided by `Boost`. For a detailed explanation of the usage, please refer to the `Boost.Test` [documentation](https://www.boost.org/doc/libs/1_69_0/libs/test/doc/html/index.html). However, for a quick view, you can refer to the previously implemented test cases in `src/mlpack/tests/` under the appropiate sub-directory.
+We use `Catch2` as the unit test framework. For a detailed explanation of the usage, 
+please refer to the [documentation](https://github.com/catchorg/Catch2/blob/devel/docs/Readme.md).
+However, for a quick view, you can refer to the previously implemented test cases in 
+`src/mlpack/tests/` under the appropriate sub-directory.
 
 ### Tests With Random Input
 For time and resource-based constraints, `Travis` only runs the test cases for a single time. This is however not the correct way to test out the code implementations which require a random input. It is possible that the code may pass on a single run, but while on multiple runs, it might lead to a failure (like the way it is done in `Jenkins`). For such a case, the right way to test the random input based tests is to set the random seed and run many times locally on your machine to be sure. Add `mlpack::math::RandomSeed(std::time(NULL))` to the top of your test case, compile and then run the following script in the terminal:
