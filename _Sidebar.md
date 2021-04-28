@@ -14,4 +14,4 @@
 * Miscellaneous Reference
   * [[Release Preparation Guide|ReleasePreparationGuide]]
   * [[Building mlpack on Windows|WindowsBuild]]
-  * [[Jenkins Slave Configuration|JenkinsSlaveConfiguration]]
+  * [[Jenkins Executor Configuration|JenkinsExecutorConfiguration]]
