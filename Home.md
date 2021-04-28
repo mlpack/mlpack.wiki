@@ -10,11 +10,11 @@ developer reference
  * [[Design Guidelines|DesignGuidelines]] -- Coding style guidelines followed in **mlpack** code.
  * [The Future of mlpack](http://www.igglybob.com/mlpack_future.pdf) -- **mlpack** design goals document (from 2010).
  * [Armadillo](http://arma.sourceforge.net) -- Project website for Armadillo; includes documentation.
- * [Jenkins](http://masterblaster.mlpack.org) -- mlpack build server.
+ * [Jenkins](http://ci.mlpack.org) -- mlpack build server.
 
 misc. reference
 ---------------
 
  * [[Release Preparation Guide|ReleasePreparationGuide]] -- List of tasks to be done when releasing **mlpack**.
- * [[Jenkins Slave Configuration|JenkinsSlaveConfiguration]] -- How to set up a slave for the build server.
+ * [[Jenkins Executor Configuration|JenkinsExecutorConfiguration]] -- How to set up an executor for the build server.  (Might be out of date or not useful.)
  * [[Summer Of Code Ideas|SummerOfCodeIdeas]] -- List of ideas for Google Summer of Code.
