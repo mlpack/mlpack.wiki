@@ -3,7 +3,7 @@
   * [[Using CMake|UsingCMake]]
   * [[Windows Build|WindowsBuild]]
   * [[Design Guidelines|DesignGuidelines]]
-  * [The Future of mlpack](http://www.igglybob.com/mlpack_future.pdf)
+  * [mlpack Vision Document](http://www.ratml.org/misc/mlpack-vision.pdf)
   * [Armadillo](http://arma.sourceforge.net)
   * [Travis](https://travis-ci.org/mlpack/mlpack)
   * [[Testing-Guidelines|Testing Guidelines]]
