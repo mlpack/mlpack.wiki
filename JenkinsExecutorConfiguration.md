@@ -1,7 +1,5 @@
-Jenkins Slave Configuration
+Jenkins Executor Configuration
 ===========================
-
-Although the County of Los Angeles has banned the use of the terms [master and slave](http://www.snopes.com/inboxer/outrage/master.asp), we are not part of their jurisdiction so we will use those terms.  Therefore, this document details the software which is necessary to set up a Jenkins slave on our Jenkins configuration.
 
 Basic toolchain
 ---------------
@@ -72,13 +70,13 @@ Using different versions of gcc is a nightmare.  Every other mlpack dependency m
 Boost
 -----
 
-###### Windows Slave Configuration
+###### Windows Executor Configuration
 
-Windows slave configuration is another matter entirely, but here is what needs to be done to hook it into Jenkins.
+Windows executor configuration is another matter entirely, but here is what needs to be done to hook it into Jenkins.
 
 * If it has been configured to work with Jenkins in the past, remove all of that.  Delete C:\Jenkins\, and remove the service "Jenkins Slave" with the command prompt (as Administrator): sc delete name_of_jenkins_service.  You can find the name of the jenkins service by inspecting the service in the Services dialog.
 
-* Configure the slave in Jenkins to start with "Java Web Start".  Download the starter using rdesktop to the Windows slave.  Once it connects, do File->Install as Service.
+* Configure the executor in Jenkins to start with "Java Web Start".  Download the starter using rdesktop to the Windows slave.  Once it connects, do File->Install as Service.
 
 * Be sure to open ports 135, 139, and 445 to the Jenkins master.
 
