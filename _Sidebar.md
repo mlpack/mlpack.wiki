@@ -5,7 +5,6 @@
   * [[Design Guidelines|DesignGuidelines]]
   * [mlpack Vision Document](http://www.ratml.org/misc/mlpack-vision.pdf)
   * [Armadillo](http://arma.sourceforge.net)
-  * [Travis](https://travis-ci.org/mlpack/mlpack)
   * [[Testing-Guidelines|Testing Guidelines]]
 * Google Summer of Code
   * [[Summer Of Code Ideas|SummerOfCodeIdeas]]
