@@ -25,7 +25,7 @@ For an application template, see the [Application Guide](https://github.com/mlpa
  * [Improvisation and Implementation of ANN Modules](#improvisation-and-implementation-of-ann-modules)
  * [Multi-objective Optimization](#multi-objective-optimization)
  * [Ready to use Models in mlpack](#ready-to-use-models-in-mlpack)
- * [Improve mlpack's tree ensemble support](#improve-mlpacks-tree-ensemble-support)
+ * [XGBoost implementation in mlpack](#xgboost-implementation-in-mlpack)
 
 Example Zoo
 -----------------------------------------------
@@ -385,23 +385,23 @@ The aim of models repository is to showcase the power of mlpack, with pre-traine
 
 **recommendations for preparing an application :** The application should ideally have some pseudo-code explaining the API of the new model / dataset / dataloader and how it would help the organization (i.e. usage of the model / dataset). It should also mention timeline and targets for each phase. This idea can be stretched to very complex algorithms ergo the applicant has certain liberty in choosing the direction of the project. It is advisable to discuss your algorithms / datasets in the mailing list before writing the proposal. Looking forward to working with you!
 
-Improve mlpack's tree ensemble support
----------------------------------------
+XGBoost implementation in mlpack
+--------------------------------
 
-Tree ensembles have regularly been shown to be among the best-performing machine learning models out there; they regularly win Kaggle competitions.
+Tree ensembles have regularly been shown to be among the best-performing machine learning models out there; they regularly win Kaggle competitions.  Last year, the support was laid to implement the XGBoost algorithm inside of mlpack (#3011, #3014, #3025, #3022 and others), but a ready-to-use implementation is not yet available.
 
-mlpack has support for random forests and decision trees that is quite modular, and so we'd like to see it improved to have the same type of support as popular tree ensemble libraries such as [XGBoost](https://xgboost.ai/), [LightGBM](https://github.com/microsoft/LightGBM), and [CatBoost](https://catboost.ai/).  mlpack's decision tree and random forest implementations are quite generic via the use of templates, so it should be feasible to implement new strategies for creating decision trees or ensembles of trees.
+The goal of this project is to pick up where we left off last year, and finish the XGBoost implementation inside of mlpack.  Given that the basic algorithm is mostly ready, there will be a lot of time during the summer to tune, profile, and improve the implementation such that it is competitive with---or better than!---the reference implementation.
 
-The goal of this project is to implement additional support for random forests or tree ensembles.  There are lots of possibilities:
+The specific deliverables and goals of the project are up to the student, but here are a few ideas of things that could be included:
 
- - Implement a tree gradient boosting algorithm.
- - Profile and improve the existing decision tree's performance.
- - Compare and improve the performance of mlpack's algorithms on embedded or low-resource devices as compared to competitors.
-
-Those are just a few potential ideas.
+ * A user-facing binding for XGBoost, like the `random_forest` and `decision_tree` bindings in `src/mlpack/methods/random_forest_main.cpp` and `src/mlpack/methods/decision_tree_main.cpp`, respectively.
+ * Comparisons with the reference implementation of XGBoost to ensure correctness of our implementation.
+ * Benchmarks against the reference implementation of XGBoost to identify places where our implementation is competitive with or better than the reference implementation.
+ * Deep investigation and profiling of core inner loops in decision tree training, along with associated optimizations and improvements to the code.  (That may apply not just to the XGBoost implementation but also to our decision tree and random forest implementation.)
+ * Parallelization of the XGBoost, decision tree, and random forest implementations with OpenMP.
 
 **difficulty:** between 4/10 to 6/10
 
 **necessary knowledge:** a deep understanding of decision trees, random forests, or gradient boosting algorithms.  Definitely familiarity with algorithms like XGBoost will be needed.
 
-**potential mentor(s):** TBD
+**potential mentor(s):** Germán Lancioni, Ryan Curtin, TBD
