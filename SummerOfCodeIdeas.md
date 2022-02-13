@@ -139,14 +139,15 @@ method and the implementation of these methods in a flexible manner.
 
 **necessary knowledge**: basic data science concepts, good familiarity with C++ and template metaprogramming, familiarity with mlpack/ensmallen API
 
-**relevant ticket(s)**: none are open at this time
-
+**relevant ticket(s)**: [#70](https://github.com/mlpack/ensmallen/issues/70)
 **recommendations for preparing an application:**: This project can't really be
 designed on-the-fly, so a good proposal will have already gone through the
 existing optimization codebase and identified what parts of the API will need
 to change (if any), what the API for the optimization methods should look like
 
 **potential mentor(s)**: Marcus Edel
+
+**project size:** medium (~175 hours) and large project (~350 hours)
 
 Reinforcement learning
 --------------------
