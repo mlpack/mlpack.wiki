@@ -55,9 +55,11 @@ The project should directly tie in the [examples infrastructure](https://github.
 
 **necessary knowledge:** Familiarity with the several machine-learning algorithms implemented in mlpack and analyzing results with plotting tools. Being able to hack around mlpack.
 
-**relevant tickets:** None so far
+**relevant tickets:** [#154](https://github.com/mlpack/examples/issues/154), [#113](https://github.com/mlpack/examples/issues/113)
 
 **potential mentor(s):** Marcus Edel
+
+**project size:** medium (~175 hours) and large project (~350 hours)
 
 Example Zoo, Embedded Edition
 --------------------------------------------------
