@@ -188,7 +188,9 @@ The algorithms must be implemented according to mlpack's neural network interfac
 
 **references:** [Deep learning reading list](http://deeplearning.net/reading-list/), [Deep learning bibliography](https://memkite.com/deep-learning-bibliography/), [Playing Atari with deep reinforcement learning](https://arxiv.org/abs/1312.5602)
 
-potential mentor(s): Manish Kumar, Marcus Edel
+**potential mentor(s):** Manish Kumar, Marcus Edel
+
+**project size:** medium (~175 hours) and large project (~350 hours)
 
 Algorithm Optimization
 ----------------------
@@ -212,6 +214,8 @@ The finished product should be mergable code, but more importantly, the benchmar
 **recommendations for preparing an application**: You should definitely be familiar with the source code of the algorithm you are interested in working with, and it would not be a bad idea to do some preliminary benchmarking and possibly submit a simple pull request with an improvement (if there is low-hanging fruit that could be easily optimized).  When we evaluate these applications it will be important to see a clear plan for progress, so that we can avoid the project "getting stuck".
 
 **potential mentor(s)**: Ryan Curtin, Shikhar Jaiswal, Sangyeon Kim, Saksham Bansal
+
+**project size:** medium (~175 hours) and large project (~350 hours)
 
 Automatic bindings to new languages
 -----------------------------------
@@ -246,6 +250,8 @@ Any design process should certainly start by looking at the existing bindings, a
 
 **potential mentor(s)**: Ryan Curtin
 
+**project size:** large project (~350 hours)
+
 Profiling for Parallelization
 ---------------------------------
 
@@ -275,6 +281,8 @@ Furthermore, another contribution could be identifying thread-unsafe sections of
 
 **recommendations for preparing an application:** The project description is vague. A good proposal will solidify some of the ideas, and propose both what parts of the codebase need changing and what needs to be added to the API - as mentioned, users might not want to employ this feature.
 
+**project size:** medium (~175 hours) and large project (~350 hours)
+
 Build System (CMake) Modernization
 --------------------
 mlpack is used and developed in a wide variety of contexts. As a result of this, the CMake configuration files have to support different operating systems, compilers, and library paths. While the current solution works sufficiently, users with even slightly nonstandard setups often have a difficult time building mlpack from the source. In addition, some suboptimal compromises have been made, such as preventing the system to search for boost-cmake. 
@@ -292,6 +300,8 @@ Note that the mlpack build process is reasonably complex and includes multiple o
 **potential mentor(s):** Ryan Birmingham
 
 **recommendations for preparing an application:** It may be a good idea to prepare or adopt a simple project or proof of concept which uses "modern" CMake, to demonstrate an understanding of the requirements of this project.
+
+project size: medium (~175 hours)
 
 Visualization Tool
 --------------------
@@ -311,6 +321,8 @@ Note: As integrating with existing tools leads to limitations in features and al
 **potential mentor(s):** Ryan Birmingham
 
 **recommendations for preparing an application:** It may be a good idea to prepare or adopt a simple project or proof of concept which helps in visualizing machine learning models, to demonstrate an understanding of the requirements of this project.
+
+**project size:** medium (~175 hours) and large project (~350 hours)
 
 Improvisation and Implementation of ANN Modules 
 -------------------------------------------------
@@ -336,6 +348,8 @@ To be kept in mind is also the fact that writing tests is as vital as the implem
 The proposal should also highlight how you are going to use the entire three months of coding period efficiently.
 This idea is open to some extent, i.e., the applicant has certain liberty in choosing the direction of the project. However, it is advisable to discuss your approach in the IRC before writing the proposal. Best of luck!
 
+**project size:** medium (~175 hours) and large project (~350 hours)
+
 Multi-objective Optimization
 -------------------------------------------------
 ensmallen, a header-only library for numerical optimization, recently added support for multi-objective optimization with the addition of the NSGA2 optimizer. 
@@ -352,6 +366,7 @@ Optimizers to be implemented can include [Directed Search Domain](http://persona
 
 **potential mentor(s):** Sayan Goswami
 
+**project size:** medium (~175 hours) and large project (~350 hours)
 
 Ready to use Models in mlpack
 -------------------------------------------------
@@ -395,6 +410,8 @@ The aim of models repository is to showcase the power of mlpack, with pre-traine
 
 **recommendations for preparing an application :** The application should ideally have some pseudo-code explaining the API of the new model / dataset / dataloader and how it would help the organization (i.e. usage of the model / dataset). It should also mention timeline and targets for each phase. This idea can be stretched to very complex algorithms ergo the applicant has certain liberty in choosing the direction of the project. It is advisable to discuss your algorithms / datasets in the mailing list before writing the proposal. Looking forward to working with you!
 
+**project size:** medium (~175 hours) and large project (~350 hours)
+
 XGBoost implementation in mlpack
 --------------------------------
 
@@ -415,3 +432,5 @@ The specific deliverables and goals of the project are up to the student, but he
 **necessary knowledge:** a deep understanding of decision trees, random forests, or gradient boosting algorithms.  Definitely familiarity with algorithms like XGBoost will be needed.
 
 **potential mentor(s):** Germán Lancioni, Ryan Curtin, TBD
+
+**project size:** medium (~175 hours) and large project (~350 hours)
