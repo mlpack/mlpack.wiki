@@ -29,6 +29,7 @@ For an application template, see the [Application Guide](https://github.com/mlpa
  * [Profiling for parallelization](#profiling-for-parallelization)
  * [Build System (CMake) Modernization](#build-system-cmake-modernization)
  * [Visualization Tool](#visualization-tool)
+ * [Better layer stacking for ANN](#better-layer-stacking-for-ann)
  * [Improvisation and Implementation of ANN Modules](#improvisation-and-implementation-of-ann-modules)
  * [Multi-objective Optimization](#multi-objective-optimization)
  * [Ready to use Models in mlpack](#ready-to-use-models-in-mlpack)
@@ -321,6 +322,25 @@ Note: As integrating with existing tools leads to limitations in features and al
 **potential mentor(s):** Ryan Birmingham
 
 **recommendations for preparing an application:** It may be a good idea to prepare or adopt a simple project or proof of concept which helps in visualizing machine learning models, to demonstrate an understanding of the requirements of this project.
+
+**project size:** medium (~175 hours) and large project (~350 hours)
+
+Better layer stacking for ANN
+-----------------------------
+Right now the basic solution to stacking Artificial Neural network(ANN) layers is to use a vector and stack layers in that, which works fine for basic networks but gets complicated if someone wants to design a more complex model which requires them to stack layer arbitrarily and connect the input and output of a single layer to multiple different layers.
+
+We have been thinking of a DAG class that would aim to eliminate this constraint.
+A good way to go for this project would be by developing some simple DAG-structured networks as tests, and then implementing the code in a test-driven way: first implement the tests, then implement the basic DAG class so that the easiest test works, then generalize it to the more complicate classes.
+
+**deliverables**: Working DAG class for ANN
+
+**difficulties**: 7/10, That's obviously a number which I could think on top of my head knowing things that would go in but given the time it shouldn't be a hard project but could be one that requires a lot of testing and going back to the code to make sure it works.
+
+**relevant tickets**: [#2777](https://github.com/mlpack/mlpack/pull/2777)
+
+**necessary knowledge**: Knowledge of DAGs and their implementation and a good understanding of the ANN code base in mlpack.
+
+**potential mentor(s)**: Aakash Kaushik
 
 **project size:** medium (~175 hours) and large project (~350 hours)
 
