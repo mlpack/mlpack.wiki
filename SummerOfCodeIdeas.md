@@ -106,6 +106,8 @@ for making it easy to user to cross-compile on embedded systems.
 
 **potential mentor(s)**: Omar Shrit
 
+**project size:** medium (~175 hours) and large project (~350 hours)
+
 Enhance CMA-ES
 --------------
 
