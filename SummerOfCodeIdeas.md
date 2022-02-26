@@ -50,7 +50,9 @@ Over the course of the last years, various machine-learning algorithms have been
 <sup><a href="https://github.com/mlpack/examples">mlpack's - Example Zoo</a></sup>
 </p>
 
-The project should directly tie in the [examples infrastructure](https://github.com/mlpack/examples) we already use, which is a mixture of Jupyter notebooks (C++, Python, Go, R, Julia) and separate executables (C++). 
+The project should directly tie in the [examples infrastructure](https://github.com/mlpack/examples) we already use, which is a mixture of Jupyter notebooks (C++, Python, Go, R, Julia) and separate executables (C++).
+
+**deliverables:** new examples in the [examples repository](https://github.com/mlpack/examples), but the details are up to the proposer
 
 **difficulty:** mlpack-complete, at least as "hard" as any other GSoC project. Just kidding... The difficulty will depend on the algorithms selected for implementation. 
 
@@ -255,37 +257,6 @@ Any design process should certainly start by looking at the existing bindings, a
 
 **project size:** large project (~350 hours)
 
-Profiling for Parallelization
----------------------------------
-
-Efficiency and scalability is very important for the users of mlpack.
-
-Some of our algorithms, such as the DTree (`methods/det`) and LSH (`methods/lsh`) already employ parallelism through OpenMP, to speed things up without complicating the codebase too much. Unfortunately, there's still a lot of algorithms implemented in mlpack that currently only utilize a single core.
-
-For this project, you will explore the mlpack codebase, and identify algorithms that you can parallelize with OpenMP so we can take advantage of the multiple cores most machines have.
-
-There are multiple ways mlpack could employ parallelism. Some of these are:
-
- * Replacing the embarrassingly parallel sections, for example, code that performs the same computation for multiple data, with parallel code.
- * Substituting the algorithm itself with a parallel version, that works for 1 or more threads (since some users might still want to use the single-threaded code).
- * Identifying and parallelizing bottlenecks in the core libraries of mlpack - this might offer a significant performance boost for many algorithms, however, it may be difficult to test, and might end up being underwhelming in most situations since mlpack relies on OpenBLAS (under Armadillo) for all our matrix computations. (OpenBLAS is already multi-threaded)
-
-Furthermore, another contribution could be identifying thread-unsafe sections of code in the core libraries, and modifying it to make it thread-safe. This will have a significant impact on future developers since it will be easier for them to write parallel code. (once the sequential version has been thoroughly debugged)
-
-**difficulty:** 5/10 - 9/10, depending on the chosen approach(es).
-
-**deliverable:** Implemented parallel versions of the selected algorithms in OpenMP. Correctness tests. Benchmarking of the parallel algorithm versions for comparison with other libraries and past performance. You can take a look at the [Better benchmarking](#better-benchmarking) project description and https://github.com/zoq/benchmarks for more information on the benchmarking tool mlpack uses.
-
-**necessary knowledge:** Methods for profiling source code. C++ working knowledge. Parallelization techniques (preferably OpenMP).
-
-**relevant tickets:** 173
-
-**potential mentor(s):** Ryan Curtin
-
-**recommendations for preparing an application:** The project description is vague. A good proposal will solidify some of the ideas, and propose both what parts of the codebase need changing and what needs to be added to the API - as mentioned, users might not want to employ this feature.
-
-**project size:** medium (~175 hours) and large project (~350 hours)
-
 Build System (CMake) Modernization
 --------------------
 mlpack is used and developed in a wide variety of contexts. As a result of this, the CMake configuration files have to support different operating systems, compilers, and library paths. While the current solution works sufficiently, users with even slightly nonstandard setups often have a difficult time building mlpack from the source. In addition, some suboptimal compromises have been made, such as preventing the system to search for boost-cmake. 
@@ -448,6 +419,8 @@ The specific deliverables and goals of the project are up to the student, but he
  * Benchmarks against the reference implementation of XGBoost to identify places where our implementation is competitive with or better than the reference implementation.
  * Deep investigation and profiling of core inner loops in decision tree training, along with associated optimizations and improvements to the code.  (That may apply not just to the XGBoost implementation but also to our decision tree and random forest implementation.)
  * Parallelization of the XGBoost, decision tree, and random forest implementations with OpenMP.
+
+**deliverable:** completed XGBoost algorithm implementation, or other improvements to mlpack's tree ensemble implementations
 
 **difficulty:** between 4/10 to 6/10
 
