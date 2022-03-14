@@ -8,7 +8,7 @@ Students who are accepted into the Google Summer of Code program are expected to
 
 mlpack is a complex library implementing difficult machine learning algorithms and sometimes using confusing C++ language features.  Any GSoC project for mlpack will almost certainly involve becoming closely familiar with the internal workings of some of these algorithms.  Although mentors exist to help out with this process, it's unreasonable to expect them to be able to explain every part of every paper you might need to read.  So some level of self-motivation and definitely a willingness to learn are prerequisites.
 
-Participation in the community (IRC or the mailing list) is highly encouraged and helps us get a better picture of who you are, your abilities, and how you will be able to contribute to the library over the summer.  In addition, the
+Participation in the community (IRC/chat or the mailing list) is highly encouraged and helps us get a better picture of who you are, your abilities, and how you will be able to contribute to the library over the summer.  In addition, the
 community is there to help you out!  Feel free to ask questions, but do keep in mind that mlpack is a fairly small organization so there may not always be someone around to help.
 
 ## Basic information
