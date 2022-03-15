@@ -191,7 +191,7 @@ The algorithms must be implemented according to mlpack's neural network interfac
 
 **relevant tickets:** none are open at this time
 
-**references:** [Deep learning reading list](http://deeplearning.net/reading-list/), [Deep learning bibliography](https://memkite.com/deep-learning-bibliography/), [Playing Atari with deep reinforcement learning](https://arxiv.org/abs/1312.5602)
+**references:** [Reinforcement learning reading list](https://github.com/aikorea/awesome-rl), [Deep learning bibliography](https://memkite.com/deep-learning-bibliography/), [Playing Atari with deep reinforcement learning](https://arxiv.org/abs/1312.5602)
 
 **potential mentor(s):** Manish Kumar, Marcus Edel
 
