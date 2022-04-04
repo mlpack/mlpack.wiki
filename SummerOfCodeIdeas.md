@@ -434,7 +434,7 @@ The specific deliverables and goals of the project are up to the student, but he
 
 Procedural Generated Reinforcement Learning Environments
 -------------------------------------------------
-The aim of models repository is to demonstrate real life application of our current reinforcement learning algorithms. Often an agent focuses solely on memorizing the terrains of the environment rather than learning how to play against it, i.e. it over-fits. This can be a common occurrence if the environment is limited and static. It would be nice to test our agents against an environment which generates the environment on the fly, this closely mimics real world since real-world tend to be non-static. 
+The aim of this project is to demonstrate real life application of our current reinforcement learning algorithms. Often an agent focuses solely on memorizing the terrains of the environment rather than learning how to play against it, i.e. it over-fits. This can be a common occurrence if the environment is limited and static. It would be nice to test our agents against an environment which generates the environment on the fly, this closely mimics real world since real-world tend to be non-static. 
 
 An ideal candidate would have a basic-intermediate knowledge of any of the popular game engine, willing to learn about procedural generated environments and of course, be interested in mlpack!
 
