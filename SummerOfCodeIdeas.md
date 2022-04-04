@@ -431,3 +431,32 @@ The specific deliverables and goals of the project are up to the student, but he
 **potential mentor(s):** Germán Lancioni, Ryan Curtin, TBD
 
 **project size:** medium (~175 hours) and large project (~350 hours)
+
+Procedural Generated Reinforcement Learning Environments
+-------------------------------------------------
+The aim of models repository is to demonstrate real life application of our current reinforcement learning algorithms. Often an agent focuses solely on memorizing the terrains of the environment rather than learning how to play against it, i.e. it over-fits. This can be a common occurrence if the environment is limited and static. It would be nice to test our agents against an environment which generates the environment on the fly, this closely mimics real world since real-world tend to be non-static. 
+
+An ideal candidate would have a basic-intermediate knowledge of any of the popular game engine, willing to learn about procedural generated environments and of course, be interested in mlpack!
+
+
+**deliverable:** 
+ * At least one xeus-cling notebook demonstrating current algorithm usage on the created environment
+ * C++ API to communicate to the game similar to Open AI gym.
+ * Hosted game on lab.mlpack servers.
+ 
+**difficulty:** 6.5/10 (Only high-level functioning of RL algorithms is required. Usage of simple functionalities provided by the game engine)
+
+**necessary knowledge:** 
+  * C++ (Intermediate level)
+  * Familiarity with any Game Engine (Basic to intermediate level of knowledge).
+  * Socket Programming
+  * Familiarity with Reinforcement Learning codebase.
+  * Familiarity with the internal working of pseudo-random generation
+
+
+**relevant tickets:** None so far
+
+**potential mentor(s):** Nanubala Gnana Sai, Shaikh Mohd. Fauz, Marcus Edel
+
+**project size:** medium (~175 hours) and large project (~350 hours)
+
