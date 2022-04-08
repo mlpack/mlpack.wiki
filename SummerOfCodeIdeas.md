@@ -36,6 +36,7 @@ For an application template, see the [Application Guide](https://github.com/mlpa
  * [Multi-objective Optimization](#multi-objective-optimization)
  * [Ready to use Models in mlpack](#ready-to-use-models-in-mlpack)
  * [XGBoost implementation in mlpack](#xgboost-implementation-in-mlpack)
+ * [Procedural Generated Reinforcement Learning Environments](#procedural-generated-reinforcement-learning-environments)
 
 Example Zoo
 -----------------------------------------------
