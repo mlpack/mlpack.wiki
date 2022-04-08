@@ -434,6 +434,13 @@ The specific deliverables and goals of the project are up to the student, but he
 
 Procedural Generated Reinforcement Learning Environments
 -------------------------------------------------
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/45007169/162232067-b0818d9a-c552-499c-9f3d-5827151cfb05.gif" width="900" alt="mlpack Models">
+</p>
+<p align="center">
+</p>
+
 The aim of this project is to demonstrate real life application of our current reinforcement learning algorithms. Often an agent focuses solely on memorizing the terrains of the environment rather than learning how to play against it, i.e. it over-fits. This can be a common occurrence if the environment is limited and static. It would be nice to test our agents against an environment which generates the environment on the fly, this closely mimics real world since real-world tend to be non-static. 
 
 An ideal candidate would have a basic-intermediate knowledge of any of the popular game engine, willing to learn about procedural generated environments and of course, be interested in mlpack!
