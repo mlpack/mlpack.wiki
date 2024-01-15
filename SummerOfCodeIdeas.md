@@ -28,6 +28,7 @@ For an application template, see the [Application Guide](https://github.com/mlpa
  * [Algorithm optimization](#algorithm-optimization)
  * [Multi-objective Optimization](#multi-objective-optimization)
  * [Adding MobileNet SSD in mlpack models repository](#adding-mobilenet-ssd-in-mlpack-models-repository)
+ * [Adding Yolo v3-Tiny in mlpack models repository](#adding-yolo-v3-tiny-in-mlpack-models-repository)
  * [XGBoost implementation in mlpack](#xgboost-implementation-in-mlpack)
  * [Procedural Generated Reinforcement Learning Environments](#procedural-generated-reinforcement-learning-environments)
 
