@@ -1,4 +1,4 @@
-Ideas for Google Summer of Code 2023
+Ideas for Google Summer of Code 2024
 ====================================
 
 <p align="center">
@@ -12,7 +12,7 @@ These are a list of ideas compiled by mlpack developers; they range from simpler
 
 In addition, these are not all of the possible projects which could be undertaken; new, interesting ideas are also suitable.
 
-A list of projects from 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021 and 2022 that aren't really applicable to this year, can be found [here](https://github.com/mlpack/mlpack/wiki/OldSummerOfCodeIdeas).
+A list of projects from 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021 and 2022, 2023 that aren't really applicable to this year, can be found [here](https://github.com/mlpack/mlpack/wiki/OldSummerOfCodeIdeas).
 
 For more information on any of these projects, visit [#mlpack:matrix.org](https://matrix.org) on Matrix, [mlpack/mlpack](https://gitter.im/mlpack/mlpack) on Gitter, [mlpack.slack.com](https://mlpack.slack.com/) on Slack or email  mlpack@lists.mlpack.org (see also http://knife.lugatgt.org/cgi-bin/mailman/listinfo/mlpack). All channels are synchronized so that you can select the one you are most familiar with.
 
@@ -23,15 +23,9 @@ It is probably worth consulting the mailing list archives first; many of these p
 For an application template, see the [Application Guide](https://github.com/mlpack/mlpack/wiki/Google-Summer-of-Code-Application-Guide).
 
  * [Example Zoo](#example-zoo)
- * [Example Zoo, Embedded Edition](#Example-Zoo,-Embedded-Edition)
  * [Enhance CMA-ES](#enhance-cma-es)
  * [Reinforcement learning](#reinforcement-learning)
  * [Algorithm optimization](#algorithm-optimization)
- * [Automatic bindings to new languages](#automatic-bindings-to-new-languages)
- * [Profiling for parallelization](#profiling-for-parallelization)
- * [Build System (CMake) Modernization](#build-system-cmake-modernization)
- * [Visualization Tool](#visualization-tool)
- * [Better layer stacking for ANN](#better-layer-stacking-for-ann)
  * [Improvisation and Implementation of ANN Modules](#improvisation-and-implementation-of-ann-modules)
  * [Multi-objective Optimization](#multi-objective-optimization)
  * [Ready to use Models in mlpack](#ready-to-use-models-in-mlpack)
@@ -64,52 +58,6 @@ The project should directly tie in the [examples infrastructure](https://github.
 **relevant tickets:** [#154](https://github.com/mlpack/examples/issues/154), [#113](https://github.com/mlpack/examples/issues/113)
 
 **potential mentor(s):** Marcus Edel
-
-**project size:** medium (~175 hours) and large project (~350 hours)
-
-Example Zoo, Embedded Edition
---------------------------------------------------
-**description**: in the last year we have been working on adding support for
-embedded platforms. Currently, the [pull request](https://github.com/mlpack/mlpack/pull/2531)
-is close to being merged. This pull request provides support for aarch64 and arm32 architectures.
-However, it would be nice to have a set of examples and documentation
-to explain for the users and mlpack community how to use these new features.
-Personally, I like vintage computing and embedded systems, and happy to optimize
-any software and eliminate any non-necessary features. It could be really cool
-to see mlpack running on resource-constrained devices by only executing `make`.
-
-This project builds on the last year [project](https://github.com/mlpack/mlpack/wiki/OldSummerOfCodeIdeas#mlpack-on-rpi-and-other-resource-constrained-devices), and extend it to make it simple to users by adding examples in the mlpack's Examples zoo repository created last year which is still new and have a modest
-set of examples. However running knn, svm, kmeans and an already trained ANN models
-on resources constrained devices can be a different thing.
-
-To allow the user to use mlpack methods on embedded systems, the written examples
-need to be lightweight and have a very low impact on memory and storage. In order to
-have an idea of what the project might look like here are some ideas:
-
-* Try to see if a Makefile for cross-compiler can generate arm binaries.
-* Prepare a list of machine learning methods that are suitable for resource-constrained devices
-
-**deliverables**: A set of examples of using mlpack methods that can run on any
-aarch64 and arm32 devices such as RaspberryPI (0, 1, 2, 3, 4), Beagleboard and
-any arm based SoC chip.
-
-**difficulties** 5/10  The project is simple, but be prepared this project might
-requires a lot of refactoring, testing and documentation, and writing a lot of mlpack
-examples.
-
-**relevant tickets**: [#2531](https://github.com/mlpack/mlpack/pull/2531)
-
-**necessary knowledge**: A good knowledge of C++ and cross-compiling toolchains
-are required, being familiar with mlpack codebase is necessary. In addition, good
-knowledge of machine learning and is a plus.
-
-**recommendations for preparing an application**: The project will need to have a
-a good proposal that shows you listed interesting machine learning methods to run
-on embedded systems, and how you are going to minimize the memory and storage footprint
-without reducing functionalities for the users, you need also to show that you have a plan
-for making it easy to user to cross-compile on embedded systems.
-
-**potential mentor(s)**: Omar Shrit
 
 **project size:** medium (~175 hours) and large project (~350 hours)
 
@@ -225,100 +173,6 @@ The finished product should be mergable code, but more importantly, the benchmar
 
 **project size:** medium (~175 hours) and large project (~350 hours)
 
-Automatic bindings to new languages
------------------------------------
-
-As of last year, mlpack now has an automatic bindings system [documented here](http://www.mlpack.org/docs/mlpack-git/doxygen/bindings.html).  So far, bindings exist for Python, command-line programs, Markdown documentation, and PRs are in progress for Go and Julia; it would be really useful to add bindings for even more languages.
-
-<p align="center">
-<img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Matlab_Logo.png" width=120px> <img src="https://www.r-project.org/logo/Rlogo.png" width=120px> <img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/30/Java_programming_language_logo.svg/419px-Java_programming_language_logo.svg.png" width=120px> <img src="http://gameover.co.in/wp-content/uploads/2015/04/scala-programming-language.jpg" width=120px>
-</p>
-
-A couple of ideas for languages are given above---MATLAB, Octave, Java, Scala.  But these are certainly not the only language for which bindings could (and should) be provided.
-
-For this project, once you select your target language, you will have to design a handful of components:
-
- * The build system workflow and CMake infrastructure so that the bindings are properly built.  i.e., for the command-line bindings, this is a single-step compilation, but for Python, this involves generating a Cython .pyx file, generating a setuptools setup.py file, then compiling the Cython bindings.
-
- * Handling and conversion of the different types from the input language.  It's extremely important that matrices aren't copied during this step, so it is important to think this through beforehand as that may guide the design of the bindings in other ways.
-
- * Generation of the code for the target language from the PARAM_*() macros and PROGRAM_INFO() macros.
-
-Any design process should certainly start by looking at the existing bindings, and thinking about how to make a proof-of-concept to the new language.  It's important to use the existing automatic bindings system so that the bindings we do provide in the files like `logistic_regression_main.cpp` and others can work for all languages.  So, unfortunately, hand-written bindings for each language will not suffice here, since they are difficult to maintain and keep in sync.
-
-**difficulty**: 6/10
-
-**deliverable**: working and tested binding generator to the target language, plus some simple examples of how they can be used for user documentation
-
-**necessary knowledge**: strong knowledge of the details of the target language is necessary, as well as familiarity with the existing automatic bindings system
-
-**recommendations for preparing an algorithm**: Start with the basics; think about how you would hand-write an efficient binding to the target language, and perhaps prepare a simple proof-of-concept for binding with the same functionality as of the simple programs like `src/mlpack/methods/pca_main.cpp`. Then, think about how you would automatically generate that hand-written binding from the sources in `pca_main.cpp`, and this will guide the design that you will use for the automatic binding generator to your target language.  In your application, be sure to include a reasonable level of detail about the implementation; specifically, how the overall generator will work, how unnecessary copies will be avoided, how users will interact with the bindings, and so forth.
-
-**references**: [automatic bindings documentation](https://www.mlpack.org/doc/mlpack-git/cli_documentation.html#binding_documentation)
-
-**potential mentor(s)**: Ryan Curtin
-
-**project size:** large project (~350 hours)
-
-Build System (CMake) Modernization
---------------------
-mlpack is used and developed in a wide variety of contexts. As a result of this, the CMake configuration files have to support different operating systems, compilers, and library paths. While the current solution works sufficiently, users with even slightly nonstandard setups often have a difficult time building mlpack from the source. In addition, some suboptimal compromises have been made, such as preventing the system to search for boost-cmake. 
-Luckily, CMake has seen some new features in 3.0.0 and forward which can be used to fundamentally restructure the build process to be clearer and more portable.
-Note that the mlpack build process is reasonably complex and includes multiple other language bindings.
-
-**difficulty:** 4/10
-
-**deliverable:** working CMakeList files matching modern conventions
-
-**necessary knowledge:** build system tools such as cmake and makefiles. Some resources for "modern" CMake can be found [here](https://cliutils.gitlab.io/modern-cmake/), [here](https://pabloariasal.github.io/2018/02/19/its-time-to-do-cmake-right/), and [here](https://gist.github.com/mbinna/c61dbb39bca0e4fb7d1f73b0d66a4fd1)
-
-**relevant tickets:** [#2113](../issues/2113), [#2215](../issues/2215)
-
-**potential mentor(s):** Ryan Birmingham
-
-**recommendations for preparing an application:** It may be a good idea to prepare or adopt a simple project or proof of concept which uses "modern" CMake, to demonstrate an understanding of the requirements of this project.
-
-project size: medium (~175 hours)
-
-Visualization Tool
---------------------
-Various machine learning algorithms are implemented in C++ using mlpack. Thus, users should also be to visualize various metrics and data generated by these models. There are visualization libraries like OpenCV which helps in visualizing the model in C++, but in order to do so, the user is required to know the nitty-gritty of those libraries as well which is not feasible for time-constrained projects. So to improve visualizing mlpack models, there is a need for a visualization tool that will log various model metrics and would help in visualizing the training of models.
- There are various solutions to provide this feature. One solution is to develop the tool from scratch. Another idea would be to write code to integrate with the existing visualization tool like TensorBoard.
-
-Note: As integrating with existing tools leads to limitations in features and also adds a dependency, a tool of our own would be the solution for the problem.
-
-**difficulty:** 5/10
-
-**deliverable:** working visualization tool/code that helps visualize different metrics of mlpack models (e.g loss, images, etc.) on TensorBoard.
-
-**necessary knowledge:** Knowledge of event writing and projecting values using graphs.
-
-**relevant tickets:** None
-
-**potential mentor(s):** Ryan Birmingham
-
-**recommendations for preparing an application:** It may be a good idea to prepare or adopt a simple project or proof of concept which helps in visualizing machine learning models, to demonstrate an understanding of the requirements of this project.
-
-**project size:** medium (~175 hours) and large project (~350 hours)
-
-Better layer stacking for ANN
------------------------------
-Right now the basic solution to stacking Artificial Neural network(ANN) layers is to use a vector and stack layers in that, which works fine for basic networks but gets complicated if someone wants to design a more complex model which requires them to stack layer arbitrarily and connect the input and output of a single layer to multiple different layers.
-
-We have been thinking of a DAG class that would aim to eliminate this constraint.
-A good way to go for this project would be by developing some simple DAG-structured networks as tests, and then implementing the code in a test-driven way: first implement the tests, then implement the basic DAG class so that the easiest test works, then generalize it to the more complicate classes.
-
-**deliverables**: Working DAG class for ANN
-
-**difficulties**: 7/10, That's obviously a number which I could think on top of my head knowing things that would go in but given the time it shouldn't be a hard project but could be one that requires a lot of testing and going back to the code to make sure it works.
-
-**relevant tickets**: [#2777](https://github.com/mlpack/mlpack/pull/2777)
-
-**necessary knowledge**: Knowledge of DAGs and their implementation and a good understanding of the ANN code base in mlpack.
-
-**potential mentor(s)**: Aakash Kaushik
-
-**project size:** medium (~175 hours) and large project (~350 hours)
 
 Improvisation and Implementation of ANN Modules 
 -------------------------------------------------
