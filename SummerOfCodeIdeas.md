@@ -230,6 +230,45 @@ In this project, you will add MobileNet SSD to the model repository and make it 
 
 **project size:** large project (~350 hours)
 
+
+Adding Yolo v3-Tiny in mlpack models repository
+-------------------------------------------------
+Models repository aims to showcase the power of mlpack, with pre-trained, ready-to-use models written in mlpack. To the same effect, the goals of the project are listed below : 
+
+<p align="center">
+<img src="https://mlpack.org/doc/mlpack-3.1.0/doxygen/dot_inline_dotgraph_1.png" width="400" alt="mlpack Models">
+</p>
+<p align="center">
+<sup><a href="https://github.com/mlpack/models">mlpack's - Models Repo</a></sup>
+</p>
+
+Currently, mlpack has a MobileNet class that could be used for image classification. However, currently, the mlpack model repository does not contain any object detection model that can be used to detect objects in the images instead of classifying each image.
+[Yolo v3-Tiny](https://ieeexplore.ieee.org/document/9074315) is an object detection method that is designed for embedded systems and low-resource hardware, in addition to leveraging hardware acceleration. Currently, we are working on integrating mlpack with the bandicoot library, which will allow us to run mlpack models on CUDA or OpenCL-capable devices. It would be nice by the end of the summer to run MobileNet on Nvidia Jetson NANO or something similar.
+
+In this project, you will add TinyYolo v3 to the model repository and make it usable on the coco dataset. During this project, you might need to do the following:
+
+1. Read the scientific article to identify any missing kernels or layers that should be added to the mlpack library
+2. Look at the existing implementations for Object detection inference and training in Tensorflow and PyTorch.
+3. Explore with your mentors the best approach to implement the model.
+4. Adding integration tests.
+5. Writing the documentation about how to use the model and integrate it into our new mlpack docs
+
+
+**deliverable:** Tiny Yolo v3 model, does not include labels loading from JSON or COCO format.
+
+**difficulty:** Easy to Medium, as Yolo is mostly implemented, but requires some refreshing as some layers need to be merged.
+
+**necessary knowledge:** Familiarity with general NN algorithms and analyzing results with plotting tools. Being able to hack around mlpack ANN codebase.
+
+**relevant tickets:** none
+
+**potential mentor(s):** Omar Shrit, Kartik Dutt
+
+**Recommendations for preparing an application:** The best way to have a successful application is to start contributing as soon as possible, be able to identify the missing layers, and propose a strategy for adding SSD, feel free to open relevant issues in the model repository.
+
+**project size:** large project (~350 hours)
+
+
 XGBoost implementation in mlpack
 --------------------------------
 
