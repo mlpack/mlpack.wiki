@@ -26,7 +26,6 @@ For an application template, see the [Application Guide](https://github.com/mlpa
  * [Enhance CMA-ES](#enhance-cma-es)
  * [Reinforcement learning](#reinforcement-learning)
  * [Algorithm optimization](#algorithm-optimization)
- * [Improvisation and Implementation of ANN Modules](#improvisation-and-implementation-of-ann-modules)
  * [Multi-objective Optimization](#multi-objective-optimization)
  * [Ready to use Models in mlpack](#ready-to-use-models-in-mlpack)
  * [XGBoost implementation in mlpack](#xgboost-implementation-in-mlpack)
@@ -174,32 +173,6 @@ The finished product should be mergable code, but more importantly, the benchmar
 **project size:** medium (~175 hours) and large project (~350 hours)
 
 
-Improvisation and Implementation of ANN Modules 
--------------------------------------------------
-mlpack has a great ANN module but when compared to Tensorflow or Pytorch it still lags behind in terms of features and flexibility. Hence it would be great if the missing features can be hunted down and implemented/fixed.
-It often happens that when we need a specific feature, we open an issue, get that particular feature implemented and move on. In this context, a feature can be an extra parameter in one of the layers (for eg: padding support in maxpool layers) or implementation of a new layer, activation function, etc. from scratch. Research papers keep coming up and often there are improvements over existing layers.
-Another thing that comes to mind is the absence of accessor functions for some layers which can be fixed. There are quite some shortcomings that I cannot recall but they keep cropping up while using the library.
-The applicant is expected to be thorough with the ANN module structure of both libraries, i.e., mlpack and Pytorch (or anything else that you might use for reference) and also be comfortable with the basic maths behind the layers/functions he/she would be modifying or implementing from scratch.
-In addition to this, there are a number of open issues related to the ANN module which can be solved as part of this project.
-The entire project is to be done in such a way that all changes are backward compatible, i.e., previously written code shall still run without any issue.
-
-**difficulty:** 6/10 (depends more on what exactly you are seeking to change)
-
-**deliverable:** A reformed and more robust ANN module
-
-**necessary knowledge:** Thorough knowledge of how mlpack layers are implemented, sufficient experience with Pytorch (or any other standard framework) and fundamental clarity about forward propagation, backward propagation and gradient mathematics. Extensive experimentation/work with mlpack will help you to build a strong proposal.
-
-**relevant tickets:** Any open issue related to the ANN module.
-
-**potential mentor(s):** Sreenik Seal
-
-**recommendations for preparing an application:** This project is scalable to a certain degree, that is, by implementing only a couple of layers properly, one should be comfortable enough to work with the remaining layers. That being said, the application should also describe a solid design approach with respect to the reformed ANN codebase and explicitly mention the changes to be brought about in detail.
-To be kept in mind is also the fact that writing tests is as vital as the implementation of the feature itself.
-The proposal should also highlight how you are going to use the entire three months of coding period efficiently.
-This idea is open to some extent, i.e., the applicant has certain liberty in choosing the direction of the project. However, it is advisable to discuss your approach in the IRC before writing the proposal. Best of luck!
-
-**project size:** medium (~175 hours) and large project (~350 hours)
-
 Multi-objective Optimization
 -------------------------------------------------
 ensmallen, a header-only library for numerical optimization, recently added support for multi-objective optimization with the addition of the NSGA2 optimizer. 
@@ -218,9 +191,9 @@ Optimizers to be implemented can include [Directed Search Domain](http://persona
 
 **project size:** medium (~175 hours) and large project (~350 hours)
 
-Ready to use Models in mlpack
+Adding MobileNet SSD in mlpack model repository
 -------------------------------------------------
-The aim of models repository is to showcase the power of mlpack, with pre-trained, ready to use models written in mlpack. To the same effect, the goals of the project are listed below : 
+Models repository aims to showcase the power of mlpack, with pre-trained, ready-to-use models written in mlpack. To the same effect, the goals of the project are listed below : 
 
 <p align="center">
 <img src="https://mlpack.org/doc/mlpack-3.1.0/doxygen/dot_inline_dotgraph_1.png" width="400" alt="mlpack Models">
@@ -228,6 +201,32 @@ The aim of models repository is to showcase the power of mlpack, with pre-traine
 <p align="center">
 <sup><a href="https://github.com/mlpack/models">mlpack's - Models Repo</a></sup>
 </p>
+
+Currently, mlpack has a MobileNet class that could be used for image classification. However, currently, the mlpack model repository does not contain any object detection model that can be used to detect objects in the images instead of classifying each image.
+[SSD, the Single Shot Detector](https://arxiv.org/pdf/1512.02325.pdf) is a very nice method that can be combined with MobileNet to create MobieNet SSD, extending the capabilities from image classification to Object Detection.
+
+In this project, you will add MobileNet SSD to the model repository and make it usable on the coco dataset. During this project, you might need to do the following:
+
+1. Read the SSD and MobileNet research article to identify any missing kernels or layers that should be added to the mlpack library
+2. Look at the existing implementations for Object detection inference and training in Tensorflow and PyTorch.
+3. Explore with your mentors the best approach to implement the model.
+4. Adding integration tests.
+
+
+**deliverable:** MobileNetSSD model, does not include labels loading from JSON or COCO format.
+
+**difficulty:** Easy to Medium, as MobileNet is mostly implemented, but requires some refreshing as some layers need to be merged.
+
+**necessary knowledge:** Familiarity with general NN algorithms and analyzing results with plotting tools. Being able to hack around mlpack ANN codebase.
+
+**relevant tickets:** [3576](https://github.com/mlpack/mlpack/pull/3576)
+
+**potential mentor(s):** Omar Shrit, Kartik Dutt
+
+
+Ready to use Models in mlpack
+-------------------------------------------------
+
 
 - **Adding ready to use state of the art deep learning models :** Models repo currently has DarkNet(tiny, 19 and 53) and YOLOv1. Last year there were also attempts to add YOLOv3 and Bert models as well. Following the same trend, it would be nice to see various object classification / detection / segmentation. Since training these models without GPU might be cumbersome, we will depend on the weight conversion between mlpack and PyTorch (or any other framework). Refer to the [PyTorch-mlpack Weight Converter](https://github.com/kartikdutt18/mlpack-PyTorch-Weight-Translator). For more details refer to this [models wiki-page](https://github.com/mlpack/models/wiki/Models-Tutorial).
 
@@ -281,7 +280,7 @@ The specific deliverables and goals of the project are up to the student, but he
 
 **difficulty:** between 4/10 to 6/10
 
-**necessary knowledge:** a deep understanding of decision trees, random forests, or gradient boosting algorithms.  Definitely familiarity with algorithms like XGBoost will be needed.
+**necessary knowledge:** a deep understanding of decision trees, random forests, or gradient boosting algorithms.  Definitely, familiarity with algorithms like XGBoost will be needed.
 
 **potential mentor(s):** Germán Lancioni, Ryan Curtin, TBD
 
@@ -296,9 +295,9 @@ Procedural Generated Reinforcement Learning Environments
 <p align="center">
 </p>
 
-The aim of this project is to demonstrate real life application of our current reinforcement learning algorithms. Often an agent focuses solely on memorizing the terrains of the environment rather than learning how to play against it, i.e. it over-fits. This can be a common occurrence if the environment is limited and static. It would be nice to test our agents against an environment which generates the environment on the fly, this closely mimics real world since real-world tend to be non-static. 
+This project aims to demonstrate the real-life application of our current reinforcement learning algorithms. Often an agent focuses solely on memorizing the terrains of the environment rather than learning how to play against it, i.e. it over-fits. This can be a common occurrence if the environment is limited and static. It would be nice to test our agents against an environment which generates the environment on the fly, this closely mimics the real world since the real world tends to be non-static. 
 
-An ideal candidate would have a basic-intermediate knowledge of any of the popular game engine, willing to learn about procedural generated environments and of course, be interested in mlpack!
+An ideal candidate would have a basic-intermediate knowledge of any of the popular game engines, be willing to learn about procedurally generated environments and of course, be interested in mlpack!
 
 
 **deliverable:** 
