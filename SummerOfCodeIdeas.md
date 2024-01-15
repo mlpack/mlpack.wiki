@@ -205,12 +205,15 @@ Models repository aims to showcase the power of mlpack, with pre-trained, ready-
 Currently, mlpack has a MobileNet class that could be used for image classification. However, currently, the mlpack model repository does not contain any object detection model that can be used to detect objects in the images instead of classifying each image.
 [SSD, the Single Shot Detector](https://arxiv.org/pdf/1512.02325.pdf) is a very nice method that can be combined with MobileNet to create MobieNet SSD, extending the capabilities from image classification to Object Detection.
 
+One of the interesting things about MobileNet is the capacity to run on low-resource devices, and mobile phones, in addition to being able to leverage the hardware acceleration. Currently, we are working on integrating mlpack with the bandicoot library, which will allow us to run mlpack models on CUDA or OpenCL-capable devices. It would be nice by the end of the summer to run MobileNet on Nvidia Jetson NANO or something similar.
+
 In this project, you will add MobileNet SSD to the model repository and make it usable on the coco dataset. During this project, you might need to do the following:
 
 1. Read the SSD and MobileNet research article to identify any missing kernels or layers that should be added to the mlpack library
 2. Look at the existing implementations for Object detection inference and training in Tensorflow and PyTorch.
 3. Explore with your mentors the best approach to implement the model.
 4. Adding integration tests.
+5. Writing the documentation about how to use the model and integrate it our new mlpack docs
 
 
 **deliverable:** MobileNetSSD model, does not include labels loading from JSON or COCO format.
