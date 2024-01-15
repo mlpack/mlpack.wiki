@@ -27,7 +27,7 @@ For an application template, see the [Application Guide](https://github.com/mlpa
  * [Reinforcement learning](#reinforcement-learning)
  * [Algorithm optimization](#algorithm-optimization)
  * [Multi-objective Optimization](#multi-objective-optimization)
- * [Ready to use Models in mlpack](#ready-to-use-models-in-mlpack)
+ * [Adding MobileNet SSD in mlpack models repository](#adding-mobilenet-ssd-in-mlpack-models-repository)
  * [XGBoost implementation in mlpack](#xgboost-implementation-in-mlpack)
  * [Procedural Generated Reinforcement Learning Environments](#procedural-generated-reinforcement-learning-environments)
 
@@ -191,7 +191,7 @@ Optimizers to be implemented can include [Directed Search Domain](http://persona
 
 **project size:** medium (~175 hours) and large project (~350 hours)
 
-Adding MobileNet SSD in mlpack model repository
+Adding MobileNet SSD in mlpack models repository
 -------------------------------------------------
 Models repository aims to showcase the power of mlpack, with pre-trained, ready-to-use models written in mlpack. To the same effect, the goals of the project are listed below : 
 
@@ -223,43 +223,9 @@ In this project, you will add MobileNet SSD to the model repository and make it 
 
 **potential mentor(s):** Omar Shrit, Kartik Dutt
 
+**Recommendations for preparing an application:** The best way to have a successful application is to start contributing as soon as possible, be able to identify the missing layers, and propose a strategy for adding SSD, feel free to open relevant issues in the model repository.
 
-Ready to use Models in mlpack
--------------------------------------------------
-
-
-- **Adding ready to use state of the art deep learning models :** Models repo currently has DarkNet(tiny, 19 and 53) and YOLOv1. Last year there were also attempts to add YOLOv3 and Bert models as well. Following the same trend, it would be nice to see various object classification / detection / segmentation. Since training these models without GPU might be cumbersome, we will depend on the weight conversion between mlpack and PyTorch (or any other framework). Refer to the [PyTorch-mlpack Weight Converter](https://github.com/kartikdutt18/mlpack-PyTorch-Weight-Translator). For more details refer to this [models wiki-page](https://github.com/mlpack/models/wiki/Models-Tutorial).
-
-- **Showcasing usage of models repo in examples repo :** Demonstrate the usage of models repo API in examples repo, to show how easy it is to use pre-trained models in mlpack.
-
-- **Building on the existing dataloader :** models repo provides an awesome dataloader that allows you read image / object detection datasets. It would be really nice to see support for other types as well. For more details refer to this [dataloaders wiki-page](https://github.com/mlpack/models/wiki/Dataloader-Tutorial).
-
-- **Adding support for more standard datasets :** Currently, the dataloader allows user to download and load datasets like Pascal VOC in single line. This can be extended to other datasets as well. For more details on supported datasets refer to the [supported datasets section](https://github.com/mlpack/models#1-dataloaders-for-popular-datasets).
-
-- **Building on Augmentation class :** The Augmentation class allows users to manipulate / augment their dataset. Currently it supports only resize feature for images. This provides room to add new augmentations.
-
-- **Showcase usage of augmentation class in examples repo :** Demonstrate the usage of augmentation class in examples repo, to show how easy it is to augment datasets in a single line.
-
-- **Adding visualisation tools for computer vision models :** Add functions like `PlotBoundingBoxes` that take in an image and coordinates of a bounding box and displays an image with bounding boxes.
-
-- **Adding CLI for features in models repo**
-
-**Note :** A potential student doesn't need to implement everything listed above. The goals chosen will vary with difficulty of model / algorithm chosen to implement.
-
-
-**deliverable:** State of the art pre-trained model. Support for standard datasets. Improved Data-loaders. More augmentation tools.
-
-**difficulty:** Difficulty will depend on the algorithms selected for implementation.
-
-**necessary knowledge:** Familiarity with general NN algorithms and analyzing results with plotting tools. Being able to hack around mlpack ANN and RL codebase.
-
-**relevant tickets:** None so far
-
-**potential mentor(s):** Kartik Dutt
-
-**recommendations for preparing an application :** The application should ideally have some pseudo-code explaining the API of the new model / dataset / dataloader and how it would help the organization (i.e. usage of the model / dataset). It should also mention timeline and targets for each phase. This idea can be stretched to very complex algorithms ergo the applicant has certain liberty in choosing the direction of the project. It is advisable to discuss your algorithms / datasets in the mailing list before writing the proposal. Looking forward to working with you!
-
-**project size:** medium (~175 hours) and large project (~350 hours)
+**project size:** large project (~350 hours)
 
 XGBoost implementation in mlpack
 --------------------------------
