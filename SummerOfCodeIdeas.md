@@ -184,13 +184,66 @@ Optimizers to be implemented can include [Directed Search Domain](http://persona
 
 **difficulty:** 2/10-6/10, depending on the algorithm chosen and the level of interest.
 
-**necessary knowledge:** familiarity with C++ and template metaprogramming, machine learning methods, multi-objective optimization and ensmallen APIs is helpful.
+**necessary knowledge:** Familiarity with C++ and template metaprogramming, machine learning methods, multi-objective optimization and ensmallen APIs is helpful.
 
 **relevant tickets:** [mlpack/ensmallen#149](https://github.com/mlpack/ensmallen/pull/149), [mlpack/ensmallen#176](https://github.com/mlpack/ensmallen/issues/176)
 
 **potential mentor(s):** Sayan Goswami
 
 **project size:** medium (~175 hours) and large project (~350 hours)
+
+
+ONNX to mlpack converter
+------------------------
+
+<p align="center">
+<img src="https://artwork.lfaidata.foundation/projects/onnx/horizontal/color/onnx-horizontal-color.png" width="300" alt="onnx">
+</p>
+
+<p align="center">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Mlpack-logo-white-outline.svg/481px-Mlpack-logo-white-outline.svg.png" width="150" alt="mlpack">
+</p>
+
+
+mlpack has a unique model format that is based on the cereal library, mlpack model format can be serialized to XML, JSON, or a simple binary. However, this format is completely different from other formats from well-known libraries such as TensorFlow or PyTorch, since each library has its own.
+
+Object detection models and LLM models can be trained locally, they are often downloaded as pre-trained and then fine-tuned to a specific dataset. These common models do exist in TensorFlow or Pytorch and they can be easily transformed to a common model format which is ONNX.
+
+The idea of this project is to build a generic ONNX converter that takes ONNX models and transforms them to mlpack format, in the past we had several trials to build such a translator. However since we had a major refactoring at mlpack a couple of years ago, these can no longer be used. Also, they are not complete, they do not support all mlpack layers, and they are mostly model-oriented.
+
+Therefore, this summer we are taking a different approach, the idea here is to build the converter as follows:
+
+1. Make the converter as generic as possible.
+2. Make the converter support all existing mlpack layers and kernels
+3. Adapt some existing mlpack layers if necessary
+
+Here are some ideas that you can start with for your proposal:
+
+1. Be able to load several object detection models, and output verbosely the layers, kernels, and weights.
+
+2. Analyse all the internal layers and their order, and output an error if there is a layer that does not exist in mlpack.
+
+3. Creating a MappingContainer that maps ONNX layers to mlpack layers.
+
+4. Create automatically an mlpack equivalent model using the MappingContainer, set the size of the layers and the Weight for each layer, 
+
+5. Produce an mlpack model, and save it as a binary.
+
+Note that, to judge the project as successful, the converter should be able to translate MobileNet SSD and Tiny Yolo v3 from ONNX format to mlpack binary, in addition, a set of integration tests would be nice.
+
+**deliverable:** ONNX converter and two converted models.
+
+**difficulty:** Medium to Hard, the difficulty depends largely on your programming skills and ANN knowledge.
+
+**necessary knowledge:** Familiarity with general NN algorithms Being able to hack around mlpack ANN codebase.
+
+**relevant tickets:** There is not one. However, we had a basic converter that can be found [here](https://github.com/sreenikSS/mlpack-Tensorflow-Translator/tree/master)
+
+**potential mentor(s):** Omar Shrit, Kartik Dutt, Marcus Edel, TBD.
+
+**Recommendations for preparing an application:** The best way to have a successful application is to start contributing as soon as possible, be able to identify the missing layers, 
+
+**project size:** large project (~350 hours)
 
 Adding MobileNet SSD in mlpack models repository
 -------------------------------------------------
@@ -206,7 +259,7 @@ Models repository aims to showcase the power of mlpack, with pre-trained, ready-
 Currently, mlpack has a MobileNet class that could be used for image classification. However, currently, the mlpack model repository does not contain any object detection model that can be used to detect objects in the images instead of classifying each image.
 [SSD, the Single Shot Detector](https://arxiv.org/pdf/1512.02325.pdf) is a very nice method that can be combined with MobileNet to create MobieNet SSD, extending the capabilities from image classification to Object Detection.
 
-One of the interesting things about MobileNet is the capacity to run on low-resource devices, and mobile phones, in addition to being able to leverage the hardware acceleration. Currently, we are working on integrating mlpack with the bandicoot library, which will allow us to run mlpack models on CUDA or OpenCL-capable devices. It would be nice by the end of the summer to run MobileNet on Nvidia Jetson NANO or something similar.
+One of the interesting things about MobileNet is the capacity to run on low-resource devices, and mobile phones, in addition to leveraging the hardware acceleration. Currently, we are working on integrating mlpack with the bandicoot library, which will allow us to run mlpack models on CUDA or OpenCL-capable devices. It would be nice by the end of the summer to run MobileNet on Nvidia Jetson NANO or something similar.
 
 In this project, you will add MobileNet SSD to the model repository and make it usable on the coco dataset. During this project, you might need to do the following:
 
