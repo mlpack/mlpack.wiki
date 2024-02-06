@@ -31,6 +31,7 @@ For an application template, see the [Application Guide](https://github.com/mlpa
  * [Adding Yolo v3-Tiny in mlpack models repository](#adding-yolo-v3-tiny-in-mlpack-models-repository)
  * [XGBoost implementation in mlpack](#xgboost-implementation-in-mlpack)
  * [Procedural Generated Reinforcement Learning Environments](#procedural-generated-reinforcement-learning-environments)
+ * [ONNX to mlpack converter](#onnx-to-mlpack-converter)
 
 Example Zoo
 -----------------------------------------------
