@@ -282,13 +282,6 @@ Adding Yolo v3-Tiny in mlpack models repository
 -------------------------------------------------
 Models repository aims to showcase the power of mlpack, with pre-trained, ready-to-use models written in mlpack. To the same effect, the goals of the project are listed below : 
 
-<p align="center">
-<img src="https://mlpack.org/doc/mlpack-3.1.0/doxygen/dot_inline_dotgraph_1.png" width="400" alt="mlpack Models">
-</p>
-<p align="center">
-<sup><a href="https://github.com/mlpack/models">mlpack's - Models Repo</a></sup>
-</p>
-
 Currently, mlpack has a MobileNet class that could be used for image classification. However, currently, the mlpack model repository does not contain any object detection model that can be used to detect objects in the images instead of classifying each image.
 [Yolo v3-Tiny](https://ieeexplore.ieee.org/document/9074315) is an object detection method that is designed for embedded systems and low-resource hardware, in addition to leveraging hardware acceleration. Currently, we are working on integrating mlpack with the bandicoot library, which will allow us to run mlpack models on CUDA or OpenCL-capable devices. It would be nice by the end of the summer to run MobileNet on Nvidia Jetson NANO or something similar.
 
