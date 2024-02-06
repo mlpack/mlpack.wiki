@@ -247,14 +247,7 @@ Note that, to judge the project as successful, the converter should be able to t
 
 Adding MobileNet SSD in mlpack models repository
 -------------------------------------------------
-Models repository aims to showcase the power of mlpack, with pre-trained, ready-to-use models written in mlpack. To the same effect, the goals of the project are listed below : 
-
-<p align="center">
-<img src="https://mlpack.org/doc/mlpack-3.1.0/doxygen/dot_inline_dotgraph_1.png" width="400" alt="mlpack Models">
-</p>
-<p align="center">
-<sup><a href="https://github.com/mlpack/models">mlpack's - Models Repo</a></sup>
-</p>
+Models repository aims to showcase the power of mlpack, with pre-trained, ready-to-use models written in mlpack. To the same effect, the goals of the project are listed below: 
 
 Currently, mlpack has a MobileNet class that could be used for image classification. However, currently, the mlpack model repository does not contain any object detection model that can be used to detect objects in the images instead of classifying each image.
 [SSD, the Single Shot Detector](https://arxiv.org/pdf/1512.02325.pdf) is a very nice method that can be combined with MobileNet to create MobieNet SSD, extending the capabilities from image classification to Object Detection.
