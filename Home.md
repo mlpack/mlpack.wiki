@@ -10,8 +10,6 @@ developer reference
  * [[Design Guidelines|DesignGuidelines]] -- Coding style guidelines followed in **mlpack** code.
  * [mlpack Vision document](https://www.ratml.org/misc/mlpack-vision.pdf) -- updated **mlpack** design goals document (from 2021).
  * [The Future of mlpack](http://www.igglybob.com/mlpack_future.pdf) -- old **mlpack** design goals document (from 2010).
- * [Armadillo](http://arma.sourceforge.net) -- Project website for Armadillo; includes documentation.
- * [Jenkins](http://ci.mlpack.org) -- mlpack build server.
 
 misc. reference
 ---------------
