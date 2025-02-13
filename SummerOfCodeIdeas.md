@@ -14,11 +14,11 @@ In addition, these are not all of the possible projects which could be undertake
 
 A list of projects from 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023 and 2024 that aren't really applicable to this year, can be found [here](https://github.com/mlpack/mlpack/wiki/OldSummerOfCodeIdeas).
 
-For more information on any of these projects, visit [#mlpack:matrix.org](https://matrix.org) on Matrix, [mlpack/mlpack](https://gitter.im/mlpack/mlpack) on Gitter, [mlpack.slack.com](https://mlpack.slack.com/) on Slack or email  mlpack@lists.mlpack.org (see also http://knife.lugatgt.org/cgi-bin/mailman/listinfo/mlpack). All channels are synchronized so that you can select the one you are most familiar with.
+For more information on any of these projects, visit [#mlpack:matrix.org](https://matrix.org) on Matrix, [mlpack/mlpack](https://gitter.im/mlpack/mlpack) on Gitter, [mlpack.slack.com](https://mlpack.slack.com/) on Slack or email mlpack@lists.mlpack.org (see also http://knife.lugatgt.org/cgi-bin/mailman/listinfo/mlpack). All channels are synchronized so that you can select the one you are most familiar with.
 
 It is probably worth consulting the mailing list archives first; many of these projects have been discussed extensively in previous years.  **Also, it is probably not a great idea to contact mentors directly (this is why their emails are not given here); a public discussion on the mailing list is preferred if you need help or more information. Please also do not expect the mentors to respond to individual emails for this very reason.**
 
-***If you are looking for how to get started with mlpack***, see the [GSoC](http://www.mlpack.org/gsoc.html) page, the [community](https://mlpack.org/doc/developer/community.html) page, and the [tutorials](https://www.mlpack.org/doc/mlpack-git/cli_documentation.html#tutorials) and try to compile and run simple mlpack programs.  Then, you could look at the list of issues on Github and maybe you can find an easy and interesting bug to solve.
+***If you are looking for how to get started with mlpack***, see the [GSoC](https://mlpack.org/doc/developer/gsoc.html) page, the [community](https://mlpack.org/doc/developer/community.html) page, and the [tutorials](https://www.mlpack.org/doc/mlpack-git/cli_documentation.html#tutorials) and try to compile and run simple mlpack programs.  Then, you could look at the list of issues on Github and maybe you can find an easy and interesting bug to solve.
 
 For an application template, see the [Application Guide](https://github.com/mlpack/mlpack/wiki/Google-Summer-of-Code-Application-Guide).
 
