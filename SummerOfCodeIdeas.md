@@ -38,3 +38,7 @@ For GSoC 2025, we are doing something a little different: instead of a number of
  * Pragmatically speaking, when GSoC contributors don't become long-term maintainers, maintainers are burdened with the additional code from their project.  Countless hours, days, and weeks have gone into maintaining code where the original long-term authors are long gone; this hinders our community's ability to add new features and progress towards development.
 
  * From a human perspective, it's just not very fun to work on open source software alone.  Maybe we all got into open source software because we had fun writing code, but it's the community and the interpersonal relationships that keep us interested in the project and contributing to it.
+
+**potential mentor(s):** Ryan Curtin, Omar Shrit, Marcus Edel
+
+**project size:** medium (~175 hours) and large project (~350 hours)
