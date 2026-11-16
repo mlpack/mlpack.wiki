@@ -6,10 +6,6 @@
   * [mlpack Vision Document](http://www.ratml.org/misc/mlpack-vision.pdf)
   * [Armadillo](http://arma.sourceforge.net)
   * [[Testing-Guidelines|Testing Guidelines]]
-* Google Summer of Code
-  * [[Summer Of Code Ideas|SummerOfCodeIdeas]]
-  * [[Application Guide|Google Summer Of Code Application Guide]]
-  * [Blog posts](http://mlpack.org/gsocblog/)
 * Miscellaneous Reference
   * [[Release Preparation Guide|ReleasePreparationGuide]]
   * [[Building mlpack on Windows|WindowsBuild]]
