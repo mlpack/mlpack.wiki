@@ -1,3 +1,5 @@
+### ***mlpack has not participated in Google Summer of Code in several years. This page is left up for historical purposes only.***
+
 This page has some details on how you should prepare your proposal.  It is only a guide so please do not feel constrained to follow it to the letter!
 
 ## Things to think about before applying
