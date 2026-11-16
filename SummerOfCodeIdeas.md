@@ -1,3 +1,5 @@
+### ***mlpack has not participated in Google Summer of Code in several years.  This page is left up for historical purposes only.***
+
 Ideas for Google Summer of Code 2025
 ====================================
 
